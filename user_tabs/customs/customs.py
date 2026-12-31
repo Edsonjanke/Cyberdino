@@ -1124,20 +1124,18 @@ def _wire_auto_clear_backplot():
     if backplot is None:
         return
 
-    # Logo nova da EVO (marca X2) como marca d'agua no canto inferior
-    # direito do backplot.
+    # Mascote CyberDino (Mordida de rosca) com o nome, no canto inferior
+    # direito do backplot. Arte: logo/cyberdino-simulador.svg.
     # vtkLogoRepresentation SEM widget precisa de SetRenderer() +
     # BuildRepresentation() explicitos (sem isso a geometria nao e construida
     # e nada aparece). Adiada 3s pro render window GL ja estar inicializado.
     def _add_backplot_logo(bp=backplot):
         try:
             import vtk
-            # Versao clara (simbolo bege, letras brancas): a navy some sobre
-            # o fundo escuro do backplot.
             logo_path = os.path.join(
                 os.environ.get('CONFIG_DIR') or os.path.dirname(
                     os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
-                'logo', 'x2-horizontal-bege.png')
+                'logo', 'cyberdino-simulador.png')
             if not os.path.exists(logo_path):
                 print("[customs.py] logo nao encontrada: %s" % logo_path)
                 return
@@ -1147,15 +1145,27 @@ def _wire_auto_clear_backplot():
             logo_rep = vtk.vtkLogoRepresentation()
             logo_rep.SetImage(reader.GetOutput())
             logo_rep.SetRenderer(bp.renderer)     # <- essencial sem widget
-            # A logo completa e' larga (900x261 = 3.45:1). Sem
-            # ProportionalResizeOn ela sairia esmagada dentro de um quadrado.
+            # A logo e' larga (quase 3:1). Sem ProportionalResizeOn ela
+            # sairia esmagada dentro de um quadrado.
             logo_rep.ProportionalResizeOn()
             logo_rep.SetPosition(0.72, 0.02)      # canto inferior direito
-            logo_rep.SetPosition2(0.25, 0.13)     # 25% da largura, altura pela proporcao
-            # 0.35 era calibrado para o splash colorido; com o simbolo BRANCO
-            # puro ficava quase invisivel. 0.50 aparece sem competir com as
-            # linhas do percurso.
-            logo_rep.GetImageProperty().SetOpacity(0.50)
+            logo_rep.SetPosition2(0.25, 0.17)     # caixa maxima; a proporcao da arte manda
+            # O mascote e' colorido: em 0.50 o petroleo some no fundo escuro.
+            # 0.80 aparece sem competir com as linhas do percurso.
+            logo_rep.GetImageProperty().SetOpacity(0.80)
+            # De fabrica a textura da logo vem sem suavizacao e a arte, que e'
+            # maior que o espaco na tela, sai serrilhada. O VTK nao da acesso
+            # direto a textura; chega-se nela pelos atores da representacao.
+            try:
+                atores = vtk.vtkPropCollection()
+                logo_rep.GetActors2D(atores)
+                for i in range(atores.GetNumberOfItems()):
+                    ator = atores.GetItemAsObject(i)
+                    if ator.IsA('vtkTexturedActor2D') and ator.GetTexture():
+                        ator.GetTexture().InterpolateOn()
+                        ator.GetTexture().MipmapOn()
+            except Exception as e:
+                LOG.warning("Backplot: logo sem suavizacao: %s", e)
             logo_rep.BuildRepresentation()        # <- constroi a geometria
             bp.renderer.AddViewProp(logo_rep)
             # ref pra nao ser coletado + refresh
