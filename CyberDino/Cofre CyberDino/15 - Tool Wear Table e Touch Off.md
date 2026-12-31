@@ -99,3 +99,7 @@ campos do tamanho dos botoes e tudo alinhado.
 - TOCAR e CHAMAR ficam cinza quando o LinuxCNC nao aceita MDI.
 - `tools/atualizar_sim.sh` atualiza a pasta na simulacao do notebook. Nao usar
   no torno.
+
+Largura: com o MENU da direita aberto (253 px) mais a alca (28 px), nenhuma
+aba pode pedir mais de uns 1630 px de largura minima, senao a janela passa de
+1920 e nao volta. A ZERO PECA pedia 1656 (quadro do meio, 700 -> 664).
