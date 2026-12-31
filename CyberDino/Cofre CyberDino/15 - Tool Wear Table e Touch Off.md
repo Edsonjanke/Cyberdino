@@ -82,14 +82,20 @@ Apos identificar, remover os `LOG.info` e aplicar o fix.
 
 ## Painel de toque da aba REFERENCIAR (2026-12-30)
 
-Pedido do Edson: tirar informacao desnecessaria e destacar TOCAR X e TOCAR Z.
+Pedido do Edson: tirar informacao desnecessaria, destacar TOCAR X e TOCAR Z,
+campos do tamanho dos botoes e tudo alinhado.
 
-- Saiu do painel: I, J, D e Q. Continuam na tabela da aba FERRAMENTAS.
-- TOCAR X e TOCAR Z com 96 px de altura, letra 26pt e fundo teal. Cinza quando
-  o LinuxCNC nao aceita MDI (maquina desligada, por exemplo).
-- Cada botao fica logo abaixo do campo que ele usa: MEDIDA X e BLOCO PADRAO,
-  agora com 3 casas. A sub-rotina le esses campos pelo NOME do widget
-  (`settings_lineedit` e `gage_thickness`): nao renomear.
-- ENTER no campo MEDIDA X continua fazendo o toque em X, como antes.
+- Dois quadros na mesma grade, com campos e botoes de 94 px de altura:
+  - esquerda: FERRAMENTA (campo), CHAMAR T, CORRETORES X e Z, ZERAR FERRAM.
+  - direita: MEDIDA X, TOCAR X, MEDIDA Z (era BLOCO PADRAO), TOCAR Z.
+- Os dois quadros crescem juntos quando o menu da direita recolhe.
+- Saiu da aba: I, J, D, Q, o comentario da ferramenta e o desenho de
+  orientacao. Os dados continuam na tabela da aba FERRAMENTAS.
+- ZERAR FERRAM. so limpa o desenho da pastilha escolhida; nao mexe em corretor.
+- As sub-rotinas leem os campos pelo NOME do widget (`settings_lineedit`,
+  `gage_thickness`, `tool_number_entry_touch_panel`): nao renomear.
+- ENTER no campo MEDIDA X faz o toque em X, e ENTER no campo FERRAMENTA chama
+  a ferramenta, como antes.
+- TOCAR e CHAMAR ficam cinza quando o LinuxCNC nao aceita MDI.
 - `tools/atualizar_sim.sh` atualiza a pasta na simulacao do notebook. Nao usar
   no torno.

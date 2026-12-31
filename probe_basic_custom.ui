@@ -7714,7 +7714,7 @@ padding-left: 5px;
                <item>
                 <widget class="QWidget" name="widget_7" native="true">
                  <property name="sizePolicy">
-                  <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                  <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
                    <horstretch>1</horstretch>
                    <verstretch>0</verstretch>
                   </sizepolicy>
@@ -7722,15 +7722,30 @@ padding-left: 5px;
                  <property name="layoutDirection">
                   <enum>Qt::LeftToRight</enum>
                  </property>
+                 <property name="minimumSize">
+                  <size>
+                   <width>280</width>
+                   <height>0</height>
+                  </size>
+                 </property>
+                 <property name="maximumSize">
+                  <size>
+                   <width>420</width>
+                   <height>630</height>
+                  </size>
+                 </property>
                  <layout class="QVBoxLayout" name="verticalLayout_13">
+                  <property name="spacing">
+                   <number>0</number>
+                  </property>
                   <property name="leftMargin">
-                   <number>15</number>
+                   <number>0</number>
                   </property>
                   <property name="topMargin">
                    <number>0</number>
                   </property>
                   <property name="rightMargin">
-                   <number>15</number>
+                   <number>0</number>
                   </property>
                   <property name="bottomMargin">
                    <number>0</number>
@@ -7742,18 +7757,6 @@ padding-left: 5px;
                       <horstretch>0</horstretch>
                       <verstretch>0</verstretch>
                      </sizepolicy>
-                    </property>
-                    <property name="minimumSize">
-                     <size>
-                      <width>0</width>
-                      <height>90</height>
-                     </size>
-                    </property>
-                    <property name="maximumSize">
-                     <size>
-                      <width>280</width>
-                      <height>90</height>
-                     </size>
                     </property>
                     <property name="styleSheet">
                      <string notr="true">QFrame{
@@ -7769,1627 +7772,509 @@ padding-left: 10px;
 padding-right: 10px;
 }</string>
                     </property>
-                    <layout class="QVBoxLayout" name="verticalLayout_53">
+                    <layout class="QVBoxLayout" name="ferramenta_layout">
                      <property name="spacing">
-                      <number>9</number>
+                      <number>6</number>
                      </property>
                      <property name="leftMargin">
-                      <number>1</number>
+                      <number>12</number>
                      </property>
                      <property name="topMargin">
-                      <number>9</number>
+                      <number>12</number>
                      </property>
                      <property name="rightMargin">
-                      <number>1</number>
+                      <number>12</number>
                      </property>
                      <property name="bottomMargin">
-                      <number>9</number>
+                      <number>12</number>
                      </property>
                      <item>
-                      <widget class="QWidget" name="widget_76" native="true">
+                      <widget class="QLabel" name="ferramenta_label">
+                       <property name="minimumSize">
+                        <size>
+                         <width>0</width>
+                         <height>26</height>
+                        </size>
+                       </property>
+                       <property name="maximumSize">
+                        <size>
+                         <width>16777215</width>
+                         <height>26</height>
+                        </size>
+                       </property>
+                       <property name="layoutDirection">
+                        <enum>Qt::LeftToRight</enum>
+                       </property>
+                       <property name="styleSheet">
+                        <string notr="true">QLabel{
+    border: none;
+    color: #FFFFFF;
+    background: transparent;
+	font: 15pt "Barlow Condensed SemiBold";
+    padding: 0px;
+}</string>
+                       </property>
+                       <property name="text">
+                        <string>FERRAMENTA</string>
+                       </property>
+                       <property name="alignment">
+                        <set>Qt::AlignLeft|Qt::AlignVCenter</set>
+                       </property>
+                       <property name="margin">
+                        <number>0</number>
+                       </property>
+                       <property name="indent">
+                        <number>0</number>
+                       </property>
+                      </widget>
+                     </item>
+                     <item>
+                      <widget class="VCPLineEdit" name="tool_number_entry_touch_panel">
+                       <property name="enabled">
+                        <bool>false</bool>
+                       </property>
                        <property name="sizePolicy">
-                        <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                        <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
                          <horstretch>0</horstretch>
                          <verstretch>0</verstretch>
                         </sizepolicy>
                        </property>
-                       <layout class="QHBoxLayout" name="horizontalLayout_92">
-                        <property name="spacing">
-                         <number>15</number>
-                        </property>
-                        <property name="sizeConstraint">
-                         <enum>QLayout::SetDefaultConstraint</enum>
-                        </property>
-                        <property name="leftMargin">
-                         <number>2</number>
-                        </property>
-                        <property name="topMargin">
-                         <number>2</number>
-                        </property>
-                        <property name="rightMargin">
-                         <number>2</number>
-                        </property>
-                        <property name="bottomMargin">
-                         <number>2</number>
-                        </property>
-                        <item>
-                         <widget class="QWidget" name="widget_72" native="true">
-                          <property name="sizePolicy">
-                           <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                            <horstretch>0</horstretch>
-                            <verstretch>0</verstretch>
-                           </sizepolicy>
-                          </property>
-                          <layout class="QHBoxLayout" name="horizontalLayout_84">
-                           <property name="spacing">
-                            <number>15</number>
-                           </property>
-                           <property name="sizeConstraint">
-                            <enum>QLayout::SetDefaultConstraint</enum>
-                           </property>
-                           <property name="leftMargin">
-                            <number>2</number>
-                           </property>
-                           <property name="topMargin">
-                            <number>6</number>
-                           </property>
-                           <property name="rightMargin">
-                            <number>2</number>
-                           </property>
-                           <property name="bottomMargin">
-                            <number>6</number>
-                           </property>
-                           <item>
-                            <widget class="SubCallButton" name="m6_tool_call_touch_panel">
-                             <property name="enabled">
-                              <bool>false</bool>
-                             </property>
-                             <property name="sizePolicy">
-                              <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                               <horstretch>100</horstretch>
-                               <verstretch>0</verstretch>
-                              </sizepolicy>
-                             </property>
-                             <property name="minimumSize">
-                              <size>
-                               <width>100</width>
-                               <height>45</height>
-                              </size>
-                             </property>
-                             <property name="maximumSize">
-                              <size>
-                               <width>16777215</width>
-                               <height>45</height>
-                              </size>
-                             </property>
-                             <property name="styleSheet">
-                              <string notr="true">.SubCallButton {
+                       <property name="minimumSize">
+                        <size>
+                         <width>0</width>
+                         <height>94</height>
+                        </size>
+                       </property>
+                       <property name="maximumSize">
+                        <size>
+                         <width>16777215</width>
+                         <height>94</height>
+                        </size>
+                       </property>
+                       <property name="styleSheet">
+                        <string notr="true">VCPLineEdit {
+    color: #3DDC84;
+    background: #2C3137;
+    border: 2px solid #5A6066;
+    border-radius: 6px;
+    font: 32pt "Barlow Condensed SemiBold";
+}
+
+VCPLineEdit:focus {
+    border-color: #00A3B1;
+}</string>
+                       </property>
+                       <property name="alignment">
+                        <set>Qt::AlignCenter</set>
+                       </property>
+                       <property name="rules" stdset="0">
+                        <string>[{"channels": [{"url": "tooltable:current_tool?tool_number", "trigger": true}], "property": "Text", "expression": "str(ch[0])", "name": "update tool num"}, {"channels": [{"url": "status:task_state?text", "trigger": true}, {"url": "status:interp_state?text", "trigger": true}], "property": "Enable", "expression": "ch[0] == 'On' and ch[1] == 'Idle'", "name": "enable/disable"}]</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item>
+                      <widget class="SubCallButton" name="m6_tool_call_touch_panel">
+                       <property name="enabled">
+                        <bool>false</bool>
+                       </property>
+                       <property name="sizePolicy">
+                        <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                         <horstretch>0</horstretch>
+                         <verstretch>0</verstretch>
+                        </sizepolicy>
+                       </property>
+                       <property name="minimumSize">
+                        <size>
+                         <width>0</width>
+                         <height>94</height>
+                        </size>
+                       </property>
+                       <property name="maximumSize">
+                        <size>
+                         <width>16777215</width>
+                         <height>94</height>
+                        </size>
+                       </property>
+                       <property name="styleSheet">
+                        <string notr="true">.SubCallButton {
     color: #FFFFFF;
-    border-color: #2E343C;
-    border-style: solid;
-    border-radius: 4px;
-    border-width: 2px;
-    background: qlineargradient(spread:pad, x1:0, y1:1, x2:0, y2:0, stop:0 #5A6268, stop:0.169312 #5A6268, stop:0.328042 #5A6268, stop:0.492063 #5A6268, stop:0.703704 #5A6268, stop:0.86 #5A6268, stop:1 #5A6268);
-}
-
-.SubCallButton {
-    font-family: "Barlow Condensed SemiBold";
-    font-size: 14pt;
-}
-
-.SubCallButton:disabled {
-    border-color: #2E343C;
+    background: #5A6268;
+    border: 2px solid #2E343C;
+    border-radius: 6px;
+    font: 26pt "Barlow Condensed SemiBold";
 }
 
 .SubCallButton:hover {
-    background:  qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
-                                     stop: 0 #68717A, stop: 1.0 #68717A);
+    background: #68717A;
 }
 
 .SubCallButton:pressed {
-    background:  #4A5157;
+    background: #4A5157;
 }
 
-.SubCallButton:checked[option="true"] {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-
-.SubCallButton:checked {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}</string>
-                             </property>
-                             <property name="text">
-                              <string>T</string>
-                             </property>
-                             <property name="filename" stdset="0">
-                              <string>m6_tool_call_touch_panel.ngc</string>
-                             </property>
-                            </widget>
-                           </item>
-                           <item>
-                            <widget class="VCPLineEdit" name="tool_number_entry_touch_panel">
-                             <property name="enabled">
-                              <bool>false</bool>
-                             </property>
-                             <property name="sizePolicy">
-                              <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                               <horstretch>100</horstretch>
-                               <verstretch>0</verstretch>
-                              </sizepolicy>
-                             </property>
-                             <property name="minimumSize">
-                              <size>
-                               <width>100</width>
-                               <height>40</height>
-                              </size>
-                             </property>
-                             <property name="maximumSize">
-                              <size>
-                               <width>16777215</width>
-                               <height>40</height>
-                              </size>
-                             </property>
-                             <property name="styleSheet">
-                              <string notr="true">VCPLineEdit {
-    border-style: transparent;
+.SubCallButton:disabled {
+    color: #A9B0B5;
+    background: #3A4047;
     border-color: #5A6066;
-    border-width: 1px;
-    border-radius: 4px;
-    color: #3DDC84;
-    background: #2C3137;
-	font: 75 16pt "Barlow Condensed";
-}</string>
-                             </property>
-                             <property name="alignment">
-                              <set>Qt::AlignCenter</set>
-                             </property>
-                             <property name="rules" stdset="0">
-                              <string>[{"channels": [{"url": "tooltable:current_tool?tool_number", "trigger": true}], "property": "Text", "expression": "str(ch[0])", "name": "update tool num"}, {"channels": [{"url": "status:task_state?text", "trigger": true}, {"url": "status:interp_state?text", "trigger": true}], "property": "Enable", "expression": "ch[0] == 'On' and ch[1] == 'Idle'", "name": "enable/disable"}]</string>
-                             </property>
-                            </widget>
-                           </item>
-                          </layout>
-                         </widget>
-                        </item>
-                       </layout>
-                      </widget>
-                     </item>
-                    </layout>
-                   </widget>
-                  </item>
-                  <item>
-                   <widget class="QWidget" name="widget_17" native="true">
-                    <property name="sizePolicy">
-                     <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-                      <horstretch>0</horstretch>
-                      <verstretch>1</verstretch>
-                     </sizepolicy>
-                    </property>
-                    <layout class="QVBoxLayout" name="verticalLayout_6">
-                     <item>
-                      <widget class="StatusLabel" name="tool_length_8">
-                       <property name="sizePolicy">
-                        <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-                         <horstretch>0</horstretch>
-                         <verstretch>1</verstretch>
-                        </sizepolicy>
-                       </property>
-                       <property name="styleSheet">
-                        <string notr="true">QLabel {
-    border-style: transparent;
-    border-color: #5A6066;
-    border-width: 1px;
-    border-radius: 4px;
-    color: #3DDC84;
-    background: #2C3137;
-	font: 75 13pt "Barlow Condensed";
 }</string>
                        </property>
                        <property name="text">
-                        <string>Sem Ferramenta</string>
+                        <string>CHAMAR T</string>
+                       </property>
+                       <property name="filename" stdset="0">
+                        <string>m6_tool_call_touch_panel.ngc</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item>
+                      <spacer name="ferramenta_spacer">
+                       <property name="orientation">
+                        <enum>Qt::Vertical</enum>
+                       </property>
+                       <property name="sizeType">
+                        <enum>QSizePolicy::Fixed</enum>
+                       </property>
+                       <property name="sizeHint" stdset="0">
+                        <size>
+                         <width>20</width>
+                         <height>24</height>
+                        </size>
+                       </property>
+                      </spacer>
+                     </item>
+                     <item>
+                      <widget class="QLabel" name="corretores_label">
+                       <property name="minimumSize">
+                        <size>
+                         <width>0</width>
+                         <height>26</height>
+                        </size>
+                       </property>
+                       <property name="maximumSize">
+                        <size>
+                         <width>16777215</width>
+                         <height>26</height>
+                        </size>
+                       </property>
+                       <property name="layoutDirection">
+                        <enum>Qt::LeftToRight</enum>
+                       </property>
+                       <property name="styleSheet">
+                        <string notr="true">QLabel{
+    border: none;
+    color: #FFFFFF;
+    background: transparent;
+	font: 15pt "Barlow Condensed SemiBold";
+    padding: 0px;
+}</string>
+                       </property>
+                       <property name="text">
+                        <string>CORRETORES</string>
                        </property>
                        <property name="alignment">
-                        <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
+                        <set>Qt::AlignLeft|Qt::AlignVCenter</set>
                        </property>
-                       <property name="wordWrap">
-                        <bool>true</bool>
+                       <property name="margin">
+                        <number>0</number>
                        </property>
                        <property name="indent">
-                        <number>4</number>
+                        <number>0</number>
                        </property>
-                       <property name="rules" stdset="0">
-                        <string>[{"channels": [{"url": "tooltable:current_tool?Remark", "trigger": true}], "property": "Text", "expression": "ch[0]", "name": "tool_remark"}]</string>
+                      </widget>
+                     </item>
+                     <item>
+                      <layout class="QVBoxLayout" name="corretores_layout">
+                       <property name="spacing">
+                        <number>6</number>
                        </property>
-                       <property name="format" stdset="0">
-                        <string>{:.3f}</string>
+                       <property name="leftMargin">
+                        <number>0</number>
                        </property>
-                       <property name="statusItem" stdset="0">
-                        <string>tool_offset.3</string>
+                       <property name="topMargin">
+                        <number>0</number>
+                       </property>
+                       <property name="rightMargin">
+                        <number>0</number>
+                       </property>
+                       <property name="bottomMargin">
+                        <number>0</number>
+                       </property>
+                       <item>
+                        <layout class="QHBoxLayout" name="horizontalLayout_32">
+                         <property name="spacing">
+                          <number>6</number>
+                         </property>
+                         <property name="leftMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="topMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="rightMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="bottomMargin">
+                          <number>0</number>
+                         </property>
+                         <item>
+                          <widget class="QLabel" name="label_54">
+                           <property name="sizePolicy">
+                            <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                             <horstretch>0</horstretch>
+                             <verstretch>0</verstretch>
+                            </sizepolicy>
+                           </property>
+                           <property name="minimumSize">
+                            <size>
+                             <width>24</width>
+                             <height>44</height>
+                            </size>
+                           </property>
+                           <property name="maximumSize">
+                            <size>
+                             <width>24</width>
+                             <height>44</height>
+                            </size>
+                           </property>
+                           <property name="styleSheet">
+                            <string notr="true">QLabel{
+font: 15pt "Barlow Condensed SemiBold";
+color: #FFFFFF;
+padding-right: 0px;
+padding-left: 0px;
+border-style: transparent;
+background-color: transparent;
+}</string>
+                           </property>
+                           <property name="text">
+                            <string>X</string>
+                           </property>
+                           <property name="alignment">
+                            <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+                           </property>
+                           <property name="wordWrap">
+                            <bool>true</bool>
+                           </property>
+                           <property name="indent">
+                            <number>0</number>
+                           </property>
+                          </widget>
+                         </item>
+                         <item>
+                          <widget class="StatusLabel" name="tool_diameter_7">
+                           <property name="sizePolicy">
+                            <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                             <horstretch>0</horstretch>
+                             <verstretch>0</verstretch>
+                            </sizepolicy>
+                           </property>
+                           <property name="minimumSize">
+                            <size>
+                             <width>120</width>
+                             <height>44</height>
+                            </size>
+                           </property>
+                           <property name="maximumSize">
+                            <size>
+                             <width>16777215</width>
+                             <height>44</height>
+                            </size>
+                           </property>
+                           <property name="styleSheet">
+                            <string notr="true">QLabel {
+    border-style: transparent;
+    border-color: #5A6066;
+    border-width: 1px;
+    border-radius: 4px;
+    color: #FFFFFF;
+    background: #3A4047;
+	font: 18pt "Barlow Condensed SemiBold";
+}</string>
+                           </property>
+                           <property name="text">
+                            <string>0.0000</string>
+                           </property>
+                           <property name="alignment">
+                            <set>Qt::AlignCenter</set>
+                           </property>
+                           <property name="rules" stdset="0">
+                            <string>[{"channels": [{"url": "tooltable:current_tool?x", "trigger": true}, {"url": "status:linear_units?text", "trigger": false}], "property": "Text", "expression": "\"{:.4f}\".format(ch[0]) if ch[1] == 'in' else \"{:.4f}\".format(ch[0])", "name": "x_offset"}]</string>
+                           </property>
+                           <property name="format" stdset="0">
+                            <string>{:.3f}</string>
+                           </property>
+                           <property name="statusItem" stdset="0">
+                            <string>tool_offset.3</string>
+                           </property>
+                          </widget>
+                         </item>
+                        </layout>
+                       </item>
+                       <item>
+                        <layout class="QHBoxLayout" name="horizontalLayout_30">
+                         <property name="spacing">
+                          <number>6</number>
+                         </property>
+                         <property name="leftMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="topMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="rightMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="bottomMargin">
+                          <number>0</number>
+                         </property>
+                         <item>
+                          <widget class="QLabel" name="label_53">
+                           <property name="sizePolicy">
+                            <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                             <horstretch>0</horstretch>
+                             <verstretch>0</verstretch>
+                            </sizepolicy>
+                           </property>
+                           <property name="minimumSize">
+                            <size>
+                             <width>24</width>
+                             <height>44</height>
+                            </size>
+                           </property>
+                           <property name="maximumSize">
+                            <size>
+                             <width>24</width>
+                             <height>44</height>
+                            </size>
+                           </property>
+                           <property name="styleSheet">
+                            <string notr="true">QLabel{
+font: 15pt "Barlow Condensed SemiBold";
+color: #FFFFFF;
+padding-right: 0px;
+padding-left: 0px;
+border-style: transparent;
+background-color: transparent;
+}</string>
+                           </property>
+                           <property name="text">
+                            <string>Z</string>
+                           </property>
+                           <property name="alignment">
+                            <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+                           </property>
+                           <property name="wordWrap">
+                            <bool>true</bool>
+                           </property>
+                           <property name="indent">
+                            <number>0</number>
+                           </property>
+                          </widget>
+                         </item>
+                         <item>
+                          <widget class="StatusLabel" name="tool_diameter_6">
+                           <property name="sizePolicy">
+                            <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                             <horstretch>0</horstretch>
+                             <verstretch>0</verstretch>
+                            </sizepolicy>
+                           </property>
+                           <property name="minimumSize">
+                            <size>
+                             <width>120</width>
+                             <height>44</height>
+                            </size>
+                           </property>
+                           <property name="maximumSize">
+                            <size>
+                             <width>16777215</width>
+                             <height>44</height>
+                            </size>
+                           </property>
+                           <property name="styleSheet">
+                            <string notr="true">QLabel {
+    border-style: transparent;
+    border-color: #5A6066;
+    border-width: 1px;
+    border-radius: 4px;
+    color: #FFFFFF;
+    background: #3A4047;
+	font: 18pt "Barlow Condensed SemiBold";
+}</string>
+                           </property>
+                           <property name="text">
+                            <string>0.0000</string>
+                           </property>
+                           <property name="alignment">
+                            <set>Qt::AlignCenter</set>
+                           </property>
+                           <property name="rules" stdset="0">
+                            <string>[{"channels": [{"url": "tooltable:current_tool?z", "trigger": true}, {"url": "status:linear_units?text", "trigger": false}], "property": "Text", "expression": "\"{:.4f}\".format(ch[0]) if ch[1] == 'in' else \"{:.4f}\".format(ch[0])", "name": "z_offset"}]</string>
+                           </property>
+                           <property name="format" stdset="0">
+                            <string>{:.3f}</string>
+                           </property>
+                           <property name="statusItem" stdset="0">
+                            <string>tool_offset.3</string>
+                           </property>
+                          </widget>
+                         </item>
+                        </layout>
+                       </item>
+                      </layout>
+                     </item>
+                     <item>
+                      <widget class="ActionButton" name="m01_break_button_20">
+                       <property name="sizePolicy">
+                        <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                         <horstretch>0</horstretch>
+                         <verstretch>0</verstretch>
+                        </sizepolicy>
+                       </property>
+                       <property name="minimumSize">
+                        <size>
+                         <width>0</width>
+                         <height>94</height>
+                        </size>
+                       </property>
+                       <property name="maximumSize">
+                        <size>
+                         <width>16777215</width>
+                         <height>94</height>
+                        </size>
+                       </property>
+                       <property name="focusPolicy">
+                        <enum>Qt::NoFocus</enum>
+                       </property>
+                       <property name="styleSheet">
+                        <string notr="true">.ActionButton {
+    color: #FFFFFF;
+    background: #5A6268;
+    border: 2px solid #2E343C;
+    border-radius: 6px;
+    font: 26pt "Barlow Condensed SemiBold";
+}
+
+.ActionButton:hover {
+    background: #68717A;
+}
+
+.ActionButton:pressed {
+    background: #4A5157;
+}
+
+.ActionButton:disabled {
+    color: #A9B0B5;
+    background: #3A4047;
+    border-color: #5A6066;
+}</string>
+                       </property>
+                       <property name="text">
+                        <string>ZERAR FERRAM.</string>
                        </property>
                       </widget>
                      </item>
                     </layout>
-                   </widget>
-                  </item>
-                  <item>
-                   <widget class="QLabel" name="tool_orientation_label">
-                    <property name="sizePolicy">
-                     <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                      <horstretch>0</horstretch>
-                      <verstretch>0</verstretch>
-                     </sizepolicy>
-                    </property>
-                    <property name="minimumSize">
-                     <size>
-                      <width>0</width>
-                      <height>42</height>
-                     </size>
-                    </property>
-                    <property name="maximumSize">
-                     <size>
-                      <width>16777215</width>
-                      <height>42</height>
-                     </size>
-                    </property>
-                    <property name="styleSheet">
-                     <string notr="true">QLabel{
-    color: #FFFFFF;
-	font: 15pt "Barlow Condensed SemiBold";
-    border-style: solid;
-    border-color: #5A6066;
-    border-width: 1px;
-    border-radius: 3px;
-    background-color: #4B5158;
-    padding: -5px;
-}</string>
-                    </property>
-                    <property name="text">
-                     <string>ORIENTACAO FERRAM.</string>
-                    </property>
-                    <property name="alignment">
-                     <set>Qt::AlignCenter</set>
-                    </property>
-                   </widget>
-                  </item>
-                  <item>
-                   <widget class="QWidget" name="widget_14" native="true">
-                    <property name="maximumSize">
-                     <size>
-                      <width>16777215</width>
-                      <height>15</height>
-                     </size>
-                    </property>
-                   </widget>
-                  </item>
-                  <item>
-                   <widget class="QStackedWidget" name="stackedWidget_82">
-                    <property name="sizePolicy">
-                     <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                      <horstretch>0</horstretch>
-                      <verstretch>0</verstretch>
-                     </sizepolicy>
-                    </property>
-                    <property name="minimumSize">
-                     <size>
-                      <width>250</width>
-                      <height>250</height>
-                     </size>
-                    </property>
-                    <property name="maximumSize">
-                     <size>
-                      <width>250</width>
-                      <height>250</height>
-                     </size>
-                    </property>
-                    <property name="currentIndex">
-                     <number>0</number>
-                    </property>
-                    <widget class="QWidget" name="stackedWidget_82Page1">
-                     <layout class="QGridLayout" name="gridLayout_8">
-                      <property name="leftMargin">
-                       <number>5</number>
-                      </property>
-                      <property name="topMargin">
-                       <number>0</number>
-                      </property>
-                      <property name="rightMargin">
-                       <number>0</number>
-                      </property>
-                      <property name="bottomMargin">
-                       <number>0</number>
-                      </property>
-                      <property name="spacing">
-                       <number>0</number>
-                      </property>
-                      <item row="2" column="1">
-                       <widget class="ActionButton" name="lathe_control_point_9">
-                        <property name="enabled">
-                         <bool>false</bool>
-                        </property>
-                        <property name="sizePolicy">
-                         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                          <horstretch>0</horstretch>
-                          <verstretch>0</verstretch>
-                         </sizepolicy>
-                        </property>
-                        <property name="minimumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="maximumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="styleSheet">
-                         <string notr="true">ActionButton{
-    border: none;
-    background: none;
-}
-
-ActionButton:pressed {
-    background:  #4A5157;
-}
-
-ActionButton:checked[option="true"] {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-
-ActionButton:checked {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-</string>
-                        </property>
-                        <property name="icon">
-                         <iconset resource="probe_basic_lathe.qrc">
-                          <normaloff>:/images/lathe_control_point_9.png</normaloff>:/images/lathe_control_point_9.png</iconset>
-                        </property>
-                        <property name="iconSize">
-                         <size>
-                          <width>50</width>
-                          <height>50</height>
-                         </size>
-                        </property>
-                        <property name="checkable">
-                         <bool>true</bool>
-                        </property>
-                        <property name="autoExclusive">
-                         <bool>true</bool>
-                        </property>
-                        <property name="rules" stdset="0">
-                         <string>[{"channels": [{"url": "status:tool_table", "trigger": true}, {"url": "status:tool_in_spindle", "trigger": true}], "property": "Checked", "expression": "True if ch[0][ch[1]].orientation == 9 else False", "name": "orientation_9"}]</string>
-                        </property>
-                        <attribute name="buttonGroup">
-                         <string notr="true">lathecontrolpointbtngroup</string>
-                        </attribute>
-                       </widget>
-                      </item>
-                      <item row="2" column="0">
-                       <widget class="ActionButton" name="lathe_control_point_5">
-                        <property name="enabled">
-                         <bool>false</bool>
-                        </property>
-                        <property name="sizePolicy">
-                         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                          <horstretch>0</horstretch>
-                          <verstretch>0</verstretch>
-                         </sizepolicy>
-                        </property>
-                        <property name="minimumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="maximumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="styleSheet">
-                         <string notr="true">ActionButton{
-    border: none;
-    background: none;
-}
-
-ActionButton:pressed {
-    background:  #4A5157;
-}
-
-ActionButton:checked[option="true"] {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-
-ActionButton:checked {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-</string>
-                        </property>
-                        <property name="icon">
-                         <iconset resource="probe_basic_lathe.qrc">
-                          <normaloff>:/images/lathe_control_point_5.png</normaloff>:/images/lathe_control_point_5.png</iconset>
-                        </property>
-                        <property name="iconSize">
-                         <size>
-                          <width>65</width>
-                          <height>65</height>
-                         </size>
-                        </property>
-                        <property name="checkable">
-                         <bool>true</bool>
-                        </property>
-                        <property name="autoExclusive">
-                         <bool>true</bool>
-                        </property>
-                        <property name="rules" stdset="0">
-                         <string>[{"channels": [{"url": "status:tool_table", "trigger": true}, {"url": "status:tool_in_spindle", "trigger": true}], "property": "Checked", "expression": "True if ch[0][ch[1]].orientation == 5 else False", "name": "orientation_5"}]</string>
-                        </property>
-                        <attribute name="buttonGroup">
-                         <string notr="true">lathecontrolpointbtngroup</string>
-                        </attribute>
-                       </widget>
-                      </item>
-                      <item row="2" column="2">
-                       <widget class="ActionButton" name="lathe_control_point_7">
-                        <property name="enabled">
-                         <bool>false</bool>
-                        </property>
-                        <property name="sizePolicy">
-                         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                          <horstretch>0</horstretch>
-                          <verstretch>0</verstretch>
-                         </sizepolicy>
-                        </property>
-                        <property name="minimumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="maximumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="styleSheet">
-                         <string notr="true">ActionButton{
-    border: none;
-    background: none;
-}
-
-ActionButton:pressed {
-    background:  #4A5157;
-}
-
-ActionButton:checked[option="true"] {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-
-ActionButton:checked {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-</string>
-                        </property>
-                        <property name="icon">
-                         <iconset resource="probe_basic_lathe.qrc">
-                          <normaloff>:/images/lathe_control_point_7.png</normaloff>:/images/lathe_control_point_7.png</iconset>
-                        </property>
-                        <property name="iconSize">
-                         <size>
-                          <width>65</width>
-                          <height>65</height>
-                         </size>
-                        </property>
-                        <property name="checkable">
-                         <bool>true</bool>
-                        </property>
-                        <property name="autoExclusive">
-                         <bool>true</bool>
-                        </property>
-                        <property name="rules" stdset="0">
-                         <string>[{"channels": [{"url": "status:tool_table", "trigger": true}, {"url": "status:tool_in_spindle", "trigger": true}], "property": "Enable", "expression": "True if ch[0][ch[1]].orientation == 7 else False", "name": "orientation_7"}]</string>
-                        </property>
-                        <attribute name="buttonGroup">
-                         <string notr="true">lathecontrolpointbtngroup</string>
-                        </attribute>
-                       </widget>
-                      </item>
-                      <item row="3" column="2">
-                       <widget class="ActionButton" name="lathe_control_point_2">
-                        <property name="enabled">
-                         <bool>false</bool>
-                        </property>
-                        <property name="sizePolicy">
-                         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                          <horstretch>0</horstretch>
-                          <verstretch>0</verstretch>
-                         </sizepolicy>
-                        </property>
-                        <property name="minimumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="maximumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="styleSheet">
-                         <string notr="true">ActionButton{
-    border: none;
-    background: none;
-}
-
-ActionButton:pressed {
-    background:  #4A5157;
-}
-
-ActionButton:checked[option="true"] {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-
-ActionButton:checked {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-</string>
-                        </property>
-                        <property name="icon">
-                         <iconset resource="probe_basic_lathe.qrc">
-                          <normaloff>:/images/lathe_control_point_2.png</normaloff>:/images/lathe_control_point_2.png</iconset>
-                        </property>
-                        <property name="iconSize">
-                         <size>
-                          <width>65</width>
-                          <height>65</height>
-                         </size>
-                        </property>
-                        <property name="checkable">
-                         <bool>true</bool>
-                        </property>
-                        <property name="autoExclusive">
-                         <bool>true</bool>
-                        </property>
-                        <property name="rules" stdset="0">
-                         <string>[{"channels": [{"url": "status:tool_table", "trigger": true}, {"url": "status:tool_in_spindle", "trigger": true}], "property": "Checked", "expression": "True if ch[0][ch[1]].orientation == 2 else False", "name": "orientation_2"}]</string>
-                        </property>
-                        <attribute name="buttonGroup">
-                         <string notr="true">lathecontrolpointbtngroup</string>
-                        </attribute>
-                       </widget>
-                      </item>
-                      <item row="1" column="2">
-                       <widget class="ActionButton" name="lathe_control_point_3">
-                        <property name="enabled">
-                         <bool>false</bool>
-                        </property>
-                        <property name="sizePolicy">
-                         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                          <horstretch>0</horstretch>
-                          <verstretch>0</verstretch>
-                         </sizepolicy>
-                        </property>
-                        <property name="minimumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="maximumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="styleSheet">
-                         <string notr="true">ActionButton{
-    border: none;
-    background: none;
-}
-
-ActionButton:pressed {
-    background:  #4A5157;
-}
-
-ActionButton:checked[option="true"] {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-
-ActionButton:checked {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-</string>
-                        </property>
-                        <property name="icon">
-                         <iconset resource="probe_basic_lathe.qrc">
-                          <normaloff>:/images/lathe_control_point_3.png</normaloff>:/images/lathe_control_point_3.png</iconset>
-                        </property>
-                        <property name="iconSize">
-                         <size>
-                          <width>65</width>
-                          <height>65</height>
-                         </size>
-                        </property>
-                        <property name="checkable">
-                         <bool>true</bool>
-                        </property>
-                        <property name="autoExclusive">
-                         <bool>true</bool>
-                        </property>
-                        <property name="rules" stdset="0">
-                         <string>[{"channels": [{"url": "status:tool_table", "trigger": true}, {"url": "status:tool_in_spindle", "trigger": true}], "property": "Checked", "expression": "True if ch[0][ch[1]].orientation == 3 else False", "name": "orientation_3"}]</string>
-                        </property>
-                        <attribute name="buttonGroup">
-                         <string notr="true">lathecontrolpointbtngroup</string>
-                        </attribute>
-                       </widget>
-                      </item>
-                      <item row="3" column="1">
-                       <widget class="ActionButton" name="lathe_control_point_6">
-                        <property name="enabled">
-                         <bool>false</bool>
-                        </property>
-                        <property name="sizePolicy">
-                         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                          <horstretch>0</horstretch>
-                          <verstretch>0</verstretch>
-                         </sizepolicy>
-                        </property>
-                        <property name="minimumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="maximumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="styleSheet">
-                         <string notr="true">ActionButton{
-    border: none;
-    background: none;
-}
-
-ActionButton:pressed {
-    background:  #4A5157;
-}
-
-ActionButton:checked[option="true"] {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-
-ActionButton:checked {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-</string>
-                        </property>
-                        <property name="icon">
-                         <iconset resource="probe_basic_lathe.qrc">
-                          <normaloff>:/images/lathe_control_point_6.png</normaloff>:/images/lathe_control_point_6.png</iconset>
-                        </property>
-                        <property name="iconSize">
-                         <size>
-                          <width>65</width>
-                          <height>65</height>
-                         </size>
-                        </property>
-                        <property name="checkable">
-                         <bool>true</bool>
-                        </property>
-                        <property name="autoExclusive">
-                         <bool>true</bool>
-                        </property>
-                        <property name="rules" stdset="0">
-                         <string>[{"channels": [{"url": "status:tool_table", "trigger": true}, {"url": "status:tool_in_spindle", "trigger": true}], "property": "Checked", "expression": "True if ch[0][ch[1]].orientation == 6 else False", "name": "orientation_6"}]</string>
-                        </property>
-                        <attribute name="buttonGroup">
-                         <string notr="true">lathecontrolpointbtngroup</string>
-                        </attribute>
-                       </widget>
-                      </item>
-                      <item row="1" column="0">
-                       <widget class="ActionButton" name="lathe_control_point_4">
-                        <property name="enabled">
-                         <bool>false</bool>
-                        </property>
-                        <property name="sizePolicy">
-                         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                          <horstretch>0</horstretch>
-                          <verstretch>0</verstretch>
-                         </sizepolicy>
-                        </property>
-                        <property name="minimumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="maximumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="styleSheet">
-                         <string notr="true">ActionButton{
-    border: none;
-    background: none;
-}
-
-ActionButton:pressed {
-    background:  #4A5157;
-}
-
-ActionButton:checked[option="true"] {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-
-ActionButton:checked {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-</string>
-                        </property>
-                        <property name="icon">
-                         <iconset resource="probe_basic_lathe.qrc">
-                          <normaloff>:/images/lathe_control_point_4.png</normaloff>:/images/lathe_control_point_4.png</iconset>
-                        </property>
-                        <property name="iconSize">
-                         <size>
-                          <width>65</width>
-                          <height>65</height>
-                         </size>
-                        </property>
-                        <property name="checkable">
-                         <bool>true</bool>
-                        </property>
-                        <property name="autoExclusive">
-                         <bool>true</bool>
-                        </property>
-                        <property name="rules" stdset="0">
-                         <string>[{"channels": [{"url": "status:tool_table", "trigger": true}, {"url": "status:tool_in_spindle", "trigger": true}], "property": "Checked", "expression": "True if ch[0][ch[1]].orientation ==4 else False", "name": "orientation_4"}]</string>
-                        </property>
-                        <attribute name="buttonGroup">
-                         <string notr="true">lathecontrolpointbtngroup</string>
-                        </attribute>
-                       </widget>
-                      </item>
-                      <item row="3" column="0">
-                       <widget class="ActionButton" name="lathe_control_point_1">
-                        <property name="enabled">
-                         <bool>false</bool>
-                        </property>
-                        <property name="sizePolicy">
-                         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                          <horstretch>0</horstretch>
-                          <verstretch>0</verstretch>
-                         </sizepolicy>
-                        </property>
-                        <property name="minimumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="maximumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="styleSheet">
-                         <string notr="true">ActionButton{
-    border: none;
-    background: none;
-}
-
-ActionButton:pressed {
-    background:  #4A5157;
-}
-
-ActionButton:checked[option="true"] {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-
-ActionButton:checked {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-</string>
-                        </property>
-                        <property name="icon">
-                         <iconset resource="probe_basic_lathe.qrc">
-                          <normaloff>:/images/lathe_control_point_1.png</normaloff>:/images/lathe_control_point_1.png</iconset>
-                        </property>
-                        <property name="iconSize">
-                         <size>
-                          <width>65</width>
-                          <height>65</height>
-                         </size>
-                        </property>
-                        <property name="checkable">
-                         <bool>true</bool>
-                        </property>
-                        <property name="autoExclusive">
-                         <bool>true</bool>
-                        </property>
-                        <property name="rules" stdset="0">
-                         <string>[{"channels": [{"url": "status:tool_table", "trigger": true}, {"url": "status:tool_in_spindle", "trigger": true}], "property": "Checked", "expression": "True if ch[0][ch[1]].orientation == 1 else False", "name": "orientation_1"}]</string>
-                        </property>
-                        <attribute name="buttonGroup">
-                         <string notr="true">lathecontrolpointbtngroup</string>
-                        </attribute>
-                       </widget>
-                      </item>
-                      <item row="1" column="1">
-                       <widget class="ActionButton" name="lathe_control_point_8">
-                        <property name="enabled">
-                         <bool>false</bool>
-                        </property>
-                        <property name="sizePolicy">
-                         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                          <horstretch>0</horstretch>
-                          <verstretch>0</verstretch>
-                         </sizepolicy>
-                        </property>
-                        <property name="minimumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="maximumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="styleSheet">
-                         <string notr="true">ActionButton{
-    border: none;
-    background: none;
-}
-
-ActionButton:pressed {
-    background:  #4A5157;
-}
-
-ActionButton:checked[option="true"] {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-
-ActionButton:checked {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-</string>
-                        </property>
-                        <property name="icon">
-                         <iconset resource="probe_basic_lathe.qrc">
-                          <normaloff>:/images/lathe_control_point_8.png</normaloff>:/images/lathe_control_point_8.png</iconset>
-                        </property>
-                        <property name="iconSize">
-                         <size>
-                          <width>65</width>
-                          <height>65</height>
-                         </size>
-                        </property>
-                        <property name="checkable">
-                         <bool>true</bool>
-                        </property>
-                        <property name="autoExclusive">
-                         <bool>true</bool>
-                        </property>
-                        <property name="rules" stdset="0">
-                         <string>[{"channels": [{"url": "status:tool_table", "trigger": true}, {"url": "status:tool_in_spindle", "trigger": true}], "property": "Checked", "expression": "True if ch[0][ch[1]].orientation == 8 else False", "name": "orientation_8"}]</string>
-                        </property>
-                        <attribute name="buttonGroup">
-                         <string notr="true">lathecontrolpointbtngroup</string>
-                        </attribute>
-                       </widget>
-                      </item>
-                     </layout>
-                    </widget>
-                    <widget class="QWidget" name="page">
-                     <layout class="QGridLayout" name="gridLayout">
-                      <item row="1" column="0">
-                       <widget class="ActionButton" name="lathe_control_point_5_inverse">
-                        <property name="enabled">
-                         <bool>false</bool>
-                        </property>
-                        <property name="sizePolicy">
-                         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                          <horstretch>0</horstretch>
-                          <verstretch>0</verstretch>
-                         </sizepolicy>
-                        </property>
-                        <property name="minimumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="maximumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="styleSheet">
-                         <string notr="true">ActionButton{
-    border: none;
-    background: none;
-}
-
-ActionButton:pressed {
-    background:  #4A5157;
-}
-
-ActionButton:checked[option="true"] {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-
-ActionButton:checked {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-</string>
-                        </property>
-                        <property name="icon">
-                         <iconset resource="probe_basic_lathe.qrc">
-                          <normaloff>:/images/lathe_control_point_5_inverse.png</normaloff>:/images/lathe_control_point_5_inverse.png</iconset>
-                        </property>
-                        <property name="iconSize">
-                         <size>
-                          <width>65</width>
-                          <height>65</height>
-                         </size>
-                        </property>
-                        <property name="checkable">
-                         <bool>true</bool>
-                        </property>
-                        <property name="autoExclusive">
-                         <bool>true</bool>
-                        </property>
-                        <property name="rules" stdset="0">
-                         <string>[{"channels": [{"url": "status:tool_table", "trigger": false}, {"url": "status:tool_in_spindle", "trigger": true}], "property": "Checked", "expression": "True if ch[0][ch[1]].orientation == 5 else False", "name": "orientation_5"}]</string>
-                        </property>
-                       </widget>
-                      </item>
-                      <item row="0" column="0">
-                       <widget class="ActionButton" name="lathe_control_point_1_inverse">
-                        <property name="enabled">
-                         <bool>false</bool>
-                        </property>
-                        <property name="sizePolicy">
-                         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                          <horstretch>0</horstretch>
-                          <verstretch>0</verstretch>
-                         </sizepolicy>
-                        </property>
-                        <property name="minimumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="maximumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="styleSheet">
-                         <string notr="true">ActionButton{
-    border: none;
-    background: none;
-}
-
-ActionButton:pressed {
-    background:  #4A5157;
-}
-
-ActionButton:checked[option="true"] {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-
-ActionButton:checked {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-</string>
-                        </property>
-                        <property name="icon">
-                         <iconset resource="probe_basic_lathe.qrc">
-                          <normaloff>:/images/lathe_control_point_1_inverse.png</normaloff>:/images/lathe_control_point_1_inverse.png</iconset>
-                        </property>
-                        <property name="iconSize">
-                         <size>
-                          <width>65</width>
-                          <height>65</height>
-                         </size>
-                        </property>
-                        <property name="checkable">
-                         <bool>true</bool>
-                        </property>
-                        <property name="autoExclusive">
-                         <bool>true</bool>
-                        </property>
-                        <property name="rules" stdset="0">
-                         <string>[{"channels": [{"url": "status:tool_table", "trigger": false}, {"url": "status:tool_in_spindle", "trigger": true}], "property": "Checked", "expression": "True if ch[0][ch[1]].orientation == 1 else False", "name": "orientation_1"}]</string>
-                        </property>
-                       </widget>
-                      </item>
-                      <item row="1" column="1">
-                       <widget class="ActionButton" name="lathe_control_point_9_inverse">
-                        <property name="enabled">
-                         <bool>false</bool>
-                        </property>
-                        <property name="sizePolicy">
-                         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                          <horstretch>0</horstretch>
-                          <verstretch>0</verstretch>
-                         </sizepolicy>
-                        </property>
-                        <property name="minimumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="maximumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="styleSheet">
-                         <string notr="true">ActionButton{
-    border: none;
-    background: none;
-}
-
-ActionButton:pressed {
-    background:  #4A5157;
-}
-
-ActionButton:checked[option="true"] {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-
-ActionButton:checked {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-</string>
-                        </property>
-                        <property name="icon">
-                         <iconset resource="probe_basic_lathe.qrc">
-                          <normaloff>:/images/lathe_control_point_9_inverse.png</normaloff>:/images/lathe_control_point_9_inverse.png</iconset>
-                        </property>
-                        <property name="iconSize">
-                         <size>
-                          <width>50</width>
-                          <height>50</height>
-                         </size>
-                        </property>
-                        <property name="checkable">
-                         <bool>true</bool>
-                        </property>
-                        <property name="autoExclusive">
-                         <bool>true</bool>
-                        </property>
-                        <property name="rules" stdset="0">
-                         <string>[{"channels": [{"url": "status:tool_table", "trigger": false}, {"url": "status:tool_in_spindle", "trigger": true}], "property": "Checked", "expression": "True if ch[0][ch[1]].orientation == 9 else False", "name": "orientation_9"}]</string>
-                        </property>
-                       </widget>
-                      </item>
-                      <item row="1" column="2">
-                       <widget class="ActionButton" name="lathe_control_point_7_inverse">
-                        <property name="enabled">
-                         <bool>false</bool>
-                        </property>
-                        <property name="sizePolicy">
-                         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                          <horstretch>0</horstretch>
-                          <verstretch>0</verstretch>
-                         </sizepolicy>
-                        </property>
-                        <property name="minimumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="maximumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="styleSheet">
-                         <string notr="true">ActionButton{
-    border: none;
-    background: none;
-}
-
-ActionButton:pressed {
-    background:  #4A5157;
-}
-
-ActionButton:checked[option="true"] {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-
-ActionButton:checked {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-</string>
-                        </property>
-                        <property name="icon">
-                         <iconset resource="probe_basic_lathe.qrc">
-                          <normaloff>:/images/lathe_control_point_7_inverse.png</normaloff>:/images/lathe_control_point_7_inverse.png</iconset>
-                        </property>
-                        <property name="iconSize">
-                         <size>
-                          <width>65</width>
-                          <height>65</height>
-                         </size>
-                        </property>
-                        <property name="checkable">
-                         <bool>true</bool>
-                        </property>
-                        <property name="autoExclusive">
-                         <bool>true</bool>
-                        </property>
-                        <property name="rules" stdset="0">
-                         <string>[{"channels": [{"url": "status:tool_table", "trigger": false}, {"url": "status:tool_in_spindle", "trigger": true}], "property": "Enable", "expression": "True if ch[0][ch[1]].orientation == 7 else False", "name": "orientation_7"}]</string>
-                        </property>
-                       </widget>
-                      </item>
-                      <item row="0" column="1">
-                       <widget class="ActionButton" name="lathe_control_point_6_inverse">
-                        <property name="enabled">
-                         <bool>false</bool>
-                        </property>
-                        <property name="sizePolicy">
-                         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                          <horstretch>0</horstretch>
-                          <verstretch>0</verstretch>
-                         </sizepolicy>
-                        </property>
-                        <property name="minimumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="maximumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="styleSheet">
-                         <string notr="true">ActionButton{
-    border: none;
-    background: none;
-}
-
-ActionButton:pressed {
-    background:  #4A5157;
-}
-
-ActionButton:checked[option="true"] {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-
-ActionButton:checked {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-</string>
-                        </property>
-                        <property name="icon">
-                         <iconset resource="probe_basic_lathe.qrc">
-                          <normaloff>:/images/lathe_control_point_6_inverse.png</normaloff>:/images/lathe_control_point_6_inverse.png</iconset>
-                        </property>
-                        <property name="iconSize">
-                         <size>
-                          <width>65</width>
-                          <height>65</height>
-                         </size>
-                        </property>
-                        <property name="checkable">
-                         <bool>true</bool>
-                        </property>
-                        <property name="autoExclusive">
-                         <bool>true</bool>
-                        </property>
-                        <property name="rules" stdset="0">
-                         <string>[{"channels": [{"url": "status:tool_table", "trigger": false}, {"url": "status:tool_in_spindle", "trigger": true}], "property": "Checked", "expression": "True if ch[0][ch[1]].orientation == 6 else False", "name": "orientation_6"}]</string>
-                        </property>
-                       </widget>
-                      </item>
-                      <item row="0" column="2">
-                       <widget class="ActionButton" name="lathe_control_point_2_inverse">
-                        <property name="enabled">
-                         <bool>false</bool>
-                        </property>
-                        <property name="sizePolicy">
-                         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                          <horstretch>0</horstretch>
-                          <verstretch>0</verstretch>
-                         </sizepolicy>
-                        </property>
-                        <property name="minimumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="maximumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="styleSheet">
-                         <string notr="true">ActionButton{
-    border: none;
-    background: none;
-}
-
-ActionButton:pressed {
-    background:  #4A5157;
-}
-
-ActionButton:checked[option="true"] {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-
-ActionButton:checked {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-</string>
-                        </property>
-                        <property name="icon">
-                         <iconset resource="probe_basic_lathe.qrc">
-                          <normaloff>:/images/lathe_control_point_2_inverse.png</normaloff>:/images/lathe_control_point_2_inverse.png</iconset>
-                        </property>
-                        <property name="iconSize">
-                         <size>
-                          <width>65</width>
-                          <height>65</height>
-                         </size>
-                        </property>
-                        <property name="checkable">
-                         <bool>true</bool>
-                        </property>
-                        <property name="autoExclusive">
-                         <bool>true</bool>
-                        </property>
-                        <property name="rules" stdset="0">
-                         <string>[{"channels": [{"url": "status:tool_table", "trigger": false}, {"url": "status:tool_in_spindle", "trigger": true}], "property": "Checked", "expression": "True if ch[0][ch[1]].orientation == 2 else False", "name": "orientation_2"}]</string>
-                        </property>
-                       </widget>
-                      </item>
-                      <item row="2" column="2">
-                       <widget class="ActionButton" name="lathe_control_point_3_inverse">
-                        <property name="enabled">
-                         <bool>false</bool>
-                        </property>
-                        <property name="sizePolicy">
-                         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                          <horstretch>0</horstretch>
-                          <verstretch>0</verstretch>
-                         </sizepolicy>
-                        </property>
-                        <property name="minimumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="maximumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="styleSheet">
-                         <string notr="true">ActionButton{
-    border: none;
-    background: none;
-}
-
-ActionButton:pressed {
-    background:  #4A5157;
-}
-
-ActionButton:checked[option="true"] {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-
-ActionButton:checked {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-</string>
-                        </property>
-                        <property name="icon">
-                         <iconset resource="probe_basic_lathe.qrc">
-                          <normaloff>:/images/lathe_control_point_3_inverse.png</normaloff>:/images/lathe_control_point_3_inverse.png</iconset>
-                        </property>
-                        <property name="iconSize">
-                         <size>
-                          <width>65</width>
-                          <height>65</height>
-                         </size>
-                        </property>
-                        <property name="checkable">
-                         <bool>true</bool>
-                        </property>
-                        <property name="autoExclusive">
-                         <bool>true</bool>
-                        </property>
-                        <property name="rules" stdset="0">
-                         <string>[{"channels": [{"url": "status:tool_table", "trigger": false}, {"url": "status:tool_in_spindle", "trigger": true}], "property": "Checked", "expression": "True if ch[0][ch[1]].orientation == 3 else False", "name": "orientation_3"}]</string>
-                        </property>
-                       </widget>
-                      </item>
-                      <item row="2" column="1">
-                       <widget class="ActionButton" name="lathe_control_point_8_inverse">
-                        <property name="enabled">
-                         <bool>false</bool>
-                        </property>
-                        <property name="sizePolicy">
-                         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                          <horstretch>0</horstretch>
-                          <verstretch>0</verstretch>
-                         </sizepolicy>
-                        </property>
-                        <property name="minimumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="maximumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="styleSheet">
-                         <string notr="true">ActionButton{
-    border: none;
-    background: none;
-}
-
-ActionButton:pressed {
-    background:  #4A5157;
-}
-
-ActionButton:checked[option="true"] {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-
-ActionButton:checked {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-</string>
-                        </property>
-                        <property name="icon">
-                         <iconset resource="probe_basic_lathe.qrc">
-                          <normaloff>:/images/lathe_control_point_8_inverse.png</normaloff>:/images/lathe_control_point_8_inverse.png</iconset>
-                        </property>
-                        <property name="iconSize">
-                         <size>
-                          <width>65</width>
-                          <height>65</height>
-                         </size>
-                        </property>
-                        <property name="checkable">
-                         <bool>true</bool>
-                        </property>
-                        <property name="autoExclusive">
-                         <bool>true</bool>
-                        </property>
-                        <property name="rules" stdset="0">
-                         <string>[{"channels": [{"url": "status:tool_table", "trigger": false}, {"url": "status:tool_in_spindle", "trigger": true}], "property": "Checked", "expression": "True if ch[0][ch[1]].orientation == 8 else False", "name": "orientation_8"}]</string>
-                        </property>
-                       </widget>
-                      </item>
-                      <item row="2" column="0">
-                       <widget class="ActionButton" name="lathe_control_point_4_inverse">
-                        <property name="enabled">
-                         <bool>false</bool>
-                        </property>
-                        <property name="sizePolicy">
-                         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                          <horstretch>0</horstretch>
-                          <verstretch>0</verstretch>
-                         </sizepolicy>
-                        </property>
-                        <property name="minimumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="maximumSize">
-                         <size>
-                          <width>70</width>
-                          <height>70</height>
-                         </size>
-                        </property>
-                        <property name="styleSheet">
-                         <string notr="true">ActionButton{
-    border: none;
-    background: none;
-}
-
-ActionButton:pressed {
-    background:  #4A5157;
-}
-
-ActionButton:checked[option="true"] {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-
-ActionButton:checked {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-</string>
-                        </property>
-                        <property name="icon">
-                         <iconset resource="probe_basic_lathe.qrc">
-                          <normaloff>:/images/lathe_control_point_4_inverse.png</normaloff>:/images/lathe_control_point_4_inverse.png</iconset>
-                        </property>
-                        <property name="iconSize">
-                         <size>
-                          <width>65</width>
-                          <height>65</height>
-                         </size>
-                        </property>
-                        <property name="checkable">
-                         <bool>true</bool>
-                        </property>
-                        <property name="autoExclusive">
-                         <bool>true</bool>
-                        </property>
-                        <property name="rules" stdset="0">
-                         <string>[{"channels": [{"url": "status:tool_table", "trigger": false}, {"url": "status:tool_in_spindle", "trigger": true}], "property": "Checked", "expression": "True if ch[0][ch[1]].orientation ==4 else False", "name": "orientation_4"}]</string>
-                        </property>
-                       </widget>
-                      </item>
-                     </layout>
-                    </widget>
-                   </widget>
-                  </item>
-                  <item>
-                   <widget class="QWidget" name="widget_12" native="true" />
-                  </item>
-                  <item>
-                   <widget class="QWidget" name="widget_16" native="true">
-                    <property name="maximumSize">
-                     <size>
-                      <width>16777215</width>
-                      <height>15</height>
-                     </size>
-                    </property>
-                   </widget>
-                  </item>
-                  <item>
-                   <widget class="ActionButton" name="m01_break_button_20">
-                    <property name="sizePolicy">
-                     <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                      <horstretch>0</horstretch>
-                      <verstretch>0</verstretch>
-                     </sizepolicy>
-                    </property>
-                    <property name="minimumSize">
-                     <size>
-                      <width>0</width>
-                      <height>45</height>
-                     </size>
-                    </property>
-                    <property name="maximumSize">
-                     <size>
-                      <width>16777215</width>
-                      <height>45</height>
-                     </size>
-                    </property>
-                    <property name="focusPolicy">
-                     <enum>Qt::NoFocus</enum>
-                    </property>
-                    <property name="styleSheet">
-                     <string notr="true">QPushButton {
-   	font: 15pt "Barlow Condensed SemiBold";
-}</string>
-                    </property>
-                    <property name="text">
-                     <string>ZERAR FERRAM.</string>
-                    </property>
                    </widget>
                   </item>
                  </layout>
@@ -9398,20 +8283,20 @@ ActionButton:checked {
                <item>
                 <widget class="QStackedWidget" name="tool_offset_stacked_widget">
                  <property name="sizePolicy">
-                  <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                   <horstretch>0</horstretch>
+                  <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                   <horstretch>1</horstretch>
                    <verstretch>0</verstretch>
                   </sizepolicy>
                  </property>
                  <property name="minimumSize">
                   <size>
-                   <width>290</width>
+                   <width>280</width>
                    <height>0</height>
                   </size>
                  </property>
                  <property name="maximumSize">
                   <size>
-                   <width>290</width>
+                   <width>420</width>
                    <height>630</height>
                   </size>
                  </property>
@@ -9424,7 +8309,7 @@ ActionButton:checked {
                     <number>0</number>
                    </property>
                    <property name="leftMargin">
-                    <number>7</number>
+                    <number>0</number>
                    </property>
                    <property name="topMargin">
                     <number>0</number>
@@ -9451,7 +8336,7 @@ ActionButton:checked {
                      </property>
                      <property name="maximumSize">
                       <size>
-                       <width>280</width>
+                       <width>420</width>
                        <height>16777215</height>
                       </size>
                      </property>
@@ -9471,275 +8356,135 @@ padding-right: 10px;
                      </property>
                      <layout class="QVBoxLayout" name="verticalLayout_52">
                       <property name="spacing">
-                       <number>10</number>
+                       <number>6</number>
                       </property>
                       <property name="leftMargin">
-                       <number>9</number>
+                       <number>12</number>
                       </property>
                       <property name="topMargin">
-                       <number>16</number>
+                       <number>12</number>
+                      </property>
+                      <property name="rightMargin">
+                       <number>12</number>
                       </property>
                       <property name="bottomMargin">
                        <number>12</number>
                       </property>
-                      <property name="rightMargin">
-                       <number>9</number>
-                      </property>
                       <item>
-                       <layout class="QHBoxLayout" name="horizontalLayout_29">
-                        <property name="spacing">
-                         <number>3</number>
+                       <widget class="QLabel" name="x_medida_label">
+                        <property name="minimumSize">
+                         <size>
+                          <width>0</width>
+                          <height>26</height>
+                         </size>
                         </property>
-                        <property name="topMargin">
-                         <number>2</number>
+                        <property name="maximumSize">
+                         <size>
+                          <width>16777215</width>
+                          <height>26</height>
+                         </size>
                         </property>
-                        <property name="rightMargin">
-                         <number>2</number>
+                        <property name="layoutDirection">
+                         <enum>Qt::LeftToRight</enum>
                         </property>
-                        <property name="bottomMargin">
-                         <number>2</number>
-                        </property>
-                        <property name="leftMargin">
-                         <number>2</number>
-                        </property>
-                        <item>
-                         <widget class="QLabel" name="label_61">
-                          <property name="sizePolicy">
-                           <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                            <horstretch>0</horstretch>
-                            <verstretch>0</verstretch>
-                           </sizepolicy>
-                          </property>
-                          <property name="minimumSize">
-                           <size>
-                            <width>35</width>
-                            <height>48</height>
-                           </size>
-                          </property>
-                          <property name="maximumSize">
-                           <size>
-                            <width>16777215</width>
-                            <height>48</height>
-                           </size>
-                          </property>
-                          <property name="styleSheet">
-                           <string notr="true">QLabel{
-font: 18pt "Barlow Condensed SemiBold";
-color: #FFFFFF;
-padding-right: 0px;
-padding-left: 0px;
-border-style: transparent;
-background-color: transparent;
-}</string>
-                          </property>
-                          <property name="text">
-                           <string>FERRAMENTA</string>
-                          </property>
-                          <property name="alignment">
-                           <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
-                          </property>
-                          <property name="wordWrap">
-                           <bool>true</bool>
-                          </property>
-                          <property name="indent">
-                           <number>0</number>
-                          </property>
-                         </widget>
-                        </item>
-                        <item>
-                         <widget class="StatusLabel" name="tool_length_13">
-                          <property name="sizePolicy">
-                           <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-                            <horstretch>1</horstretch>
-                            <verstretch>0</verstretch>
-                           </sizepolicy>
-                          </property>
-                          <property name="minimumSize">
-                           <size>
-                            <width>90</width>
-                            <height>48</height>
-                           </size>
-                          </property>
-                          <property name="maximumSize">
-                           <size>
-                            <width>90</width>
-                            <height>48</height>
-                           </size>
-                          </property>
-                          <property name="styleSheet">
-                           <string notr="true">QLabel {
-    border-style: transparent;
-    border-color: #5A6066;
-    border-width: 1px;
-    border-radius: 4px;
-    color: #FFFFFF;
-    background: #3A4047;
-	font: 26pt "Barlow Condensed SemiBold";
-}</string>
-                          </property>
-                          <property name="text">
-                           <string>0</string>
-                          </property>
-                          <property name="alignment">
-                           <set>Qt::AlignCenter</set>
-                          </property>
-                          <property name="rules" stdset="0">
-                           <string>[{"channels": [{"url": "status:tool_in_spindle?text", "trigger": true}], "property": "Text", "expression": "ch[0]", "name": "current_tool"}]</string>
-                          </property>
-                          <property name="format" stdset="0">
-                           <string>{:.3f}</string>
-                          </property>
-                          <property name="statusItem" stdset="0">
-                           <string>tool_offset.3</string>
-                          </property>
-                         </widget>
-                        </item>
-                       </layout>
-                      </item>
-                      <item>
-                       <widget class="QWidget" name="widget_9" native="true">
-                        <property name="sizePolicy">
-                         <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                          <horstretch>0</horstretch>
-                          <verstretch>0</verstretch>
-                         </sizepolicy>
-                        </property>
-                        <layout class="QVBoxLayout" name="x_toque_layout">
-                         <property name="spacing">
-                          <number>6</number>
-                         </property>
-                         <property name="leftMargin">
-                          <number>2</number>
-                         </property>
-                         <property name="topMargin">
-                          <number>2</number>
-                         </property>
-                         <property name="rightMargin">
-                          <number>2</number>
-                         </property>
-                         <property name="bottomMargin">
-                          <number>2</number>
-                         </property>
-                         <item>
-                          <layout class="QHBoxLayout" name="horizontalLayout_85">
-                           <property name="spacing">
-                            <number>6</number>
-                           </property>
-                           <item>
-                            <widget class="QLabel" name="x_medida_label">
-                             <property name="minimumSize">
-                              <size>
-                               <width>0</width>
-                               <height>48</height>
-                              </size>
-                             </property>
-                             <property name="maximumSize">
-                              <size>
-                               <width>16777215</width>
-                               <height>48</height>
-                              </size>
-                             </property>
-                             <property name="layoutDirection">
-                              <enum>Qt::LeftToRight</enum>
-                             </property>
-                             <property name="styleSheet">
-                              <string notr="true">QLabel{
+                        <property name="styleSheet">
+                         <string notr="true">QLabel{
     border: none;
     color: #FFFFFF;
     background: transparent;
 	font: 15pt "Barlow Condensed SemiBold";
     padding: 0px;
 }</string>
-                             </property>
-                             <property name="text">
-                              <string>MEDIDA X</string>
-                             </property>
-                             <property name="alignment">
-                              <set>Qt::AlignLeft|Qt::AlignVCenter</set>
-                             </property>
-                             <property name="margin">
-                              <number>0</number>
-                             </property>
-                             <property name="indent">
-                              <number>-1</number>
-                             </property>
-                            </widget>
-                           </item>
-                           <item>
-                            <widget class="VCPSettingsLineEdit" name="settings_lineedit">
-                             <property name="sizePolicy">
-                              <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                               <horstretch>0</horstretch>
-                               <verstretch>0</verstretch>
-                              </sizepolicy>
-                             </property>
-                             <property name="minimumSize">
-                              <size>
-                               <width>120</width>
-                               <height>48</height>
-                              </size>
-                             </property>
-                             <property name="maximumSize">
-                              <size>
-                               <width>120</width>
-                               <height>48</height>
-                              </size>
-                             </property>
-                             <property name="focusPolicy">
-                              <enum>Qt::ClickFocus</enum>
-                             </property>
-                             <property name="styleSheet">
-                              <string notr="true">VCPSettingsLineEdit {
-    border-style: transparent;
-    border-color: #5A6066;
-    border-width: 1px;
-    border-radius: 4px;
+                        </property>
+                        <property name="text">
+                         <string>MEDIDA X</string>
+                        </property>
+                        <property name="alignment">
+                         <set>Qt::AlignLeft|Qt::AlignVCenter</set>
+                        </property>
+                        <property name="margin">
+                         <number>0</number>
+                        </property>
+                        <property name="indent">
+                         <number>0</number>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <widget class="VCPSettingsLineEdit" name="settings_lineedit">
+                        <property name="sizePolicy">
+                         <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                          <horstretch>0</horstretch>
+                          <verstretch>0</verstretch>
+                         </sizepolicy>
+                        </property>
+                        <property name="minimumSize">
+                         <size>
+                          <width>0</width>
+                          <height>94</height>
+                         </size>
+                        </property>
+                        <property name="maximumSize">
+                         <size>
+                          <width>16777215</width>
+                          <height>94</height>
+                         </size>
+                        </property>
+                        <property name="focusPolicy">
+                         <enum>Qt::ClickFocus</enum>
+                        </property>
+                        <property name="styleSheet">
+                         <string notr="true">VCPSettingsLineEdit {
     color: #3DDC84;
     background: #2C3137;
-	font: 20pt "Barlow Condensed SemiBold";
+    border: 2px solid #5A6066;
+    border-radius: 6px;
+    font: 32pt "Barlow Condensed SemiBold";
+}
+
+VCPSettingsLineEdit:focus {
+    border-color: #00A3B1;
 }</string>
-                             </property>
-                             <property name="alignment">
-                              <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
-                             </property>
-                             <property name="placeholderText">
-                              <string>0.000</string>
-                             </property>
-                             <property name="settingName" stdset="0">
-                              <string>touch-parameters.x-rad-diam-entry</string>
-                             </property>
-                             <property name="textFormat" stdset="0">
-                              <string>{:.3f}</string>
-                             </property>
-                            </widget>
-                           </item>
-                          </layout>
-                         </item>
-                         <item>
-                          <widget class="SubCallButton" name="touch_off_x">
-                           <property name="sizePolicy">
-                            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                             <horstretch>0</horstretch>
-                             <verstretch>0</verstretch>
-                            </sizepolicy>
-                           </property>
-                           <property name="minimumSize">
-                            <size>
-                             <width>110</width>
-                             <height>96</height>
-                            </size>
-                           </property>
-                           <property name="maximumSize">
-                            <size>
-                             <width>16777215</width>
-                             <height>96</height>
-                            </size>
-                           </property>
-                           <property name="focusPolicy">
-                            <enum>Qt::NoFocus</enum>
-                           </property>
-                           <property name="styleSheet">
-                            <string notr="true">.SubCallButton {
+                        </property>
+                        <property name="alignment">
+                         <set>Qt::AlignCenter</set>
+                        </property>
+                        <property name="placeholderText">
+                         <string>0.000</string>
+                        </property>
+                        <property name="settingName" stdset="0">
+                         <string>touch-parameters.x-rad-diam-entry</string>
+                        </property>
+                        <property name="textFormat" stdset="0">
+                         <string>{:.3f}</string>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <widget class="SubCallButton" name="touch_off_x">
+                        <property name="sizePolicy">
+                         <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                          <horstretch>0</horstretch>
+                          <verstretch>0</verstretch>
+                         </sizepolicy>
+                        </property>
+                        <property name="minimumSize">
+                         <size>
+                          <width>0</width>
+                          <height>94</height>
+                         </size>
+                        </property>
+                        <property name="maximumSize">
+                         <size>
+                          <width>16777215</width>
+                          <height>94</height>
+                         </size>
+                        </property>
+                        <property name="focusPolicy">
+                         <enum>Qt::NoFocus</enum>
+                        </property>
+                        <property name="styleSheet">
+                         <string notr="true">.SubCallButton {
     color: #FFFFFF;
     background: #00838F;
     border: 2px solid #00A3B1;
@@ -9760,165 +8505,149 @@ background-color: transparent;
     background: #3A4047;
     border-color: #5A6066;
 }</string>
-                           </property>
-                           <property name="text">
-                            <string>TOCAR X RAIO</string>
-                           </property>
-                           <property name="rules" stdset="0">
-                            <string>[{"name": "New Rule", "property": "Text", "expression": "'TOCAR X DIAM' if \"G7\" in ch[0] else 'TOCAR X RAIO'", "channels": [{"url": "status:gcodes", "trigger": true}]}]</string>
-                           </property>
-                           <property name="filename" stdset="0">
-                            <string>touch_off_x.ngc</string>
-                           </property>
-                          </widget>
-                         </item>
-                        </layout>
+                        </property>
+                        <property name="text">
+                         <string>TOCAR X RAIO</string>
+                        </property>
+                        <property name="rules" stdset="0">
+                         <string>[{"name": "New Rule", "property": "Text", "expression": "'TOCAR X DIAM' if \"G7\" in ch[0] else 'TOCAR X RAIO'", "channels": [{"url": "status:gcodes", "trigger": true}]}]</string>
+                        </property>
+                        <property name="filename" stdset="0">
+                         <string>touch_off_x.ngc</string>
+                        </property>
                        </widget>
                       </item>
                       <item>
-                       <widget class="QWidget" name="widget_73" native="true">
-                        <property name="sizePolicy">
-                         <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                          <horstretch>0</horstretch>
-                          <verstretch>0</verstretch>
-                         </sizepolicy>
+                       <spacer name="toque_xz_spacer">
+                        <property name="orientation">
+                         <enum>Qt::Vertical</enum>
                         </property>
-                        <layout class="QVBoxLayout" name="z_toque_layout">
-                         <property name="spacing">
-                          <number>6</number>
-                         </property>
-                         <property name="leftMargin">
-                          <number>2</number>
-                         </property>
-                         <property name="topMargin">
-                          <number>10</number>
-                         </property>
-                         <property name="rightMargin">
-                          <number>2</number>
-                         </property>
-                         <property name="bottomMargin">
-                          <number>2</number>
-                         </property>
-                         <item>
-                          <layout class="QHBoxLayout" name="horizontalLayout_46">
-                           <property name="spacing">
-                            <number>6</number>
-                           </property>
-                           <item>
-                            <widget class="QLabel" name="mt_z_offset_label_4">
-                             <property name="minimumSize">
-                              <size>
-                               <width>0</width>
-                               <height>48</height>
-                              </size>
-                             </property>
-                             <property name="maximumSize">
-                              <size>
-                               <width>16777215</width>
-                               <height>48</height>
-                              </size>
-                             </property>
-                             <property name="layoutDirection">
-                              <enum>Qt::LeftToRight</enum>
-                             </property>
-                             <property name="styleSheet">
-                              <string notr="true">QLabel{
+                        <property name="sizeType">
+                         <enum>QSizePolicy::Fixed</enum>
+                        </property>
+                        <property name="sizeHint" stdset="0">
+                         <size>
+                          <width>20</width>
+                          <height>24</height>
+                         </size>
+                        </property>
+                       </spacer>
+                      </item>
+                      <item>
+                       <widget class="QLabel" name="mt_z_offset_label_4">
+                        <property name="minimumSize">
+                         <size>
+                          <width>0</width>
+                          <height>26</height>
+                         </size>
+                        </property>
+                        <property name="maximumSize">
+                         <size>
+                          <width>16777215</width>
+                          <height>26</height>
+                         </size>
+                        </property>
+                        <property name="layoutDirection">
+                         <enum>Qt::LeftToRight</enum>
+                        </property>
+                        <property name="styleSheet">
+                         <string notr="true">QLabel{
     border: none;
     color: #FFFFFF;
     background: transparent;
 	font: 15pt "Barlow Condensed SemiBold";
     padding: 0px;
 }</string>
-                             </property>
-                             <property name="text">
-                              <string>BLOCO PADRAO</string>
-                             </property>
-                             <property name="alignment">
-                              <set>Qt::AlignLeft|Qt::AlignVCenter</set>
-                             </property>
-                             <property name="margin">
-                              <number>0</number>
-                             </property>
-                             <property name="indent">
-                              <number>-1</number>
-                             </property>
-                            </widget>
-                           </item>
-                           <item>
-                            <widget class="VCPSettingsLineEdit" name="gage_thickness">
-                             <property name="sizePolicy">
-                              <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                               <horstretch>0</horstretch>
-                               <verstretch>0</verstretch>
-                              </sizepolicy>
-                             </property>
-                             <property name="minimumSize">
-                              <size>
-                               <width>120</width>
-                               <height>48</height>
-                              </size>
-                             </property>
-                             <property name="maximumSize">
-                              <size>
-                               <width>120</width>
-                               <height>48</height>
-                              </size>
-                             </property>
-                             <property name="focusPolicy">
-                              <enum>Qt::ClickFocus</enum>
-                             </property>
-                             <property name="styleSheet">
-                              <string notr="true">VCPSettingsLineEdit {
-    border-style: transparent;
-    border-color: #5A6066;
-    border-width: 1px;
-    border-radius: 4px;
+                        </property>
+                        <property name="text">
+                         <string>MEDIDA Z</string>
+                        </property>
+                        <property name="alignment">
+                         <set>Qt::AlignLeft|Qt::AlignVCenter</set>
+                        </property>
+                        <property name="margin">
+                         <number>0</number>
+                        </property>
+                        <property name="indent">
+                         <number>0</number>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <widget class="VCPSettingsLineEdit" name="gage_thickness">
+                        <property name="sizePolicy">
+                         <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                          <horstretch>0</horstretch>
+                          <verstretch>0</verstretch>
+                         </sizepolicy>
+                        </property>
+                        <property name="minimumSize">
+                         <size>
+                          <width>0</width>
+                          <height>94</height>
+                         </size>
+                        </property>
+                        <property name="maximumSize">
+                         <size>
+                          <width>16777215</width>
+                          <height>94</height>
+                         </size>
+                        </property>
+                        <property name="focusPolicy">
+                         <enum>Qt::ClickFocus</enum>
+                        </property>
+                        <property name="styleSheet">
+                         <string notr="true">VCPSettingsLineEdit {
     color: #3DDC84;
     background: #2C3137;
-	font: 20pt "Barlow Condensed SemiBold";
+    border: 2px solid #5A6066;
+    border-radius: 6px;
+    font: 32pt "Barlow Condensed SemiBold";
+}
+
+VCPSettingsLineEdit:focus {
+    border-color: #00A3B1;
 }</string>
-                             </property>
-                             <property name="alignment">
-                              <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
-                             </property>
-                             <property name="placeholderText">
-                              <string>0.000</string>
-                             </property>
-                             <property name="settingName" stdset="0">
-                              <string>touch-parameters.gage-thickness</string>
-                             </property>
-                             <property name="textFormat" stdset="0">
-                              <string>{:.3f}</string>
-                             </property>
-                            </widget>
-                           </item>
-                          </layout>
-                         </item>
-                         <item>
-                          <widget class="SubCallButton" name="touch_off_z">
-                           <property name="sizePolicy">
-                            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                             <horstretch>0</horstretch>
-                             <verstretch>0</verstretch>
-                            </sizepolicy>
-                           </property>
-                           <property name="minimumSize">
-                            <size>
-                             <width>110</width>
-                             <height>96</height>
-                            </size>
-                           </property>
-                           <property name="maximumSize">
-                            <size>
-                             <width>16777215</width>
-                             <height>96</height>
-                            </size>
-                           </property>
-                           <property name="focusPolicy">
-                            <enum>Qt::NoFocus</enum>
-                           </property>
-                           <property name="styleSheet">
-                            <string notr="true">.SubCallButton {
+                        </property>
+                        <property name="alignment">
+                         <set>Qt::AlignCenter</set>
+                        </property>
+                        <property name="placeholderText">
+                         <string>0.000</string>
+                        </property>
+                        <property name="settingName" stdset="0">
+                         <string>touch-parameters.gage-thickness</string>
+                        </property>
+                        <property name="textFormat" stdset="0">
+                         <string>{:.3f}</string>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <widget class="SubCallButton" name="touch_off_z">
+                        <property name="sizePolicy">
+                         <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                          <horstretch>0</horstretch>
+                          <verstretch>0</verstretch>
+                         </sizepolicy>
+                        </property>
+                        <property name="minimumSize">
+                         <size>
+                          <width>0</width>
+                          <height>94</height>
+                         </size>
+                        </property>
+                        <property name="maximumSize">
+                         <size>
+                          <width>16777215</width>
+                          <height>94</height>
+                         </size>
+                        </property>
+                        <property name="focusPolicy">
+                         <enum>Qt::NoFocus</enum>
+                        </property>
+                        <property name="styleSheet">
+                         <string notr="true">.SubCallButton {
     color: #FFFFFF;
     background: #00838F;
     border: 2px solid #00A3B1;
@@ -9939,259 +8668,13 @@ background-color: transparent;
     background: #3A4047;
     border-color: #5A6066;
 }</string>
-                           </property>
-                           <property name="text">
-                            <string>TOCAR Z</string>
-                           </property>
-                           <property name="filename" stdset="0">
-                            <string>touch_off_z.ngc</string>
-                           </property>
-                          </widget>
-                         </item>
-                        </layout>
-                       </widget>
-                      </item>
-                      <item>
-                       <widget class="QWidget" name="widget_75" native="true">
-                        <property name="sizePolicy">
-                         <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-                          <horstretch>0</horstretch>
-                          <verstretch>0</verstretch>
-                         </sizepolicy>
                         </property>
-                        <layout class="QVBoxLayout" name="verticalLayout_15">
-                         <property name="spacing">
-                          <number>9</number>
-                         </property>
-                         <property name="leftMargin">
-                          <number>2</number>
-                         </property>
-                         <property name="topMargin">
-                          <number>14</number>
-                         </property>
-                         <property name="rightMargin">
-                          <number>2</number>
-                         </property>
-                         <property name="bottomMargin">
-                          <number>1</number>
-                         </property>
-                         <item>
-                          <layout class="QHBoxLayout" name="horizontalLayout_32">
-                           <property name="spacing">
-                            <number>3</number>
-                           </property>
-                           <property name="topMargin">
-                            <number>2</number>
-                           </property>
-                           <property name="rightMargin">
-                            <number>0</number>
-                           </property>
-                           <property name="bottomMargin">
-                            <number>2</number>
-                           </property>
-                           <item>
-                            <widget class="QLabel" name="label_54">
-                             <property name="sizePolicy">
-                              <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                               <horstretch>0</horstretch>
-                               <verstretch>0</verstretch>
-                              </sizepolicy>
-                             </property>
-                             <property name="minimumSize">
-                              <size>
-                               <width>35</width>
-                               <height>40</height>
-                              </size>
-                             </property>
-                             <property name="maximumSize">
-                              <size>
-                               <width>16777215</width>
-                               <height>40</height>
-                              </size>
-                             </property>
-                             <property name="styleSheet">
-                              <string notr="true">QLabel{
-font: 15pt "Barlow Condensed SemiBold";
-color: #FFFFFF;
-padding-right: 0px;
-padding-left: 0px;
-border-style: transparent;
-background-color: transparent;
-}</string>
-                             </property>
-                             <property name="text">
-                              <string>CORRETOR X</string>
-                             </property>
-                             <property name="alignment">
-                              <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
-                             </property>
-                             <property name="wordWrap">
-                              <bool>true</bool>
-                             </property>
-                             <property name="indent">
-                              <number>0</number>
-                             </property>
-                            </widget>
-                           </item>
-                           <item>
-                            <widget class="StatusLabel" name="tool_diameter_7">
-                             <property name="sizePolicy">
-                              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-                               <horstretch>1</horstretch>
-                               <verstretch>0</verstretch>
-                              </sizepolicy>
-                             </property>
-                             <property name="minimumSize">
-                              <size>
-                               <width>120</width>
-                               <height>40</height>
-                              </size>
-                             </property>
-                             <property name="maximumSize">
-                              <size>
-                               <width>120</width>
-                               <height>40</height>
-                              </size>
-                             </property>
-                             <property name="styleSheet">
-                              <string notr="true">QLabel {
-    border-style: transparent;
-    border-color: #5A6066;
-    border-width: 1px;
-    border-radius: 4px;
-    color: #FFFFFF;
-    background: #3A4047;
-	font: 18pt "Barlow Condensed SemiBold";
-}</string>
-                             </property>
-                             <property name="text">
-                              <string>0.0000</string>
-                             </property>
-                             <property name="alignment">
-                              <set>Qt::AlignCenter</set>
-                             </property>
-                             <property name="rules" stdset="0">
-                              <string>[{"channels": [{"url": "tooltable:current_tool?x", "trigger": true}, {"url": "status:linear_units?text", "trigger": false}], "property": "Text", "expression": "\"{:.4f}\".format(ch[0]) if ch[1] == 'in' else \"{:.4f}\".format(ch[0])", "name": "x_offset"}]</string>
-                             </property>
-                             <property name="format" stdset="0">
-                              <string>{:.3f}</string>
-                             </property>
-                             <property name="statusItem" stdset="0">
-                              <string>tool_offset.3</string>
-                             </property>
-                            </widget>
-                           </item>
-                          </layout>
-                         </item>
-                         <item>
-                          <layout class="QHBoxLayout" name="horizontalLayout_30">
-                           <property name="spacing">
-                            <number>3</number>
-                           </property>
-                           <property name="topMargin">
-                            <number>2</number>
-                           </property>
-                           <property name="rightMargin">
-                            <number>0</number>
-                           </property>
-                           <property name="bottomMargin">
-                            <number>2</number>
-                           </property>
-                           <item>
-                            <widget class="QLabel" name="label_53">
-                             <property name="sizePolicy">
-                              <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                               <horstretch>0</horstretch>
-                               <verstretch>0</verstretch>
-                              </sizepolicy>
-                             </property>
-                             <property name="minimumSize">
-                              <size>
-                               <width>35</width>
-                               <height>40</height>
-                              </size>
-                             </property>
-                             <property name="maximumSize">
-                              <size>
-                               <width>16777215</width>
-                               <height>40</height>
-                              </size>
-                             </property>
-                             <property name="styleSheet">
-                              <string notr="true">QLabel{
-font: 15pt "Barlow Condensed SemiBold";
-color: #FFFFFF;
-padding-right: 0px;
-padding-left: 0px;
-border-style: transparent;
-background-color: transparent;
-}</string>
-                             </property>
-                             <property name="text">
-                              <string>CORRETOR Z</string>
-                             </property>
-                             <property name="alignment">
-                              <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
-                             </property>
-                             <property name="wordWrap">
-                              <bool>true</bool>
-                             </property>
-                             <property name="indent">
-                              <number>0</number>
-                             </property>
-                            </widget>
-                           </item>
-                           <item>
-                            <widget class="StatusLabel" name="tool_diameter_6">
-                             <property name="sizePolicy">
-                              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-                               <horstretch>1</horstretch>
-                               <verstretch>0</verstretch>
-                              </sizepolicy>
-                             </property>
-                             <property name="minimumSize">
-                              <size>
-                               <width>120</width>
-                               <height>40</height>
-                              </size>
-                             </property>
-                             <property name="maximumSize">
-                              <size>
-                               <width>120</width>
-                               <height>40</height>
-                              </size>
-                             </property>
-                             <property name="styleSheet">
-                              <string notr="true">QLabel {
-    border-style: transparent;
-    border-color: #5A6066;
-    border-width: 1px;
-    border-radius: 4px;
-    color: #FFFFFF;
-    background: #3A4047;
-	font: 18pt "Barlow Condensed SemiBold";
-}</string>
-                             </property>
-                             <property name="text">
-                              <string>0.0000</string>
-                             </property>
-                             <property name="alignment">
-                              <set>Qt::AlignCenter</set>
-                             </property>
-                             <property name="rules" stdset="0">
-                              <string>[{"channels": [{"url": "tooltable:current_tool?z", "trigger": true}, {"url": "status:linear_units?text", "trigger": false}], "property": "Text", "expression": "\"{:.4f}\".format(ch[0]) if ch[1] == 'in' else \"{:.4f}\".format(ch[0])", "name": "z_offset"}]</string>
-                             </property>
-                             <property name="format" stdset="0">
-                              <string>{:.3f}</string>
-                             </property>
-                             <property name="statusItem" stdset="0">
-                              <string>tool_offset.3</string>
-                             </property>
-                            </widget>
-                           </item>
-                          </layout>
-                         </item>
-                        </layout>
+                        <property name="text">
+                         <string>TOCAR Z</string>
+                        </property>
+                        <property name="filename" stdset="0">
+                         <string>touch_off_z.ngc</string>
+                        </property>
                        </widget>
                       </item>
                      </layout>
