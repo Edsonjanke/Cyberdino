@@ -6,7 +6,7 @@
 # Nada e apagado: arquivo seu que estiver no caminho vai para ~/torno-antes/<data>, e commit seu
 # que nao esteja no GitHub ganha um branch guardado-<data>. Posicao, ferramentas e desgaste ficam como estao.
 # Se nao der para atualizar, avisa e sai: a simulacao abre com a versao que ja esta aqui.
-TESTE=origin/claude/project-thread-ueceya
+TESTE=origin/claude/project-thread-l6ssto
 export GIT_TERMINAL_PROMPT=0
 
 avisar() {
