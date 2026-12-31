@@ -2628,7 +2628,8 @@ class _LogoCustoms(QLabel):
     quadro."""
 
     LARGURA = 203       # px, o tamanho que ela tem no simulador em 1920x1080
-    MARGEM = 20         # px, a mesma margem do rootLayout
+    MARGENS = (30, 34)  # px, direita e baixo: cai no mesmo ponto da tela que
+                        # a da PRINCIPAL, para nao pular ao trocar de aba
     OPACIDADE = 0.80    # a mesma do backplot
 
     def __init__(self, tab):
@@ -2664,8 +2665,9 @@ class _LogoCustoms(QLabel):
         from qtpy.QtWidgets import QGroupBox
         try:
             tab = self.parentWidget()
-            self.move(tab.width() - self.width() - self.MARGEM,
-                      tab.height() - self.height() - self.MARGEM)
+            direita, baixo = self.MARGENS
+            self.move(tab.width() - self.width() - direita,
+                      tab.height() - self.height() - baixo)
             area = self.geometry().adjusted(-10, -10, 0, 0)
             livre = not any(q.geometry().intersects(area) for q in
                             tab.findChildren(QGroupBox))
