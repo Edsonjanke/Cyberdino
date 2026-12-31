@@ -9471,17 +9471,131 @@ padding-right: 10px;
                      </property>
                      <layout class="QVBoxLayout" name="verticalLayout_52">
                       <property name="spacing">
-                       <number>9</number>
+                       <number>10</number>
                       </property>
                       <property name="leftMargin">
                        <number>9</number>
                       </property>
                       <property name="topMargin">
-                       <number>22</number>
+                       <number>16</number>
                       </property>
                       <property name="bottomMargin">
+                       <number>12</number>
+                      </property>
+                      <property name="rightMargin">
                        <number>9</number>
                       </property>
+                      <item>
+                       <layout class="QHBoxLayout" name="horizontalLayout_29">
+                        <property name="spacing">
+                         <number>3</number>
+                        </property>
+                        <property name="topMargin">
+                         <number>2</number>
+                        </property>
+                        <property name="rightMargin">
+                         <number>2</number>
+                        </property>
+                        <property name="bottomMargin">
+                         <number>2</number>
+                        </property>
+                        <property name="leftMargin">
+                         <number>2</number>
+                        </property>
+                        <item>
+                         <widget class="QLabel" name="label_61">
+                          <property name="sizePolicy">
+                           <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                            <horstretch>0</horstretch>
+                            <verstretch>0</verstretch>
+                           </sizepolicy>
+                          </property>
+                          <property name="minimumSize">
+                           <size>
+                            <width>35</width>
+                            <height>48</height>
+                           </size>
+                          </property>
+                          <property name="maximumSize">
+                           <size>
+                            <width>16777215</width>
+                            <height>48</height>
+                           </size>
+                          </property>
+                          <property name="styleSheet">
+                           <string notr="true">QLabel{
+font: 18pt "Barlow Condensed SemiBold";
+color: #FFFFFF;
+padding-right: 0px;
+padding-left: 0px;
+border-style: transparent;
+background-color: transparent;
+}</string>
+                          </property>
+                          <property name="text">
+                           <string>FERRAMENTA</string>
+                          </property>
+                          <property name="alignment">
+                           <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+                          </property>
+                          <property name="wordWrap">
+                           <bool>true</bool>
+                          </property>
+                          <property name="indent">
+                           <number>0</number>
+                          </property>
+                         </widget>
+                        </item>
+                        <item>
+                         <widget class="StatusLabel" name="tool_length_13">
+                          <property name="sizePolicy">
+                           <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                            <horstretch>1</horstretch>
+                            <verstretch>0</verstretch>
+                           </sizepolicy>
+                          </property>
+                          <property name="minimumSize">
+                           <size>
+                            <width>90</width>
+                            <height>48</height>
+                           </size>
+                          </property>
+                          <property name="maximumSize">
+                           <size>
+                            <width>90</width>
+                            <height>48</height>
+                           </size>
+                          </property>
+                          <property name="styleSheet">
+                           <string notr="true">QLabel {
+    border-style: transparent;
+    border-color: #5A6066;
+    border-width: 1px;
+    border-radius: 4px;
+    color: #FFFFFF;
+    background: #3A4047;
+	font: 26pt "Barlow Condensed SemiBold";
+}</string>
+                          </property>
+                          <property name="text">
+                           <string>0</string>
+                          </property>
+                          <property name="alignment">
+                           <set>Qt::AlignCenter</set>
+                          </property>
+                          <property name="rules" stdset="0">
+                           <string>[{"channels": [{"url": "status:tool_in_spindle?text", "trigger": true}], "property": "Text", "expression": "ch[0]", "name": "current_tool"}]</string>
+                          </property>
+                          <property name="format" stdset="0">
+                           <string>{:.3f}</string>
+                          </property>
+                          <property name="statusItem" stdset="0">
+                           <string>tool_offset.3</string>
+                          </property>
+                         </widget>
+                        </item>
+                       </layout>
+                      </item>
                       <item>
                        <widget class="QWidget" name="widget_9" native="true">
                         <property name="sizePolicy">
@@ -9490,12 +9604,9 @@ padding-right: 10px;
                           <verstretch>0</verstretch>
                          </sizepolicy>
                         </property>
-                        <layout class="QHBoxLayout" name="horizontalLayout_85">
+                        <layout class="QVBoxLayout" name="x_toque_layout">
                          <property name="spacing">
-                          <number>12</number>
-                         </property>
-                         <property name="sizeConstraint">
-                          <enum>QLayout::SetDefaultConstraint</enum>
+                          <number>6</number>
                          </property>
                          <property name="leftMargin">
                           <number>2</number>
@@ -9507,55 +9618,102 @@ padding-right: 10px;
                           <number>2</number>
                          </property>
                          <property name="bottomMargin">
-                          <number>3</number>
+                          <number>2</number>
                          </property>
                          <item>
-                          <widget class="VCPSettingsLineEdit" name="settings_lineedit">
-                           <property name="sizePolicy">
-                            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                             <horstretch>0</horstretch>
-                             <verstretch>0</verstretch>
-                            </sizepolicy>
+                          <layout class="QHBoxLayout" name="horizontalLayout_85">
+                           <property name="spacing">
+                            <number>6</number>
                            </property>
-                           <property name="minimumSize">
-                            <size>
-                             <width>0</width>
-                             <height>40</height>
-                            </size>
-                           </property>
-                           <property name="maximumSize">
-                            <size>
-                             <width>16777215</width>
-                             <height>40</height>
-                            </size>
-                           </property>
-                           <property name="focusPolicy">
-                            <enum>Qt::ClickFocus</enum>
-                           </property>
-                           <property name="styleSheet">
-                            <string notr="true">VCPSettingsLineEdit {
+                           <item>
+                            <widget class="QLabel" name="x_medida_label">
+                             <property name="minimumSize">
+                              <size>
+                               <width>0</width>
+                               <height>48</height>
+                              </size>
+                             </property>
+                             <property name="maximumSize">
+                              <size>
+                               <width>16777215</width>
+                               <height>48</height>
+                              </size>
+                             </property>
+                             <property name="layoutDirection">
+                              <enum>Qt::LeftToRight</enum>
+                             </property>
+                             <property name="styleSheet">
+                              <string notr="true">QLabel{
+    border: none;
+    color: #FFFFFF;
+    background: transparent;
+	font: 15pt "Barlow Condensed SemiBold";
+    padding: 0px;
+}</string>
+                             </property>
+                             <property name="text">
+                              <string>MEDIDA X</string>
+                             </property>
+                             <property name="alignment">
+                              <set>Qt::AlignLeft|Qt::AlignVCenter</set>
+                             </property>
+                             <property name="margin">
+                              <number>0</number>
+                             </property>
+                             <property name="indent">
+                              <number>-1</number>
+                             </property>
+                            </widget>
+                           </item>
+                           <item>
+                            <widget class="VCPSettingsLineEdit" name="settings_lineedit">
+                             <property name="sizePolicy">
+                              <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                               <horstretch>0</horstretch>
+                               <verstretch>0</verstretch>
+                              </sizepolicy>
+                             </property>
+                             <property name="minimumSize">
+                              <size>
+                               <width>120</width>
+                               <height>48</height>
+                              </size>
+                             </property>
+                             <property name="maximumSize">
+                              <size>
+                               <width>120</width>
+                               <height>48</height>
+                              </size>
+                             </property>
+                             <property name="focusPolicy">
+                              <enum>Qt::ClickFocus</enum>
+                             </property>
+                             <property name="styleSheet">
+                              <string notr="true">VCPSettingsLineEdit {
     border-style: transparent;
     border-color: #5A6066;
     border-width: 1px;
     border-radius: 4px;
     color: #3DDC84;
     background: #2C3137;
-	font: 16pt "Barlow Condensed SemiBold";
+	font: 20pt "Barlow Condensed SemiBold";
 }</string>
-                           </property>
-                           <property name="alignment">
-                            <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
-                           </property>
-                           <property name="placeholderText">
-                            <string>0.000000</string>
-                           </property>
-                           <property name="settingName" stdset="0">
-                            <string>touch-parameters.x-rad-diam-entry</string>
-                           </property>
-                           <property name="textFormat" stdset="0">
-                            <string>{:6.6f}</string>
-                           </property>
-                          </widget>
+                             </property>
+                             <property name="alignment">
+                              <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+                             </property>
+                             <property name="placeholderText">
+                              <string>0.000</string>
+                             </property>
+                             <property name="settingName" stdset="0">
+                              <string>touch-parameters.x-rad-diam-entry</string>
+                             </property>
+                             <property name="textFormat" stdset="0">
+                              <string>{:.3f}</string>
+                             </property>
+                            </widget>
+                           </item>
+                          </layout>
                          </item>
                          <item>
                           <widget class="SubCallButton" name="touch_off_x">
@@ -9568,13 +9726,13 @@ padding-right: 10px;
                            <property name="minimumSize">
                             <size>
                              <width>110</width>
-                             <height>40</height>
+                             <height>96</height>
                             </size>
                            </property>
                            <property name="maximumSize">
                             <size>
-                             <width>110</width>
-                             <height>40</height>
+                             <width>16777215</width>
+                             <height>96</height>
                             </size>
                            </property>
                            <property name="focusPolicy">
@@ -9583,41 +9741,24 @@ padding-right: 10px;
                            <property name="styleSheet">
                             <string notr="true">.SubCallButton {
     color: #FFFFFF;
-    border-color: #2E343C;
-    border-style: solid;
-    border-radius: 4px;
-    border-width: 2px;
-    background: qlineargradient(spread:pad, x1:0, y1:1, x2:0, y2:0, stop:0 #5A6268, stop:0.169312 #5A6268, stop:0.328042 #5A6268, stop:0.492063 #5A6268, stop:0.703704 #5A6268, stop:0.86 #5A6268, stop:1 #5A6268);
-}
-
-.SubCallButton {
-    font-family: "Barlow Condensed SemiBold";
-    font-size: 14pt;
-}
-
-.SubCallButton:disabled {
-    border-color: #2E343C;
+    background: #00838F;
+    border: 2px solid #00A3B1;
+    border-radius: 6px;
+    font: 26pt "Barlow Condensed SemiBold";
 }
 
 .SubCallButton:hover {
-    background:  qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
-                                     stop: 0 #68717A, stop: 1.0 #68717A);
+    background: #0096A3;
 }
 
 .SubCallButton:pressed {
-    background:  #4A5157;
+    background: #006670;
 }
 
-.SubCallButton:checked[option="true"] {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-
-.SubCallButton:checked {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
+.SubCallButton:disabled {
+    color: #A9B0B5;
+    background: #3A4047;
+    border-color: #5A6066;
 }</string>
                            </property>
                            <property name="text">
@@ -9642,25 +9783,117 @@ padding-right: 10px;
                           <verstretch>0</verstretch>
                          </sizepolicy>
                         </property>
-                        <layout class="QHBoxLayout" name="horizontalLayout_86">
+                        <layout class="QVBoxLayout" name="z_toque_layout">
                          <property name="spacing">
-                          <number>15</number>
-                         </property>
-                         <property name="sizeConstraint">
-                          <enum>QLayout::SetDefaultConstraint</enum>
+                          <number>6</number>
                          </property>
                          <property name="leftMargin">
                           <number>2</number>
                          </property>
                          <property name="topMargin">
-                          <number>4</number>
+                          <number>10</number>
                          </property>
                          <property name="rightMargin">
                           <number>2</number>
                          </property>
                          <property name="bottomMargin">
-                          <number>4</number>
+                          <number>2</number>
                          </property>
+                         <item>
+                          <layout class="QHBoxLayout" name="horizontalLayout_46">
+                           <property name="spacing">
+                            <number>6</number>
+                           </property>
+                           <item>
+                            <widget class="QLabel" name="mt_z_offset_label_4">
+                             <property name="minimumSize">
+                              <size>
+                               <width>0</width>
+                               <height>48</height>
+                              </size>
+                             </property>
+                             <property name="maximumSize">
+                              <size>
+                               <width>16777215</width>
+                               <height>48</height>
+                              </size>
+                             </property>
+                             <property name="layoutDirection">
+                              <enum>Qt::LeftToRight</enum>
+                             </property>
+                             <property name="styleSheet">
+                              <string notr="true">QLabel{
+    border: none;
+    color: #FFFFFF;
+    background: transparent;
+	font: 15pt "Barlow Condensed SemiBold";
+    padding: 0px;
+}</string>
+                             </property>
+                             <property name="text">
+                              <string>BLOCO PADRAO</string>
+                             </property>
+                             <property name="alignment">
+                              <set>Qt::AlignLeft|Qt::AlignVCenter</set>
+                             </property>
+                             <property name="margin">
+                              <number>0</number>
+                             </property>
+                             <property name="indent">
+                              <number>-1</number>
+                             </property>
+                            </widget>
+                           </item>
+                           <item>
+                            <widget class="VCPSettingsLineEdit" name="gage_thickness">
+                             <property name="sizePolicy">
+                              <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                               <horstretch>0</horstretch>
+                               <verstretch>0</verstretch>
+                              </sizepolicy>
+                             </property>
+                             <property name="minimumSize">
+                              <size>
+                               <width>120</width>
+                               <height>48</height>
+                              </size>
+                             </property>
+                             <property name="maximumSize">
+                              <size>
+                               <width>120</width>
+                               <height>48</height>
+                              </size>
+                             </property>
+                             <property name="focusPolicy">
+                              <enum>Qt::ClickFocus</enum>
+                             </property>
+                             <property name="styleSheet">
+                              <string notr="true">VCPSettingsLineEdit {
+    border-style: transparent;
+    border-color: #5A6066;
+    border-width: 1px;
+    border-radius: 4px;
+    color: #3DDC84;
+    background: #2C3137;
+	font: 20pt "Barlow Condensed SemiBold";
+}</string>
+                             </property>
+                             <property name="alignment">
+                              <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+                             </property>
+                             <property name="placeholderText">
+                              <string>0.000</string>
+                             </property>
+                             <property name="settingName" stdset="0">
+                              <string>touch-parameters.gage-thickness</string>
+                             </property>
+                             <property name="textFormat" stdset="0">
+                              <string>{:.3f}</string>
+                             </property>
+                            </widget>
+                           </item>
+                          </layout>
+                         </item>
                          <item>
                           <widget class="SubCallButton" name="touch_off_z">
                            <property name="sizePolicy">
@@ -9672,13 +9905,13 @@ padding-right: 10px;
                            <property name="minimumSize">
                             <size>
                              <width>110</width>
-                             <height>40</height>
+                             <height>96</height>
                             </size>
                            </property>
                            <property name="maximumSize">
                             <size>
                              <width>16777215</width>
-                             <height>40</height>
+                             <height>96</height>
                             </size>
                            </property>
                            <property name="focusPolicy">
@@ -9687,41 +9920,24 @@ padding-right: 10px;
                            <property name="styleSheet">
                             <string notr="true">.SubCallButton {
     color: #FFFFFF;
-    border-color: #2E343C;
-    border-style: solid;
-    border-radius: 4px;
-    border-width: 2px;
-    background: qlineargradient(spread:pad, x1:0, y1:1, x2:0, y2:0, stop:0 #5A6268, stop:0.169312 #5A6268, stop:0.328042 #5A6268, stop:0.492063 #5A6268, stop:0.703704 #5A6268, stop:0.86 #5A6268, stop:1 #5A6268);
-}
-
-.SubCallButton {
-    font-family: "Barlow Condensed SemiBold";
-    font-size: 14pt;
-}
-
-.SubCallButton:disabled {
-    border-color: #2E343C;
+    background: #00838F;
+    border: 2px solid #00A3B1;
+    border-radius: 6px;
+    font: 26pt "Barlow Condensed SemiBold";
 }
 
 .SubCallButton:hover {
-    background:  qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
-                                     stop: 0 #68717A, stop: 1.0 #68717A);
+    background: #0096A3;
 }
 
 .SubCallButton:pressed {
-    background:  #4A5157;
+    background: #006670;
 }
 
-.SubCallButton:checked[option="true"] {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
-}
-
-.SubCallButton:checked {
-    background:  #00838F;
-    color: #FFFFFF;
-    border-color: #00838F;
+.SubCallButton:disabled {
+    color: #A9B0B5;
+    background: #3A4047;
+    border-color: #5A6066;
 }</string>
                            </property>
                            <property name="text">
@@ -9729,124 +9945,6 @@ padding-right: 10px;
                            </property>
                            <property name="filename" stdset="0">
                             <string>touch_off_z.ngc</string>
-                           </property>
-                          </widget>
-                         </item>
-                        </layout>
-                       </widget>
-                      </item>
-                      <item>
-                       <widget class="QWidget" name="widget_20" native="true">
-                        <property name="sizePolicy">
-                         <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                          <horstretch>0</horstretch>
-                          <verstretch>0</verstretch>
-                         </sizepolicy>
-                        </property>
-                        <property name="layoutDirection">
-                         <enum>Qt::LeftToRight</enum>
-                        </property>
-                        <layout class="QHBoxLayout" name="horizontalLayout_46">
-                         <property name="spacing">
-                          <number>9</number>
-                         </property>
-                         <property name="leftMargin">
-                          <number>2</number>
-                         </property>
-                         <property name="topMargin">
-                          <number>3</number>
-                         </property>
-                         <property name="rightMargin">
-                          <number>2</number>
-                         </property>
-                         <property name="bottomMargin">
-                          <number>12</number>
-                         </property>
-                         <item>
-                          <widget class="QLabel" name="mt_z_offset_label_4">
-                           <property name="minimumSize">
-                            <size>
-                             <width>0</width>
-                             <height>40</height>
-                            </size>
-                           </property>
-                           <property name="maximumSize">
-                            <size>
-                             <width>16777215</width>
-                             <height>40</height>
-                            </size>
-                           </property>
-                           <property name="layoutDirection">
-                            <enum>Qt::LeftToRight</enum>
-                           </property>
-                           <property name="styleSheet">
-                            <string notr="true">QLabel{
-    border: none;
-    color: #FFFFFF;
-    background: transparent;
-	font: 16pt "Barlow Condensed SemiBold";
-    padding: -5px;
-}</string>
-                           </property>
-                           <property name="text">
-                            <string>BLOCO PADRAO</string>
-                           </property>
-                           <property name="alignment">
-                            <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
-                           </property>
-                           <property name="margin">
-                            <number>0</number>
-                           </property>
-                           <property name="indent">
-                            <number>-1</number>
-                           </property>
-                          </widget>
-                         </item>
-                         <item>
-                          <widget class="VCPSettingsLineEdit" name="gage_thickness">
-                           <property name="sizePolicy">
-                            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                             <horstretch>0</horstretch>
-                             <verstretch>0</verstretch>
-                            </sizepolicy>
-                           </property>
-                           <property name="minimumSize">
-                            <size>
-                             <width>110</width>
-                             <height>40</height>
-                            </size>
-                           </property>
-                           <property name="maximumSize">
-                            <size>
-                             <width>110</width>
-                             <height>40</height>
-                            </size>
-                           </property>
-                           <property name="focusPolicy">
-                            <enum>Qt::ClickFocus</enum>
-                           </property>
-                           <property name="styleSheet">
-                            <string notr="true">VCPSettingsLineEdit {
-    border-style: transparent;
-    border-color: #5A6066;
-    border-width: 1px;
-    border-radius: 4px;
-    color: #3DDC84;
-    background: #2C3137;
-	font: 16pt "Barlow Condensed SemiBold";
-}</string>
-                           </property>
-                           <property name="alignment">
-                            <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
-                           </property>
-                           <property name="placeholderText">
-                            <string>0.000000</string>
-                           </property>
-                           <property name="settingName" stdset="0">
-                            <string>touch-parameters.gage-thickness</string>
-                           </property>
-                           <property name="textFormat" stdset="0">
-                            <string>{:6.6f}</string>
                            </property>
                           </widget>
                          </item>
@@ -9866,122 +9964,17 @@ padding-right: 10px;
                           <number>9</number>
                          </property>
                          <property name="leftMargin">
-                          <number>6</number>
+                          <number>2</number>
                          </property>
                          <property name="topMargin">
-                          <number>6</number>
+                          <number>14</number>
                          </property>
                          <property name="rightMargin">
-                          <number>6</number>
+                          <number>2</number>
                          </property>
                          <property name="bottomMargin">
                           <number>1</number>
                          </property>
-                         <item>
-                          <layout class="QHBoxLayout" name="horizontalLayout_29">
-                           <property name="spacing">
-                            <number>3</number>
-                           </property>
-                           <property name="topMargin">
-                            <number>2</number>
-                           </property>
-                           <property name="rightMargin">
-                            <number>0</number>
-                           </property>
-                           <property name="bottomMargin">
-                            <number>2</number>
-                           </property>
-                           <item>
-                            <widget class="QLabel" name="label_61">
-                             <property name="sizePolicy">
-                              <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                               <horstretch>0</horstretch>
-                               <verstretch>0</verstretch>
-                              </sizepolicy>
-                             </property>
-                             <property name="minimumSize">
-                              <size>
-                               <width>35</width>
-                               <height>33</height>
-                              </size>
-                             </property>
-                             <property name="maximumSize">
-                              <size>
-                               <width>16777215</width>
-                               <height>33</height>
-                              </size>
-                             </property>
-                             <property name="styleSheet">
-                              <string notr="true">QLabel{
-font: 15pt "Barlow Condensed SemiBold";
-color: #FFFFFF;
-padding-right: 0px;
-padding-left: 0px;
-border-style: transparent;
-background-color: transparent;
-}</string>
-                             </property>
-                             <property name="text">
-                              <string>T - No FERRAM.</string>
-                             </property>
-                             <property name="alignment">
-                              <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
-                             </property>
-                             <property name="wordWrap">
-                              <bool>true</bool>
-                             </property>
-                            </widget>
-                           </item>
-                           <item>
-                            <widget class="StatusLabel" name="tool_length_13">
-                             <property name="sizePolicy">
-                              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-                               <horstretch>1</horstretch>
-                               <verstretch>0</verstretch>
-                              </sizepolicy>
-                             </property>
-                             <property name="minimumSize">
-                              <size>
-                               <width>90</width>
-                               <height>35</height>
-                              </size>
-                             </property>
-                             <property name="maximumSize">
-                              <size>
-                               <width>70</width>
-                               <height>35</height>
-                              </size>
-                             </property>
-                             <property name="styleSheet">
-                              <string notr="true">QLabel {
-    border-style: transparent;
-    border-color: #5A6066;
-    border-width: 1px;
-    border-radius: 4px;
-    color: #FFFFFF;
-    background: #3A4047;
-	font: 14pt "Barlow Condensed SemiBold";
-}</string>
-                             </property>
-                             <property name="text">
-                              <string>0</string>
-                             </property>
-                             <property name="alignment">
-                              <set>Qt::AlignCenter</set>
-                             </property>
-                             <property name="rules" stdset="0">
-                              <string>[{"channels": [{"url": "status:tool_in_spindle?text", "trigger": true}], "property": "Text", "expression": "ch[0]", "name": "current_tool"}]</string>
-                             </property>
-                             <property name="format" stdset="0">
-                              <string>{:.3f}</string>
-                             </property>
-                             <property name="statusItem" stdset="0">
-                              <string>tool_offset.3</string>
-                             </property>
-                            </widget>
-                           </item>
-                          </layout>
-                         </item>
                          <item>
                           <layout class="QHBoxLayout" name="horizontalLayout_32">
                            <property name="spacing">
@@ -10007,13 +10000,13 @@ background-color: transparent;
                              <property name="minimumSize">
                               <size>
                                <width>35</width>
-                               <height>33</height>
+                               <height>40</height>
                               </size>
                              </property>
                              <property name="maximumSize">
                               <size>
                                <width>16777215</width>
-                               <height>33</height>
+                               <height>40</height>
                               </size>
                              </property>
                              <property name="styleSheet">
@@ -10027,13 +10020,16 @@ background-color: transparent;
 }</string>
                              </property>
                              <property name="text">
-                              <string>X - CORRETOR</string>
+                              <string>CORRETOR X</string>
                              </property>
                              <property name="alignment">
                               <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
                              </property>
                              <property name="wordWrap">
                               <bool>true</bool>
+                             </property>
+                             <property name="indent">
+                              <number>0</number>
                              </property>
                             </widget>
                            </item>
@@ -10047,14 +10043,14 @@ background-color: transparent;
                              </property>
                              <property name="minimumSize">
                               <size>
-                               <width>90</width>
-                               <height>35</height>
+                               <width>120</width>
+                               <height>40</height>
                               </size>
                              </property>
                              <property name="maximumSize">
                               <size>
-                               <width>70</width>
-                               <height>35</height>
+                               <width>120</width>
+                               <height>40</height>
                               </size>
                              </property>
                              <property name="styleSheet">
@@ -10065,7 +10061,7 @@ background-color: transparent;
     border-radius: 4px;
     color: #FFFFFF;
     background: #3A4047;
-	font: 14pt "Barlow Condensed SemiBold";
+	font: 18pt "Barlow Condensed SemiBold";
 }</string>
                              </property>
                              <property name="text">
@@ -10112,13 +10108,13 @@ background-color: transparent;
                              <property name="minimumSize">
                               <size>
                                <width>35</width>
-                               <height>33</height>
+                               <height>40</height>
                               </size>
                              </property>
                              <property name="maximumSize">
                               <size>
                                <width>16777215</width>
-                               <height>33</height>
+                               <height>40</height>
                               </size>
                              </property>
                              <property name="styleSheet">
@@ -10132,13 +10128,16 @@ background-color: transparent;
 }</string>
                              </property>
                              <property name="text">
-                              <string>Z - CORRETOR</string>
+                              <string>CORRETOR Z</string>
                              </property>
                              <property name="alignment">
                               <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
                              </property>
                              <property name="wordWrap">
                               <bool>true</bool>
+                             </property>
+                             <property name="indent">
+                              <number>0</number>
                              </property>
                             </widget>
                            </item>
@@ -10152,14 +10151,14 @@ background-color: transparent;
                              </property>
                              <property name="minimumSize">
                               <size>
-                               <width>90</width>
-                               <height>35</height>
+                               <width>120</width>
+                               <height>40</height>
                               </size>
                              </property>
                              <property name="maximumSize">
                               <size>
-                               <width>70</width>
-                               <height>35</height>
+                               <width>120</width>
+                               <height>40</height>
                               </size>
                              </property>
                              <property name="styleSheet">
@@ -10170,7 +10169,7 @@ background-color: transparent;
     border-radius: 4px;
     color: #FFFFFF;
     background: #3A4047;
-	font: 14pt "Barlow Condensed SemiBold";
+	font: 18pt "Barlow Condensed SemiBold";
 }</string>
                              </property>
                              <property name="text">
@@ -10184,426 +10183,6 @@ background-color: transparent;
                              </property>
                              <property name="format" stdset="0">
                               <string>{:.3f}</string>
-                             </property>
-                             <property name="statusItem" stdset="0">
-                              <string>tool_offset.3</string>
-                             </property>
-                            </widget>
-                           </item>
-                          </layout>
-                         </item>
-                         <item>
-                          <layout class="QHBoxLayout" name="horizontalLayout_31">
-                           <property name="spacing">
-                            <number>3</number>
-                           </property>
-                           <property name="topMargin">
-                            <number>2</number>
-                           </property>
-                           <property name="rightMargin">
-                            <number>0</number>
-                           </property>
-                           <property name="bottomMargin">
-                            <number>2</number>
-                           </property>
-                           <item>
-                            <widget class="QLabel" name="label_66">
-                             <property name="sizePolicy">
-                              <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                               <horstretch>0</horstretch>
-                               <verstretch>0</verstretch>
-                              </sizepolicy>
-                             </property>
-                             <property name="minimumSize">
-                              <size>
-                               <width>35</width>
-                               <height>33</height>
-                              </size>
-                             </property>
-                             <property name="maximumSize">
-                              <size>
-                               <width>16777215</width>
-                               <height>33</height>
-                              </size>
-                             </property>
-                             <property name="styleSheet">
-                              <string notr="true">QLabel{
-font: 12pt "Barlow Condensed SemiBold";
-color: #FFFFFF;
-padding-right: 0px;
-padding-left: 0px;
-border-style: transparent;
-background-color: transparent;
-}</string>
-                             </property>
-                             <property name="text">
-                              <string>I - ANGULO FRONTAL</string>
-                             </property>
-                             <property name="alignment">
-                              <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
-                             </property>
-                             <property name="wordWrap">
-                              <bool>true</bool>
-                             </property>
-                            </widget>
-                           </item>
-                           <item>
-                            <widget class="StatusLabel" name="tool_length_14">
-                             <property name="sizePolicy">
-                              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-                               <horstretch>1</horstretch>
-                               <verstretch>0</verstretch>
-                              </sizepolicy>
-                             </property>
-                             <property name="minimumSize">
-                              <size>
-                               <width>90</width>
-                               <height>35</height>
-                              </size>
-                             </property>
-                             <property name="maximumSize">
-                              <size>
-                               <width>70</width>
-                               <height>35</height>
-                              </size>
-                             </property>
-                             <property name="styleSheet">
-                              <string notr="true">QLabel {
-    border-style: transparent;
-    border-color: #5A6066;
-    border-width: 1px;
-    border-radius: 4px;
-    color: #FFFFFF;
-    background: #3A4047;
-	font: 14pt "Barlow Condensed SemiBold";
-}</string>
-                             </property>
-                             <property name="text">
-                              <string>0.00</string>
-                             </property>
-                             <property name="alignment">
-                              <set>Qt::AlignCenter</set>
-                             </property>
-                             <property name="rules" stdset="0">
-                              <string>[{"channels": [{"url": "tooltable:current_tool?I", "trigger": true}, {"url": "status:linear_units?text", "trigger": false}], "property": "Text", "expression": "\"{:.2f}\".format(ch[0]) if ch[1] == 'in' else \"{:.2f}\".format(ch[0])", "name": "tool_front_angle"}]</string>
-                             </property>
-                             <property name="format" stdset="0">
-                              <string>{:.3f}</string>
-                             </property>
-                             <property name="statusItem" stdset="0">
-                              <string>tool_offset.3</string>
-                             </property>
-                            </widget>
-                           </item>
-                          </layout>
-                         </item>
-                         <item>
-                          <layout class="QHBoxLayout" name="horizontalLayout_24">
-                           <property name="spacing">
-                            <number>3</number>
-                           </property>
-                           <property name="topMargin">
-                            <number>2</number>
-                           </property>
-                           <property name="rightMargin">
-                            <number>0</number>
-                           </property>
-                           <property name="bottomMargin">
-                            <number>2</number>
-                           </property>
-                           <item>
-                            <widget class="QLabel" name="label_64">
-                             <property name="sizePolicy">
-                              <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                               <horstretch>0</horstretch>
-                               <verstretch>0</verstretch>
-                              </sizepolicy>
-                             </property>
-                             <property name="minimumSize">
-                              <size>
-                               <width>35</width>
-                               <height>33</height>
-                              </size>
-                             </property>
-                             <property name="maximumSize">
-                              <size>
-                               <width>16777215</width>
-                               <height>33</height>
-                              </size>
-                             </property>
-                             <property name="styleSheet">
-                              <string notr="true">QLabel{
-font: 12pt "Barlow Condensed SemiBold";
-color: #FFFFFF;
-padding-right: 0px;
-padding-left: 0px;
-border-style: transparent;
-background-color: transparent;
-}</string>
-                             </property>
-                             <property name="text">
-                              <string>J - ANGULO TRASEIRO</string>
-                             </property>
-                             <property name="alignment">
-                              <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
-                             </property>
-                             <property name="wordWrap">
-                              <bool>true</bool>
-                             </property>
-                            </widget>
-                           </item>
-                           <item>
-                            <widget class="StatusLabel" name="tool_length_11">
-                             <property name="sizePolicy">
-                              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-                               <horstretch>1</horstretch>
-                               <verstretch>0</verstretch>
-                              </sizepolicy>
-                             </property>
-                             <property name="minimumSize">
-                              <size>
-                               <width>90</width>
-                               <height>35</height>
-                              </size>
-                             </property>
-                             <property name="maximumSize">
-                              <size>
-                               <width>70</width>
-                               <height>35</height>
-                              </size>
-                             </property>
-                             <property name="styleSheet">
-                              <string notr="true">QLabel {
-    border-style: transparent;
-    border-color: #5A6066;
-    border-width: 1px;
-    border-radius: 4px;
-    color: #FFFFFF;
-    background: #3A4047;
-	font: 14pt "Barlow Condensed SemiBold";
-}</string>
-                             </property>
-                             <property name="text">
-                              <string>0.00</string>
-                             </property>
-                             <property name="alignment">
-                              <set>Qt::AlignCenter</set>
-                             </property>
-                             <property name="rules" stdset="0">
-                              <string>[{"channels": [{"url": "tooltable:current_tool?J", "trigger": true}, {"url": "status:linear_units?text", "trigger": false}], "property": "Text", "expression": "\"{:.2f}\".format(ch[0]) if ch[1] == 'in' else \"{:.2f}\".format(ch[0])", "name": "tool_back_angle"}]</string>
-                             </property>
-                             <property name="format" stdset="0">
-                              <string>{:.3f}</string>
-                             </property>
-                             <property name="statusItem" stdset="0">
-                              <string>tool_offset.3</string>
-                             </property>
-                            </widget>
-                           </item>
-                          </layout>
-                         </item>
-                         <item>
-                          <layout class="QHBoxLayout" name="horizontalLayout_26">
-                           <property name="spacing">
-                            <number>3</number>
-                           </property>
-                           <property name="topMargin">
-                            <number>2</number>
-                           </property>
-                           <property name="rightMargin">
-                            <number>0</number>
-                           </property>
-                           <property name="bottomMargin">
-                            <number>2</number>
-                           </property>
-                           <item>
-                            <widget class="QLabel" name="label_52">
-                             <property name="sizePolicy">
-                              <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                               <horstretch>0</horstretch>
-                               <verstretch>0</verstretch>
-                              </sizepolicy>
-                             </property>
-                             <property name="minimumSize">
-                              <size>
-                               <width>35</width>
-                               <height>33</height>
-                              </size>
-                             </property>
-                             <property name="maximumSize">
-                              <size>
-                               <width>16777215</width>
-                               <height>33</height>
-                              </size>
-                             </property>
-                             <property name="styleSheet">
-                              <string notr="true">QLabel{
-font: 15pt "Barlow Condensed SemiBold";
-color: #FFFFFF;
-padding-right: 0px;
-padding-left: 0px;
-border-style: transparent;
-background-color: transparent;
-}</string>
-                             </property>
-                             <property name="text">
-                              <string>D - DIAMETRO</string>
-                             </property>
-                             <property name="alignment">
-                              <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
-                             </property>
-                             <property name="wordWrap">
-                              <bool>true</bool>
-                             </property>
-                            </widget>
-                           </item>
-                           <item>
-                            <widget class="StatusLabel" name="tool_diameter_5">
-                             <property name="sizePolicy">
-                              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-                               <horstretch>1</horstretch>
-                               <verstretch>0</verstretch>
-                              </sizepolicy>
-                             </property>
-                             <property name="minimumSize">
-                              <size>
-                               <width>90</width>
-                               <height>35</height>
-                              </size>
-                             </property>
-                             <property name="maximumSize">
-                              <size>
-                               <width>70</width>
-                               <height>35</height>
-                              </size>
-                             </property>
-                             <property name="styleSheet">
-                              <string notr="true">QLabel {
-    border-style: transparent;
-    border-color: #5A6066;
-    border-width: 1px;
-    border-radius: 4px;
-    color: #FFFFFF;
-    background: #3A4047;
-	font: 14pt "Barlow Condensed SemiBold";
-}</string>
-                             </property>
-                             <property name="text">
-                              <string>0.0000</string>
-                             </property>
-                             <property name="alignment">
-                              <set>Qt::AlignCenter</set>
-                             </property>
-                             <property name="rules" stdset="0">
-                              <string>[{"channels": [{"url": "tooltable:current_tool?diameter", "trigger": true}, {"url": "status:linear_units?text", "trigger": false}], "property": "Text", "expression": "\"{:.4f}\".format(ch[0]) if ch[1] == 'in' else \"{:.4f}\".format(ch[0])", "name": "tool_diameter"}]</string>
-                             </property>
-                             <property name="format" stdset="0">
-                              <string>{:.3f}</string>
-                             </property>
-                             <property name="statusItem" stdset="0">
-                              <string>tool_offset.3</string>
-                             </property>
-                            </widget>
-                           </item>
-                          </layout>
-                         </item>
-                         <item>
-                          <layout class="QHBoxLayout" name="horizontalLayout_25">
-                           <property name="spacing">
-                            <number>3</number>
-                           </property>
-                           <property name="topMargin">
-                            <number>2</number>
-                           </property>
-                           <property name="rightMargin">
-                            <number>0</number>
-                           </property>
-                           <property name="bottomMargin">
-                            <number>2</number>
-                           </property>
-                           <item>
-                            <widget class="QLabel" name="label_65">
-                             <property name="sizePolicy">
-                              <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                               <horstretch>0</horstretch>
-                               <verstretch>0</verstretch>
-                              </sizepolicy>
-                             </property>
-                             <property name="minimumSize">
-                              <size>
-                               <width>35</width>
-                               <height>33</height>
-                              </size>
-                             </property>
-                             <property name="maximumSize">
-                              <size>
-                               <width>16777215</width>
-                               <height>33</height>
-                              </size>
-                             </property>
-                             <property name="styleSheet">
-                              <string notr="true">QLabel{
-font: 15pt "Barlow Condensed SemiBold";
-color: #FFFFFF;
-padding-right: 0px;
-padding-left: 0px;
-border-style: transparent;
-background-color: transparent;
-}</string>
-                             </property>
-                             <property name="text">
-                              <string>Q - ORIENTACAO</string>
-                             </property>
-                             <property name="alignment">
-                              <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
-                             </property>
-                             <property name="wordWrap">
-                              <bool>true</bool>
-                             </property>
-                            </widget>
-                           </item>
-                           <item>
-                            <widget class="StatusLabel" name="tool_length_12">
-                             <property name="sizePolicy">
-                              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-                               <horstretch>1</horstretch>
-                               <verstretch>0</verstretch>
-                              </sizepolicy>
-                             </property>
-                             <property name="minimumSize">
-                              <size>
-                               <width>90</width>
-                               <height>35</height>
-                              </size>
-                             </property>
-                             <property name="maximumSize">
-                              <size>
-                               <width>70</width>
-                               <height>35</height>
-                              </size>
-                             </property>
-                             <property name="styleSheet">
-                              <string notr="true">QLabel {
-    border-style: transparent;
-    border-color: #5A6066;
-    border-width: 1px;
-    border-radius: 4px;
-    color: #FFFFFF;
-    background: #3A4047;
-	font: 14pt "Barlow Condensed SemiBold";
-}</string>
-                             </property>
-                             <property name="text">
-                              <string>1</string>
-                             </property>
-                             <property name="alignment">
-                              <set>Qt::AlignCenter</set>
-                             </property>
-                             <property name="rules" stdset="0">
-                              <string>[{"channels": [{"url": "tooltable:current_tool?q", "trigger": true}, {"url": "status:linear_units?text", "trigger": false}], "property": "Text", "expression": "\"{:.0f}\".format(ch[0]) if ch[1] == 'in' else \"{:.0f}\".format(ch[0])", "name": "tool_orientation"}]</string>
-                             </property>
-                             <property name="format" stdset="0">
-                              <string>{:.0f}</string>
                              </property>
                              <property name="statusItem" stdset="0">
                               <string>tool_offset.3</string>

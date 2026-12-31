@@ -79,3 +79,17 @@ Apos identificar, remover os `LOG.info` e aplicar o fix.
 1. Abrir WearOffsetTable, linha G54. Anotar X atual exibido.
 2. Editar Z para novo valor, Enter. Conferir se X exibido permanece igual.
 3. Coletar log e identificar causa-raiz.
+
+## Painel de toque da aba REFERENCIAR (2026-12-30)
+
+Pedido do Edson: tirar informacao desnecessaria e destacar TOCAR X e TOCAR Z.
+
+- Saiu do painel: I, J, D e Q. Continuam na tabela da aba FERRAMENTAS.
+- TOCAR X e TOCAR Z com 96 px de altura, letra 26pt e fundo teal. Cinza quando
+  o LinuxCNC nao aceita MDI (maquina desligada, por exemplo).
+- Cada botao fica logo abaixo do campo que ele usa: MEDIDA X e BLOCO PADRAO,
+  agora com 3 casas. A sub-rotina le esses campos pelo NOME do widget
+  (`settings_lineedit` e `gage_thickness`): nao renomear.
+- ENTER no campo MEDIDA X continua fazendo o toque em X, como antes.
+- `tools/atualizar_sim.sh` atualiza a pasta na simulacao do notebook. Nao usar
+  no torno.
