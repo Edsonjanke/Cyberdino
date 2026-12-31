@@ -1124,8 +1124,8 @@ def _wire_auto_clear_backplot():
     if backplot is None:
         return
 
-    # Mascote CyberDino (Mordida de rosca) com o nome, no canto inferior
-    # direito do backplot. Arte: logo/cyberdino-simulador.svg.
+    # Mascote CyberDino (Mordida de rosca) com o nome centralizado embaixo,
+    # no canto inferior direito do backplot. Arte: logo/cyberdino-simulador.svg.
     # vtkLogoRepresentation SEM widget precisa de SetRenderer() +
     # BuildRepresentation() explicitos (sem isso a geometria nao e construida
     # e nada aparece). Adiada 3s pro render window GL ja estar inicializado.
@@ -1145,11 +1145,11 @@ def _wire_auto_clear_backplot():
             logo_rep = vtk.vtkLogoRepresentation()
             logo_rep.SetImage(reader.GetOutput())
             logo_rep.SetRenderer(bp.renderer)     # <- essencial sem widget
-            # A logo e' larga (quase 3:1). Sem ProportionalResizeOn ela
-            # sairia esmagada dentro de um quadrado.
+            # Sem ProportionalResizeOn a arte (1.29:1) sairia deformada para
+            # caber na caixa abaixo.
             logo_rep.ProportionalResizeOn()
-            logo_rep.SetPosition(0.72, 0.02)      # canto inferior direito
-            logo_rep.SetPosition2(0.25, 0.17)     # caixa maxima; a proporcao da arte manda
+            logo_rep.SetPosition(0.79, 0.03)      # canto inferior direito
+            logo_rep.SetPosition2(0.19, 0.28)     # caixa maxima; a proporcao da arte manda
             # O mascote e' colorido: em 0.50 o petroleo some no fundo escuro.
             # 0.80 aparece sem competir com as linhas do percurso.
             logo_rep.GetImageProperty().SetOpacity(0.80)
