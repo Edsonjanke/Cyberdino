@@ -1,10 +1,10 @@
 # GERADO POR salva_posicao.py — NAO EDITAR A MAO
-# Posicao de maquina do eixo X salva em 2026-10-16 12:34:05
+# Posicao de maquina do eixo X salva em 2026-12-30 19:34:31
 # Referenciar com estes valores NAO move o eixo: so' assume que
 # ele esta onde foi deixado (manual 2.9, 4.5.6.14).
 # Para referenciar na chave de verdade: ./referenciar_na_chave.sh
-HOME = 153.019333
-HOME_OFFSET = 153.019333
+HOME = 190.514305
+HOME_OFFSET = 190.514305
 HOME_SEARCH_VEL = 0
 HOME_LATCH_VEL = 0
 HOME_USE_INDEX = NO
