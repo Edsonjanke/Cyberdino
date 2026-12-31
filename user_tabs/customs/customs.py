@@ -1108,6 +1108,14 @@ def _wire_edit_mode():
         paste_b.clicked.connect(lambda _=False, ed=editor: ed.paste())
 
 
+def _caminho_logo():
+    """Mascote com o nome embaixo: a mesma arte no backplot e na CUSTOMS."""
+    return os.path.join(
+        os.environ.get('CONFIG_DIR') or os.path.dirname(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+        'logo', 'cyberdino-simulador.png')
+
+
 def _wire_auto_clear_backplot():
     """Backplot: rastro, logo, pan e enquadramento.
 
@@ -1132,10 +1140,7 @@ def _wire_auto_clear_backplot():
     def _add_backplot_logo(bp=backplot):
         try:
             import vtk
-            logo_path = os.path.join(
-                os.environ.get('CONFIG_DIR') or os.path.dirname(
-                    os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
-                'logo', 'cyberdino-simulador.png')
+            logo_path = _caminho_logo()
             if not os.path.exists(logo_path):
                 print("[customs.py] logo nao encontrada: %s" % logo_path)
                 return
@@ -2614,6 +2619,61 @@ def _caixa_alta_na_barlow():
     LOG.info("Caixa alta: %d widgets com Barlow", n)
 
 
+class _LogoCustoms(QLabel):
+    """Logo no canto inferior direito da CUSTOMS, igual a da PRINCIPAL.
+
+    Fica solta por cima da aba, fora do layout: dentro dele a largura minima
+    dela poderia alargar a janela alem da tela. Com o MENU da direita aberto a
+    aba estreita; se nao sobra espaco livre, a logo some em vez de cobrir um
+    quadro."""
+
+    LARGURA = 203       # px, o tamanho que ela tem no simulador em 1920x1080
+    MARGEM = 20         # px, a mesma margem do rootLayout
+    OPACIDADE = 0.80    # a mesma do backplot
+
+    def __init__(self, tab):
+        super(_LogoCustoms, self).__init__(tab)
+        from qtpy.QtCore import Qt
+        from qtpy.QtGui import QPainter, QPixmap
+        self.setObjectName("logo_customs")
+        self.setAttribute(Qt.WA_TransparentForMouseEvents, True)
+        self.hide()
+        arte = QPixmap(_caminho_logo())
+        if arte.isNull():
+            LOG.warning("CUSTOMS: logo nao carregada: %s", _caminho_logo())
+            return
+        arte = arte.scaledToWidth(self.LARGURA, Qt.SmoothTransformation)
+        final = QPixmap(arte.size())
+        final.fill(Qt.transparent)
+        p = QPainter(final)
+        p.setOpacity(self.OPACIDADE)
+        p.drawPixmap(0, 0, arte)
+        p.end()
+        self.setPixmap(final)
+        self.setFixedSize(final.size())
+        tab.installEventFilter(self)
+        self.posicionar()
+
+    def eventFilter(self, obj, ev):
+        # LayoutRequest chega antes de o layout mover os quadros: espera a vez
+        if ev.type() in (QEvent.Resize, QEvent.Show, QEvent.LayoutRequest):
+            QTimer.singleShot(0, self.posicionar)
+        return False
+
+    def posicionar(self):
+        from qtpy.QtWidgets import QGroupBox
+        try:
+            tab = self.parentWidget()
+            self.move(tab.width() - self.width() - self.MARGEM,
+                      tab.height() - self.height() - self.MARGEM)
+            area = self.geometry().adjusted(-10, -10, 0, 0)
+            livre = not any(q.geometry().intersects(area) for q in
+                            tab.findChildren(QGroupBox))
+            self.setVisible(livre)
+        except RuntimeError:          # janela fechando: ja foi apagado
+            pass
+
+
 class UserTab(QWidget):
     def __init__(self, parent=None):
         super(UserTab, self).__init__(parent)
@@ -2627,6 +2687,7 @@ class UserTab(QWidget):
         QTimer.singleShot(0, _wire_speed_readouts)
         QTimer.singleShot(0, _start_spindle_controller)
         QTimer.singleShot(0, lambda: _wire_quebra_ressonancia(self))
+        QTimer.singleShot(0, lambda: _LogoCustoms(self))
         QTimer.singleShot(0, _wire_touch_off_wear_clear)
         QTimer.singleShot(0, _wire_offset_zero_wear_clear)
         QTimer.singleShot(0, _wire_tool_wear_info)
