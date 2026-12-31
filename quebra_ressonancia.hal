@@ -6,7 +6,11 @@
 # na maquina, e do Dino_Evo_sim.hal + custom_sim.hal, na simulacao.
 #
 #   spindle-vel-cmd-rpm -> mult2.quebra (x fator) -> limit1.quebra (teto do
-#   G96 D) -> spindle-cmd-quebra -> limit2.gNN (teto e rampa da marcha)
+#   G96 D) -> mux2.quebra-saida -> spindle-cmd-quebra -> limit2.gNN (teto e
+#   rampa da marcha)
+#
+# Sem variacao ativa o mux2.quebra-saida passa o comando original direto: o
+# caminho fica igual ao de antes, sem fator e sem teto da tela.
 #
 # O spindle.0.speed-out nao muda: o override e o LIGA M3/M4 da CUSTOMS
 # continuam vendo a rotacao programada.
@@ -15,7 +19,7 @@
 # modulo do HAL so pode ter um loadrt.
 
 loadrt siggen   names=siggen.quebra
-loadrt mux2     names=mux2.quebra
+loadrt mux2     names=mux2.quebra,mux2.quebra-saida
 loadrt limit1   names=limit1.quebra
 loadrt flipflop names=flipflop.quebra,flipflop.quebra-trava
 loadrt edge     names=edge.quebra-m5,edge.quebra-fim
@@ -34,6 +38,7 @@ addf siggen.quebra.update servo-thread
 addf mux2.quebra          servo-thread
 addf mult2.quebra         servo-thread
 addf limit1.quebra        servo-thread
+addf mux2.quebra-saida    servo-thread
 addf near.quebra          servo-thread
 addf lut5.quebra-vel      servo-thread
 
@@ -100,7 +105,10 @@ net quebra-fator   mux2.quebra.out        => mult2.quebra.in1
 
 net spindle-vel-cmd-rpm => mult2.quebra.in0
 net quebra-cmd          mult2.quebra.out  => limit1.quebra.in
-net spindle-cmd-quebra  <= limit1.quebra.out
+net quebra-cmd-teto     limit1.quebra.out => mux2.quebra-saida.in1
+net spindle-vel-cmd-rpm => mux2.quebra-saida.in0
+net quebra-ativa        => mux2.quebra-saida.sel
+net spindle-cmd-quebra  <= mux2.quebra-saida.out
 
 # --- Velocidade atingida ---
 # O near.spindle aceita 120 RPM de diferenca do S programado. Com a variacao

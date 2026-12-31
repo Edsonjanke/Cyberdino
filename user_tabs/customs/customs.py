@@ -2392,6 +2392,8 @@ class _QuebraRessonancia(QObject):
                                  | QLocale.RejectGroupSeparator)
             spin.setLocale(loc)
             spin.installEventFilter(self)
+            spin.editingFinished.connect(lambda s=spin: QTimer.singleShot(
+                0, s.lineEdit().deselect))
             spin.valueChanged.connect(self._ajustes)
         tab.quebra_pct_menos.clicked.connect(tab.quebra_pct.stepDown)
         tab.quebra_pct_mais.clicked.connect(tab.quebra_pct.stepUp)
@@ -2443,16 +2445,21 @@ class _QuebraRessonancia(QObject):
 
         O 'speed' do status e' o S no G97 e o D no G96, e muda na hora. Ja' o
         G96 so' aparece em 'gcodes' quando comeca um movimento. Enquanto nao
-        ha' certeza, o teto e' o proprio 'speed': varia so' para baixo."""
+        ha' certeza, o teto e' o proprio 'speed': varia so' para baixo.
+
+        Nunca fica abaixo do comando original (override acima de 100%): um
+        teto menor que o pedido seguraria a velocidade atingida e o avanco."""
         st = self.stat
         speed = abs(float(st.spindle[0]['speed']))
-        if speed != self._speed:
+        # G96 com D igual ao S anterior nao muda o 'speed': parou, recomeca
+        if speed != self._speed or not st.motion_type:
             self._speed, self._mov = speed, 0
-        elif st.motion_type:
+        else:
             self._mov += 1
         parado = st.interp_state == linuxcnc.INTERP_IDLE
         if 960 in st.gcodes or not (parado or self._mov >= 3):
-            return min(speed, _SEM_TETO)
+            pedido = abs(float(_hal.get_value('spindle.0.speed-out')))
+            return min(max(speed, pedido), _SEM_TETO)
         return _SEM_TETO
 
     def _rosca(self):
