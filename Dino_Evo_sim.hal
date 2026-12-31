@@ -12,6 +12,7 @@ loadrt abs     names=abs.spindle,abs.spindle-rps
 loadrt lowpass names=lowpass.spindle,lowpass.spindle-rps
 loadrt scale   names=scale.spindle,scale.sim-rps
 loadrt mult2   names=mult2.spindle-gear,mult2.quebra
+loadrt sim_spindle names=fuso-sim
 loadrt mux16   names=mux16.spindle-cmd,mux16.gear-factor
 loadrt limit2  names=limit2.g01,limit2.g02,limit2.g03,limit2.g04,limit2.g05,limit2.g06
 
@@ -24,6 +25,7 @@ addf scale.sim-rps            servo-thread
 addf lowpass.spindle          servo-thread
 addf lowpass.spindle-rps      servo-thread
 addf scale.spindle            servo-thread
+addf fuso-sim                 servo-thread
 addf limit2.g01               servo-thread
 addf limit2.g02               servo-thread
 addf limit2.g03               servo-thread
@@ -68,6 +70,12 @@ net spindle-cmd-clamped     => scale.sim-rps.in
 net spindle-sim-rps         scale.sim-rps.out => lowpass.spindle-rps.in
 net spindle-vel-fb-rps      <= lowpass.spindle-rps.out
 net spindle-vel-fb-rps      => spindle.0.speed-in
+
+# Encoder falso: da' as voltas e o indice, pra G33/G76 rodarem na simulacao.
+setp fuso-sim.scale 0.0166666667
+net spindle-cmd-clamped      => fuso-sim.velocity-cmd
+net spindle-revs             fuso-sim.position-fb   => spindle.0.revs
+net spindle-index-enable    <=> fuso-sim.index-enable <=> spindle.0.index-enable
 
 # at-speed sempre TRUE: motion nao trava esperando spindle (UI testa fluxo).
 # Os sinais abaixo existem na maquina e o quebra_ressonancia.hal usa.

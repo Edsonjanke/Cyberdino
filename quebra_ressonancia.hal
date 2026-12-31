@@ -17,13 +17,16 @@
 loadrt siggen   names=siggen.quebra
 loadrt mux2     names=mux2.quebra
 loadrt limit1   names=limit1.quebra
-loadrt flipflop names=flipflop.quebra
+loadrt flipflop names=flipflop.quebra,flipflop.quebra-trava
 loadrt edge     names=edge.quebra-m5,edge.quebra-fim
-loadrt lut5     names=lut5.quebra-fim,lut5.quebra-desliga,lut5.quebra-ativa,lut5.quebra-vel
+loadrt lut5     names=lut5.quebra-fim,lut5.quebra-desliga,lut5.quebra-ativa,lut5.quebra-vel,lut5.quebra-trava-on,lut5.quebra-trava-off
 
 addf lut5.quebra-fim      servo-thread
 addf edge.quebra-m5       servo-thread
 addf edge.quebra-fim      servo-thread
+addf lut5.quebra-trava-on  servo-thread
+addf lut5.quebra-trava-off servo-thread
+addf flipflop.quebra-trava servo-thread
 addf lut5.quebra-desliga  servo-thread
 addf flipflop.quebra      servo-thread
 addf lut5.quebra-ativa    servo-thread
@@ -42,6 +45,7 @@ net quebra-ligada <=> flipflop.quebra.out
 #   - arvore parou: M5, M2/M30, PARAR, emergencia
 #   - fim do programa (ou entrada em AUTO com o programa parado)
 #   - maquina desligada
+#   - comecou uma ROSCA (G33/G76): ver a trava abaixo
 setp edge.quebra-m5.in-edge TRUE
 net spindle-enable => edge.quebra-m5.in
 setp lut5.quebra-fim.function 0x8
@@ -49,12 +53,31 @@ net prog-idle      => lut5.quebra-fim.in-0
 net mode-is-auto   => lut5.quebra-fim.in-1
 setp edge.quebra-fim.in-edge FALSE
 net quebra-auto-parado lut5.quebra-fim.out => edge.quebra-fim.in
-# in-0 OU in-1 OU NAO in-2
-setp lut5.quebra-desliga.function 0xEF
+# in-0 OU in-1 OU NAO in-2 OU in-3
+setp lut5.quebra-desliga.function 0xFFEF
 net quebra-off-m5      edge.quebra-m5.out     => lut5.quebra-desliga.in-0
 net quebra-off-fim     edge.quebra-fim.out    => lut5.quebra-desliga.in-1
 net machine-is-enabled                        => lut5.quebra-desliga.in-2
+net spindle-index-enable                      => lut5.quebra-desliga.in-3
 net quebra-off         lut5.quebra-desliga.out => flipflop.quebra.reset
+
+# --- Trava de rosca (pedido do Edson, 2026-12-30) ---
+# O LinuxCNC pede o indice do encoder no comeco de cada passe de G33/G76, e
+# so' neles. Isso desliga a variacao de vez; so' um M103 novo liga de novo.
+# Fica no HAL pra valer mesmo se a tela travar. O 'dino_quebra.rosca' da tela
+# so' adianta: segura a rotacao ja' na aproximacao da rosca.
+# quebra-trava = foi a rosca que desligou (a tela mostra).
+setp lut5.quebra-trava-on.function 0x8
+net spindle-index-enable => lut5.quebra-trava-on.in-0
+net quebra-ligada        => lut5.quebra-trava-on.in-1
+net quebra-trava-on      lut5.quebra-trava-on.out  => flipflop.quebra-trava.set
+# apaga: NAO in-0 OU (in-1 E NAO in-2)
+setp lut5.quebra-trava-off.function 0x5D
+net spindle-enable       => lut5.quebra-trava-off.in-0
+net quebra-ativa         => lut5.quebra-trava-off.in-1
+net spindle-index-enable => lut5.quebra-trava-off.in-2
+net quebra-trava-off     lut5.quebra-trava-off.out => flipflop.quebra-trava.reset
+net quebra-trava         <= flipflop.quebra-trava.out
 
 # --- Varia de verdade so' com a arvore girando e fora de rosca ---
 # in-0 E in-1 E NAO in-2

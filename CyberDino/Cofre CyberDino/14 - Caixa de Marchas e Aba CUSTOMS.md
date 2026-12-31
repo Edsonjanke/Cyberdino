@@ -218,8 +218,12 @@ quebrar a vibracao. Ex.: S1000 com 10% e 4 s vai de 900 a 1100 e volta a cada
   em todo M1xx.
 - Desliga sozinho: M5, M2/M30, PARAR, emergencia, maquina desligada, fim do
   programa. M103 com a arvore parada fica armado e comeca no M3/M4.
-- Fica suspenso em G33/G76 e volta depois da rosca.
+- TRAVA DE ROSCA: G33/G76 desligam de vez (no HAL, pelo pedido do indice do
+  encoder em cada passe). Depois da rosca, so' liga com M103 novo. A tela
+  adianta a trava na aproximacao, lendo o programa. Mesmo assim, por M105
+  antes da rosca no programa.
 - Nunca passa da rotacao maxima da marcha nem do D do G96.
+  Depois de mudar o S ou o D, ate' o primeiro movimento, varia so' pra baixo.
 - A rampa do inversor (P0-17/P0-18, anotada em 10 s) limita o tempo do loop:
   +-10% no maximo da marcha pede uns 4 s. A tela avisa. Mudou no inversor,
   mudar `RAMPA_INVERSOR_S` no customs.py.

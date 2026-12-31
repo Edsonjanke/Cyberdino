@@ -70,3 +70,4 @@ net quebra-rpm-min   <= dino_quebra.rpm-min    => limit1.quebra.min
 net quebra-rosca     <= dino_quebra.rosca
 net quebra-ligada    => dino_quebra.ligada
 net quebra-ativa     => dino_quebra.ativa
+net quebra-trava     => dino_quebra.trava
