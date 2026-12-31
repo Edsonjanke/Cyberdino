@@ -645,6 +645,371 @@ QPushButton:pressed {
     </layout>
    </item>
    <item>
+    <layout class="QVBoxLayout" name="rightColumnLayout">
+     <property name="spacing"><number>20</number></property>
+     <item>
+    <widget class="QGroupBox" name="quebra_group">
+     <property name="title">
+      <string>QUEBRA RESSONANCIA</string>
+     </property>
+     <property name="minimumSize">
+      <size><width>400</width><height>0</height></size>
+     </property>
+     <property name="maximumSize">
+      <size><width>460</width><height>16777215</height></size>
+     </property>
+     <layout class="QVBoxLayout" name="quebraLayout">
+      <property name="leftMargin"><number>15</number></property>
+      <property name="topMargin"><number>15</number></property>
+      <property name="rightMargin"><number>15</number></property>
+      <property name="bottomMargin"><number>15</number></property>
+      <property name="spacing"><number>10</number></property>
+      <item>
+       <widget class="QLabel" name="quebra_estado">
+        <property name="minimumSize">
+         <size><width>0</width><height>58</height></size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true"></string>
+        </property>
+        <property name="text">
+         <string>DESLIGADO</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+        <property name="wordWrap">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="quebra_pct_label">
+        <property name="minimumSize">
+         <size><width>0</width><height>26</height></size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">font: 15pt &quot;Barlow Condensed SemiBold&quot;; color: #FFFFFF;</string>
+        </property>
+        <property name="text">
+         <string>VARIACAO DA ROTACAO</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignLeft|Qt::AlignVCenter</set>
+        </property>
+        <property name="wordWrap">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="quebra_pct_linha">
+        <property name="spacing"><number>10</number></property>
+        <item>
+         <widget class="QPushButton" name="quebra_pct_menos">
+          <property name="minimumSize">
+           <size><width>70</width><height>64</height></size>
+          </property>
+          <property name="focusPolicy">
+           <enum>Qt::NoFocus</enum>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">QPushButton {
+    font: 28pt &quot;Barlow Condensed SemiBold&quot;;
+    color: #FFFFFF;
+    border: 2px solid #2E343C;
+    border-radius: 4px;
+    background: #5A6268;
+}
+QPushButton:pressed {
+    background: #00838F;
+}</string>
+          </property>
+          <property name="text">
+           <string>-</string>
+          </property>
+          <property name="autoRepeat">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QDoubleSpinBox" name="quebra_pct">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+            <horstretch>1</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="minimumSize">
+           <size><width>150</width><height>64</height></size>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">QDoubleSpinBox {
+    font: 26pt &quot;Barlow Condensed SemiBold&quot;;
+    color: #3DDC84;
+    background: #0B0D10;
+    border: 1px solid #2E343C;
+    border-radius: 4px;
+    padding: 4px;
+}</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+          <property name="buttonSymbols">
+           <enum>QAbstractSpinBox::NoButtons</enum>
+          </property>
+          <property name="suffix">
+           <string> %</string>
+          </property>
+          <property name="decimals">
+           <number>1</number>
+          </property>
+          <property name="minimum">
+           <double>1</double>
+          </property>
+          <property name="maximum">
+           <double>20</double>
+          </property>
+          <property name="singleStep">
+           <double>1</double>
+          </property>
+          <property name="value">
+           <double>5</double>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="quebra_pct_mais">
+          <property name="minimumSize">
+           <size><width>70</width><height>64</height></size>
+          </property>
+          <property name="focusPolicy">
+           <enum>Qt::NoFocus</enum>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">QPushButton {
+    font: 28pt &quot;Barlow Condensed SemiBold&quot;;
+    color: #FFFFFF;
+    border: 2px solid #2E343C;
+    border-radius: 4px;
+    background: #5A6268;
+}
+QPushButton:pressed {
+    background: #00838F;
+}</string>
+          </property>
+          <property name="text">
+           <string>+</string>
+          </property>
+          <property name="autoRepeat">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QLabel" name="quebra_tempo_label">
+        <property name="minimumSize">
+         <size><width>0</width><height>26</height></size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">font: 15pt &quot;Barlow Condensed SemiBold&quot;; color: #FFFFFF;</string>
+        </property>
+        <property name="text">
+         <string>TEMPO TOTAL DO LOOP</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignLeft|Qt::AlignVCenter</set>
+        </property>
+        <property name="wordWrap">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="quebra_tempo_linha">
+        <property name="spacing"><number>10</number></property>
+        <item>
+         <widget class="QPushButton" name="quebra_tempo_menos">
+          <property name="minimumSize">
+           <size><width>70</width><height>64</height></size>
+          </property>
+          <property name="focusPolicy">
+           <enum>Qt::NoFocus</enum>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">QPushButton {
+    font: 28pt &quot;Barlow Condensed SemiBold&quot;;
+    color: #FFFFFF;
+    border: 2px solid #2E343C;
+    border-radius: 4px;
+    background: #5A6268;
+}
+QPushButton:pressed {
+    background: #00838F;
+}</string>
+          </property>
+          <property name="text">
+           <string>-</string>
+          </property>
+          <property name="autoRepeat">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QDoubleSpinBox" name="quebra_tempo">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+            <horstretch>1</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="minimumSize">
+           <size><width>150</width><height>64</height></size>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">QDoubleSpinBox {
+    font: 26pt &quot;Barlow Condensed SemiBold&quot;;
+    color: #3DDC84;
+    background: #0B0D10;
+    border: 1px solid #2E343C;
+    border-radius: 4px;
+    padding: 4px;
+}</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+          <property name="buttonSymbols">
+           <enum>QAbstractSpinBox::NoButtons</enum>
+          </property>
+          <property name="suffix">
+           <string> s</string>
+          </property>
+          <property name="decimals">
+           <number>1</number>
+          </property>
+          <property name="minimum">
+           <double>1</double>
+          </property>
+          <property name="maximum">
+           <double>20</double>
+          </property>
+          <property name="singleStep">
+           <double>0.5</double>
+          </property>
+          <property name="value">
+           <double>4</double>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="quebra_tempo_mais">
+          <property name="minimumSize">
+           <size><width>70</width><height>64</height></size>
+          </property>
+          <property name="focusPolicy">
+           <enum>Qt::NoFocus</enum>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">QPushButton {
+    font: 28pt &quot;Barlow Condensed SemiBold&quot;;
+    color: #FFFFFF;
+    border: 2px solid #2E343C;
+    border-radius: 4px;
+    background: #5A6268;
+}
+QPushButton:pressed {
+    background: #00838F;
+}</string>
+          </property>
+          <property name="text">
+           <string>+</string>
+          </property>
+          <property name="autoRepeat">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QLabel" name="quebra_faixa">
+        <property name="minimumSize">
+         <size><width>0</width><height>34</height></size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">font: 17pt &quot;Barlow Condensed SemiBold&quot;; color: #FFFFFF;</string>
+        </property>
+        <property name="text">
+         <string></string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+        <property name="wordWrap">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="quebra_aviso">
+        <property name="minimumSize">
+         <size><width>0</width><height>52</height></size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">font: 14pt &quot;Barlow Condensed SemiBold&quot;; color: #FFC107;</string>
+        </property>
+        <property name="text">
+         <string></string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="quebra_obs">
+        <property name="minimumSize">
+         <size><width>0</width><height>26</height></size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">font: 14pt &quot;Barlow Condensed SemiBold&quot;; color: #A9B0B5;</string>
+        </property>
+        <property name="text">
+         <string>M103 LIGA   |   M105 DESLIGA</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+        <property name="wordWrap">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+     </item>
+     <item>
+      <spacer name="quebraSpacer">
+       <property name="orientation">
+        <enum>Qt::Vertical</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size><width>20</width><height>20</height></size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
+   </item>
+   <item>
     <spacer name="rightSpacer">
      <property name="orientation">
       <enum>Qt::Horizontal</enum>

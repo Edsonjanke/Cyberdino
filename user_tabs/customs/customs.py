@@ -344,6 +344,33 @@ except _hal.error as e:
     print("[customs.py] HAL component dino_spindle: {}".format(e))
 
 
+# QUEBRA RESSONANCIA (M103/M105, ver quebra_ressonancia.hal). Aqui saem os
+# ajustes do quadro da CUSTOMS; quem varia a rotacao e' o HAL.
+#   amplitude     (float OUT) - % / 100
+#   frequencia    (float OUT) - 1 / tempo do loop
+#   rpm-max / -min(float OUT) - teto do G96 D (fora do G96, sem teto aqui)
+#   rosca         (bit OUT)   - G33/G76 em execucao: suspende a variacao
+#   ligada        (bit IN)    - M103 dado
+#   ativa         (bit IN)    - variando agora
+_hal_quebra = None
+_SEM_TETO = 1e9
+try:
+    _q = _hal.component('dino_quebra')
+    for _n in ('amplitude', 'frequencia', 'rpm-max', 'rpm-min'):
+        _q.newpin(_n, _hal.HAL_FLOAT, _hal.HAL_OUT)
+    _q.newpin('rosca', _hal.HAL_BIT, _hal.HAL_OUT)
+    for _n in ('ligada', 'ativa'):
+        _q.newpin(_n, _hal.HAL_BIT, _hal.HAL_IN)
+    _q['amplitude'] = 0.0
+    _q['frequencia'] = 0.25
+    _q['rpm-max'], _q['rpm-min'] = _SEM_TETO, -_SEM_TETO
+    _q.ready()
+    _hal_quebra = _q
+    atexit.register(lambda: _hal_quebra.exit() if _hal_quebra else None)
+except _hal.error as e:
+    print("[customs.py] HAL component dino_quebra: {}".format(e))
+
+
 # Botoes do painel que precisam da INTERFACE, nao so' do HAL:
 #   manual       -> abre a aba JOG do painel direito, onde fica o
 #                   INCREMENTO MPG (pedido do operador 2026-10-25; antes
@@ -1097,7 +1124,7 @@ def _wire_auto_clear_backplot():
     if backplot is None:
         return
 
-    # Logo EVO (completa, mono branco) como marca d'agua no canto inferior
+    # Logo nova da EVO (marca X2) como marca d'agua no canto inferior
     # direito do backplot.
     # vtkLogoRepresentation SEM widget precisa de SetRenderer() +
     # BuildRepresentation() explicitos (sem isso a geometria nao e construida
@@ -1105,13 +1132,12 @@ def _wire_auto_clear_backplot():
     def _add_backplot_logo(bp=backplot):
         try:
             import vtk
-            # Simbolo MONO BRANCO: sobre o fundo escuro do backplot a versao
-            # colorida some (62% da arte tem contraste 1.22 contra o fundo; o
-            # cobre fica em 2.24, abaixo do minimo 3.0). O branco da 13.19.
+            # Versao clara (simbolo bege, letras brancas): a navy some sobre
+            # o fundo escuro do backplot.
             logo_path = os.path.join(
                 os.environ.get('CONFIG_DIR') or os.path.dirname(
                     os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
-                'logo', 'evo-horizontal-branco.png')
+                'logo', 'x2-horizontal-bege.png')
             if not os.path.exists(logo_path):
                 print("[customs.py] logo nao encontrada: %s" % logo_path)
                 return
@@ -1121,7 +1147,7 @@ def _wire_auto_clear_backplot():
             logo_rep = vtk.vtkLogoRepresentation()
             logo_rep.SetImage(reader.GetOutput())
             logo_rep.SetRenderer(bp.renderer)     # <- essencial sem widget
-            # A logo completa e' larga (829x256 = 3.24:1). Sem
+            # A logo completa e' larga (900x261 = 3.45:1). Sem
             # ProportionalResizeOn ela sairia esmagada dentro de um quadrado.
             logo_rep.ProportionalResizeOn()
             logo_rep.SetPosition(0.72, 0.02)      # canto inferior direito
@@ -1140,7 +1166,7 @@ def _wire_auto_clear_backplot():
                 pass
         except Exception as e:
             print("[customs.py] logo no backplot falhou: {}".format(e))
-    # ATIVA desde 2026-08-02, com a arte oficial (logo/evo-simbolo-branco.png).
+    # ATIVA desde 2026-08-02, com a arte oficial (marca X2 desde 2026-12-30).
     # Para desligar, troque True -> False.
     _LOGO_BACKPLOT_ATIVA = True
     if _LOGO_BACKPLOT_ATIVA:
@@ -2333,6 +2359,118 @@ def _wire_reset_limpa_mensagens():
     LOG.info("RESET (PARAR) tambem limpa os avisos da tela")
 
 
+class _QuebraRessonancia(QObject):
+    """Quadro QUEBRA RESSONANCIA da CUSTOMS: % e tempo do loop, guardados
+    entre sessoes, estado e aviso quando o inversor nao acompanha."""
+
+    # Rampa do inversor de 0 ao maximo da marcha: P0-17/P0-18 da nota
+    # "20 - Parametros VFD 9600". Mudou no inversor, mude aqui.
+    RAMPA_INVERSOR_S = 10.0
+    ROSCAS = ("G33", "G33.1", "G76")
+    CORES = {"off": ("#3A4047", "#A9B0B5"), "on": ("#00838F", "#FFFFFF"),
+             "espera": ("#FFC107", "#101114")}
+
+    def __init__(self, tab):
+        super(_QuebraRessonancia, self).__init__(tab)
+        self.tab = tab
+        self.status = getPlugin('status')
+        self.stat = linuxcnc.stat()
+        self.cfg = QSettings("DinoEvo", "QuebraRessonancia")
+        self._cor = None
+        for spin, chave in ((tab.quebra_pct, "pct"), (tab.quebra_tempo, "tempo")):
+            try:
+                spin.setValue(float(self.cfg.value(chave, spin.value())))
+            except (TypeError, ValueError):
+                pass
+            spin.setKeyboardTracking(False)     # so' vale o numero terminado
+            spin.valueChanged.connect(self._ajustes)
+        tab.quebra_pct_menos.clicked.connect(tab.quebra_pct.stepDown)
+        tab.quebra_pct_mais.clicked.connect(tab.quebra_pct.stepUp)
+        tab.quebra_tempo_menos.clicked.connect(tab.quebra_tempo.stepDown)
+        tab.quebra_tempo_mais.clicked.connect(tab.quebra_tempo.stepUp)
+        self._ajustes()
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self._ciclo)
+        self.timer.start(100)
+
+    def _ajustes(self, *_a):
+        pct, tempo = self.tab.quebra_pct.value(), self.tab.quebra_tempo.value()
+        self.cfg.setValue("pct", pct)
+        self.cfg.setValue("tempo", tempo)
+        if _hal_quebra is not None:
+            _hal_quebra['amplitude'] = pct / 100.0
+            _hal_quebra['frequencia'] = 1.0 / tempo
+
+    def _ciclo(self):
+        if _hal_quebra is None:
+            self._mostra("off", "SEM HAL", "", "")
+            return
+        gcodes = self.status.gcodes.value or ()
+        rosca = any(g in gcodes for g in self.ROSCAS)
+        teto = _SEM_TETO
+        if "G96" in gcodes:
+            # no G96 o 'speed' do status e' o D (RPM maximo pedido p/ a placa)
+            try:
+                self.stat.poll()
+                teto = abs(float(self.stat.spindle[0]['speed'])) or _SEM_TETO
+            except Exception as e:
+                LOG.warning("Quebra ressonancia: D do G96 nao lido: %s", e)
+                teto = 0.0
+        # sem conseguir ler o D, suspende em vez de arriscar passar dele
+        _hal_quebra['rosca'] = rosca or teto == 0.0
+        teto = min(teto or _SEM_TETO, _SEM_TETO)
+        _hal_quebra['rpm-max'], _hal_quebra['rpm-min'] = teto, -teto
+        self._tela(bool(_hal_quebra['ligada']), bool(_hal_quebra['ativa']),
+                   rosca, teto)
+
+    def _tela(self, ligada, ativa, rosca, teto):
+        p = self.tab.quebra_pct.value() / 100.0
+        tempo = self.tab.quebra_tempo.value()
+        rpm = abs(float(_hal_pin_speed_in.value)) if _hal_pin_speed_in is not None else 0.0
+        try:
+            sel = self.tab.gear_selector
+            marcha = float(sel.GEARS[sel._combo.currentIndex()][1])
+        except Exception:
+            marcha = 2360.0
+        rpm = min(rpm, marcha)
+        cor, estado = "off", "DESLIGADO"
+        if ativa:
+            cor, estado = "on", "LIGADO"
+        elif ligada and rosca:
+            cor, estado = "espera", "PARADO NA ROSCA"
+        elif ligada:
+            cor, estado = "espera", "ESPERANDO A ARVORE"
+        if rpm < 1.0:
+            self._mostra(cor, estado, "", "")
+            return
+        topo = min(rpm * (1 + p), marcha, teto)
+        base = rpm * (1 - p)
+        faixa = "S{:.0f}:  {:.0f} A {:.0f} RPM".format(rpm, base, topo)
+        minimo = 2.0 * (topo - base) * self.RAMPA_INVERSOR_S / marcha
+        aviso = ""
+        if tempo < minimo - 0.05:
+            aviso = "O INVERSOR PRECISA DE UNS {:.1f} S NESTA ROTACAO".format(minimo)
+        elif topo < rpm * (1 + p) - 0.5:
+            aviso = "LIMITADO PELA ROTACAO MAXIMA ({:.0f})".format(topo)
+        self._mostra(cor, estado, faixa, aviso)
+
+    def _mostra(self, cor, estado, faixa, aviso):
+        t = self.tab
+        for lb, txt in ((t.quebra_estado, estado), (t.quebra_faixa, faixa),
+                        (t.quebra_aviso, aviso)):
+            if lb.text() != txt:
+                lb.setText(txt)
+        if cor != self._cor:
+            self._cor = cor
+            t.quebra_estado.setStyleSheet(
+                'background: {}; color: {}; border-radius: 4px; '
+                'font: 22pt "Barlow Condensed SemiBold";'.format(*self.CORES[cor]))
+
+
+def _wire_quebra_ressonancia(tab):
+    tab._quebra = _QuebraRessonancia(tab)
+
+
 def _wire_sem_jog_teclado():
     """Desliga o jog pelas setas do teclado (e PageUp/PageDown).
 
@@ -2395,6 +2533,7 @@ class UserTab(QWidget):
         QTimer.singleShot(0, _wire_menus_auto_ocultar)
         QTimer.singleShot(0, _wire_speed_readouts)
         QTimer.singleShot(0, _start_spindle_controller)
+        QTimer.singleShot(0, lambda: _wire_quebra_ressonancia(self))
         QTimer.singleShot(0, _wire_touch_off_wear_clear)
         QTimer.singleShot(0, _wire_offset_zero_wear_clear)
         QTimer.singleShot(0, _wire_tool_wear_info)

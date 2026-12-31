@@ -60,3 +60,13 @@ net x-pos-joint    joint.0.pos-fb => salvaposicao.x-pos
 net z-pos-joint    joint.1.pos-fb => salvaposicao.z-pos
 net x-is-homed     => salvaposicao.x-homed
 net z-is-homed     => salvaposicao.z-homed
+
+# --- QUEBRA RESSONANCIA (M103/M105, ver quebra_ressonancia.hal) ---
+# dino_quebra e' criado no customs.py: % e tempo vem do quadro da CUSTOMS.
+net quebra-amplitude <= dino_quebra.amplitude  => siggen.quebra.amplitude
+net quebra-freq      <= dino_quebra.frequencia => siggen.quebra.frequency
+net quebra-rpm-max   <= dino_quebra.rpm-max    => limit1.quebra.max
+net quebra-rpm-min   <= dino_quebra.rpm-min    => limit1.quebra.min
+net quebra-rosca     <= dino_quebra.rosca
+net quebra-ligada    => dino_quebra.ligada
+net quebra-ativa     => dino_quebra.ativa
