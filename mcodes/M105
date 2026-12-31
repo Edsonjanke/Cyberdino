@@ -1,0 +1,3 @@
+#!/bin/bash
+# M105 - Desliga a QUEBRA RESSONANCIA (ver M103).
+halcmd sets quebra-ligada 0

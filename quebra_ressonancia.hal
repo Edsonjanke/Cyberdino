@@ -1,0 +1,126 @@
+# quebra_ressonancia.hal - QUEBRA RESSONANCIA (pedido do Edson, 2026-12-30)
+#
+# M103 liga e M105 desliga uma variacao da rotacao em volta do S programado.
+# O % e o tempo do loop vem do quadro da aba CUSTOMS (pinos dino_quebra.*,
+# ligados nos dois postgui). Carregado DEPOIS do Dino_Evo.hal + custom.hal,
+# na maquina, e do Dino_Evo_sim.hal + custom_sim.hal, na simulacao.
+#
+#   spindle-vel-cmd-rpm -> mult2.quebra (x fator) -> limit1.quebra (teto do
+#   G96 D) -> mux2.quebra-saida -> spindle-cmd-quebra -> limit2.gNN (teto e
+#   rampa da marcha)
+#
+# Sem variacao ativa o mux2.quebra-saida passa o comando original direto: o
+# caminho fica igual ao de antes, sem fator e sem teto da tela.
+#
+# O spindle.0.speed-out nao muda: o override e o LIGA M3/M4 da CUSTOMS
+# continuam vendo a rotacao programada.
+#
+# mult2.quebra e near.quebra sao carregados no Dino_Evo*.hal, porque cada
+# modulo do HAL so pode ter um loadrt.
+
+loadrt siggen   names=siggen.quebra
+loadrt mux2     names=mux2.quebra,mux2.quebra-saida
+loadrt limit1   names=limit1.quebra
+loadrt flipflop names=flipflop.quebra,flipflop.quebra-trava
+loadrt edge     names=edge.quebra-m5,edge.quebra-fim
+loadrt lut5     names=lut5.quebra-fim,lut5.quebra-desliga,lut5.quebra-ativa,lut5.quebra-vel,lut5.quebra-trava-on,lut5.quebra-trava-off
+
+addf lut5.quebra-fim      servo-thread
+addf edge.quebra-m5       servo-thread
+addf edge.quebra-fim      servo-thread
+addf lut5.quebra-trava-on  servo-thread
+addf lut5.quebra-trava-off servo-thread
+addf flipflop.quebra-trava servo-thread
+addf lut5.quebra-desliga  servo-thread
+addf flipflop.quebra      servo-thread
+addf lut5.quebra-ativa    servo-thread
+addf siggen.quebra.update servo-thread
+addf mux2.quebra          servo-thread
+addf mult2.quebra         servo-thread
+addf limit1.quebra        servo-thread
+addf mux2.quebra-saida    servo-thread
+addf near.quebra          servo-thread
+addf lut5.quebra-vel      servo-thread
+
+# --- Memoria do liga/desliga ---
+# mcodes/M103 e mcodes/M105 escrevem direto neste sinal (halcmd sets).
+net quebra-ligada <=> flipflop.quebra.out
+
+# Desliga sozinho em qualquer um destes:
+#   - arvore parou: M5, M2/M30, PARAR, emergencia
+#   - fim do programa (ou entrada em AUTO com o programa parado)
+#   - maquina desligada
+#   - comecou uma ROSCA (G33/G76): ver a trava abaixo
+setp edge.quebra-m5.in-edge TRUE
+net spindle-enable => edge.quebra-m5.in
+setp lut5.quebra-fim.function 0x8
+net prog-idle      => lut5.quebra-fim.in-0
+net mode-is-auto   => lut5.quebra-fim.in-1
+setp edge.quebra-fim.in-edge FALSE
+net quebra-auto-parado lut5.quebra-fim.out => edge.quebra-fim.in
+# in-0 OU in-1 OU NAO in-2 OU in-3
+setp lut5.quebra-desliga.function 0xFFEF
+net quebra-off-m5      edge.quebra-m5.out     => lut5.quebra-desliga.in-0
+net quebra-off-fim     edge.quebra-fim.out    => lut5.quebra-desliga.in-1
+net machine-is-enabled                        => lut5.quebra-desliga.in-2
+net spindle-index-enable                      => lut5.quebra-desliga.in-3
+net quebra-off         lut5.quebra-desliga.out => flipflop.quebra.reset
+
+# --- Trava de rosca (pedido do Edson, 2026-12-30) ---
+# O LinuxCNC pede o indice do encoder no comeco de cada passe de G33/G76, e
+# so' neles. Isso desliga a variacao de vez; so' um M103 novo liga de novo.
+# Fica no HAL pra valer mesmo se a tela travar. O 'dino_quebra.rosca' da tela
+# so' adianta: segura a rotacao ja' na aproximacao da rosca.
+# quebra-trava = foi a rosca que desligou (a tela mostra).
+setp lut5.quebra-trava-on.function 0x8
+net spindle-index-enable => lut5.quebra-trava-on.in-0
+net quebra-ligada        => lut5.quebra-trava-on.in-1
+net quebra-trava-on      lut5.quebra-trava-on.out  => flipflop.quebra-trava.set
+# apaga: NAO in-0 OU (in-1 E NAO in-2)
+setp lut5.quebra-trava-off.function 0x5D
+net spindle-enable       => lut5.quebra-trava-off.in-0
+net quebra-ativa         => lut5.quebra-trava-off.in-1
+net spindle-index-enable => lut5.quebra-trava-off.in-2
+net quebra-trava-off     lut5.quebra-trava-off.out => flipflop.quebra-trava.reset
+net quebra-trava         <= flipflop.quebra-trava.out
+
+# --- Varia de verdade so' com a arvore girando e fora de rosca ---
+# in-0 E in-1 E NAO in-2
+setp lut5.quebra-ativa.function 0x8
+net quebra-ligada  => lut5.quebra-ativa.in-0
+net spindle-enable => lut5.quebra-ativa.in-1
+net quebra-rosca   => lut5.quebra-ativa.in-2
+net quebra-ativa   <= lut5.quebra-ativa.out
+
+# --- Fator: 1.0 parado, onda triangular em volta de 1.0 ligado ---
+# Amplitude 0 ate a tela escrever o %: sem a tela, nada varia.
+setp siggen.quebra.offset 1.0
+setp siggen.quebra.amplitude 0
+setp siggen.quebra.frequency 0.25
+net quebra-reset   flipflop.quebra.out-not => siggen.quebra.reset
+setp mux2.quebra.in0 1.0
+net quebra-onda    siggen.quebra.triangle => mux2.quebra.in1
+net quebra-ativa   => mux2.quebra.sel
+net quebra-fator   mux2.quebra.out        => mult2.quebra.in1
+
+net spindle-vel-cmd-rpm => mult2.quebra.in0
+net quebra-cmd          mult2.quebra.out  => limit1.quebra.in
+net quebra-cmd-teto     limit1.quebra.out => mux2.quebra-saida.in1
+net spindle-vel-cmd-rpm => mux2.quebra-saida.in0
+net quebra-ativa        => mux2.quebra-saida.sel
+net spindle-cmd-quebra  <= mux2.quebra-saida.out
+
+# --- Velocidade atingida ---
+# O near.spindle aceita 120 RPM de diferenca do S programado. Com a variacao
+# ligada isso trava o avanco nas rotacoes altas, entao ai vale tambem a
+# janela de 35% (o maximo da tela e' 20%).
+setp near.quebra.scale 1.35
+setp near.quebra.difference 0
+net spindle-vel-cmd-rps-abs => near.quebra.in1
+net spindle-vel-fb-rps-abs  => near.quebra.in2
+# in-0 OU (in-1 E in-2)
+setp lut5.quebra-vel.function 0xEA
+net spindle-perto        => lut5.quebra-vel.in-0
+net quebra-ativa         => lut5.quebra-vel.in-1
+net quebra-perto         near.quebra.out => lut5.quebra-vel.in-2
+net spindle-at-speed     <= lut5.quebra-vel.out

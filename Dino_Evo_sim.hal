@@ -7,11 +7,12 @@
 loadrt [KINS]KINEMATICS
 loadrt [EMCMOT]EMCMOT servo_period_nsec=[EMCMOT]SERVO_PERIOD num_joints=[KINS]JOINTS num_aio=8
 
-loadrt near    names=near.spindle
+loadrt near    names=near.spindle,near.quebra
 loadrt abs     names=abs.spindle,abs.spindle-rps
 loadrt lowpass names=lowpass.spindle,lowpass.spindle-rps
-loadrt scale   names=scale.spindle
-loadrt mult2   names=mult2.spindle-gear
+loadrt scale   names=scale.spindle,scale.sim-rps
+loadrt mult2   names=mult2.spindle-gear,mult2.quebra
+loadrt sim_spindle names=fuso-sim
 loadrt mux16   names=mux16.spindle-cmd,mux16.gear-factor
 loadrt limit2  names=limit2.g01,limit2.g02,limit2.g03,limit2.g04,limit2.g05,limit2.g06
 
@@ -20,9 +21,11 @@ addf motion-controller        servo-thread
 addf abs.spindle-rps          servo-thread
 addf near.spindle             servo-thread
 addf abs.spindle              servo-thread
+addf scale.sim-rps            servo-thread
 addf lowpass.spindle          servo-thread
 addf lowpass.spindle-rps      servo-thread
 addf scale.spindle            servo-thread
+addf fuso-sim                 servo-thread
 addf limit2.g01               servo-thread
 addf limit2.g02               servo-thread
 addf limit2.g03               servo-thread
@@ -58,14 +61,30 @@ net spindle-cw                 <=  spindle.0.forward
 net spindle-ccw                <=  spindle.0.reverse
 net spindle-brake              <=  spindle.0.brake
 
-# Feedback = comando (loopback). Filtra com lowpass pra emular inercia.
+# Feedback = comando depois da QUEBRA RESSONANCIA e da marcha (loopback, RPM
+# -> RPS), pra variacao e rampa aparecerem no RPM da tela. Filtra com
+# lowpass pra emular inercia.
 setp lowpass.spindle-rps.gain 0.05
-net spindle-vel-cmd-rps     => lowpass.spindle-rps.in
+setp scale.sim-rps.gain 0.0166666667
+net spindle-cmd-clamped     => scale.sim-rps.in
+net spindle-sim-rps         scale.sim-rps.out => lowpass.spindle-rps.in
 net spindle-vel-fb-rps      <= lowpass.spindle-rps.out
 net spindle-vel-fb-rps      => spindle.0.speed-in
 
-# at-speed sempre TRUE: motion nao trava esperando spindle (UI testa fluxo)
+# Encoder falso: da' as voltas e o indice, pra G33/G76 rodarem na simulacao.
+setp fuso-sim.scale 0.0166666667
+net spindle-cmd-clamped      => fuso-sim.velocity-cmd
+net spindle-revs             fuso-sim.position-fb   => spindle.0.revs
+net spindle-index-enable    <=> fuso-sim.index-enable <=> spindle.0.index-enable
+
+# at-speed sempre TRUE: motion nao trava esperando spindle (UI testa fluxo).
+# Os sinais abaixo existem na maquina e o quebra_ressonancia.hal usa.
 setp spindle.0.at-speed 1
+setp near.spindle.difference 2.0
+net spindle-vel-cmd-rps-abs => near.spindle.in1
+net spindle-vel-fb-rps      => abs.spindle-rps.in
+net spindle-vel-fb-rps-abs  <= abs.spindle-rps.out => near.spindle.in2
+net spindle-perto           <= near.spindle.out
 
 # Display RPM filtrado (replica caminho do real)
 setp scale.spindle.gain 60
@@ -114,12 +133,12 @@ net gear-sel1 => mux16.gear-factor.sel1
 net gear-sel2 => mux16.spindle-cmd.sel2
 net gear-sel2 => mux16.gear-factor.sel2
 
-net spindle-vel-cmd-rpm => limit2.g01.in
-net spindle-vel-cmd-rpm => limit2.g02.in
-net spindle-vel-cmd-rpm => limit2.g03.in
-net spindle-vel-cmd-rpm => limit2.g04.in
-net spindle-vel-cmd-rpm => limit2.g05.in
-net spindle-vel-cmd-rpm => limit2.g06.in
+net spindle-cmd-quebra => limit2.g01.in
+net spindle-cmd-quebra => limit2.g02.in
+net spindle-cmd-quebra => limit2.g03.in
+net spindle-cmd-quebra => limit2.g04.in
+net spindle-cmd-quebra => limit2.g05.in
+net spindle-cmd-quebra => limit2.g06.in
 net spindle-cmd-g01 <= limit2.g01.out => mux16.spindle-cmd.in00
 net spindle-cmd-g02 <= limit2.g02.out => mux16.spindle-cmd.in01
 net spindle-cmd-g03 <= limit2.g03.out => mux16.spindle-cmd.in02

@@ -1,0 +1,8 @@
+#!/bin/bash
+# M103 - Liga a QUEBRA RESSONANCIA (variacao da rotacao).
+#
+# O % e o tempo do loop sao os do quadro QUEBRA RESSONANCIA da aba CUSTOMS.
+# Usar FORA do corte: os eixos param um instante em todo M1xx.
+# Desliga no M105 e sozinho no M5, no fim do programa e na emergencia.
+# Se o halcmd falhar, o LinuxCNC para o programa com erro.
+halcmd sets quebra-ligada 1

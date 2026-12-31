@@ -79,3 +79,27 @@ Apos identificar, remover os `LOG.info` e aplicar o fix.
 1. Abrir WearOffsetTable, linha G54. Anotar X atual exibido.
 2. Editar Z para novo valor, Enter. Conferir se X exibido permanece igual.
 3. Coletar log e identificar causa-raiz.
+
+## Painel de toque da aba REFERENCIAR (2026-12-30)
+
+Pedido do Edson: tirar informacao desnecessaria, destacar TOCAR X e TOCAR Z,
+campos do tamanho dos botoes e tudo alinhado.
+
+- Dois quadros na mesma grade, com campos e botoes de 94 px de altura:
+  - esquerda: FERRAMENTA (campo), CHAMAR T, CORRETORES X e Z, ZERAR FERRAM.
+  - direita: MEDIDA X, TOCAR X, MEDIDA Z (era BLOCO PADRAO), TOCAR Z.
+- Os dois quadros crescem juntos quando o menu da direita recolhe.
+- Saiu da aba: I, J, D, Q, o comentario da ferramenta e o desenho de
+  orientacao. Os dados continuam na tabela da aba FERRAMENTAS.
+- ZERAR FERRAM. so limpa o desenho da pastilha escolhida; nao mexe em corretor.
+- As sub-rotinas leem os campos pelo NOME do widget (`settings_lineedit`,
+  `gage_thickness`, `tool_number_entry_touch_panel`): nao renomear.
+- ENTER no campo MEDIDA X faz o toque em X, e ENTER no campo FERRAMENTA chama
+  a ferramenta, como antes.
+- TOCAR e CHAMAR ficam cinza quando o LinuxCNC nao aceita MDI.
+- `tools/atualizar_sim.sh` atualiza a pasta na simulacao do notebook. Nao usar
+  no torno.
+
+Largura: com o MENU da direita aberto (253 px) mais a alca (28 px), nenhuma
+aba pode pedir mais de uns 1630 px de largura minima, senao a janela passa de
+1920 e nao volta. A ZERO PECA pedia 1656 (quadro do meio, 700 -> 664).
