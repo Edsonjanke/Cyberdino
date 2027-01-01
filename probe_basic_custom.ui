@@ -22243,7 +22243,7 @@ border: 1px solid #2E343C;
             <number>0</number>
            </property>
            <property name="rules" stdset="0">
-            <string>[{"channels": [{"url": "status:rapidrate", "trigger": true}], "property": "Text", "expression": "'{:.0%}'.format(ch[0])", "name": "rapid_rate_percentage"}, {"channels": [{"url": "status:rapidrate", "trigger": true}], "property": "Style Sheet", "name": "cor_da_porcentagem", "expression": "'QLabel { border-radius: 8px; background: #0B0D10; font: 75 26pt \"Barlow Condensed\"; color: %s; }' % ('#FF5A5F' if round(ch[0] * 100) &gt; 100 else '#3DDC84' if round(ch[0] * 100) &lt; 100 else '#FFC107')"}]</string>
+            <string>[{"channels": [{"url": "status:rapidrate", "trigger": true}], "property": "Text", "expression": "'{:.0%}'.format(ch[0])", "name": "rapid_rate_percentage"}, {"channels": [{"url": "status:rapidrate", "trigger": true}], "property": "Style Sheet", "name": "cor_da_porcentagem", "expression": "'QLabel { border-radius: 8px; background: #0B0D10; font: 75 26pt \"Barlow Condensed\"; color: %s; }' % ('#FF5A5F' if round(ch[0] * 100) &gt; 60 else '#FFC107' if round(ch[0] * 100) &gt; 10 else '#3DDC84')"}]</string>
            </property>
            <property name="statusItem" stdset="0">
             <string>rapidrate</string>
