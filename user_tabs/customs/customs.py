@@ -2000,6 +2000,49 @@ def _hide_status_tab():
         return
 
 
+class _PorcentagemNaBarra(QObject):
+    """A porcentagem colorida anda dentro do cursor da barra (2027-01-01,
+    pedido do Edson: economizar espaco no monitor do torno). O rotulo e' filho
+    da barra no .ui; texto e cor continuam vindo das regras dele."""
+
+    def __init__(self, barra, rotulo):
+        super(_PorcentagemNaBarra, self).__init__(barra)
+        from qtpy.QtCore import Qt as _Qt
+        self.barra, self.rotulo = barra, rotulo
+        rotulo.setAttribute(_Qt.WA_TransparentForMouseEvents, True)
+        barra.valueChanged.connect(self.seguir)
+        barra.sliderMoved.connect(self.seguir)
+        barra.rangeChanged.connect(self.seguir)
+        barra.installEventFilter(self)
+        self.seguir()
+
+    def seguir(self, *_a):
+        from qtpy.QtWidgets import QStyle, QStyleOptionSlider
+        op = QStyleOptionSlider()
+        self.barra.initStyleOption(op)
+        cursor = self.barra.style().subControlRect(
+            QStyle.CC_Slider, op, QStyle.SC_SliderHandle, self.barra)
+        r = self.rotulo.rect()
+        r.moveCenter(cursor.center())
+        self.rotulo.move(r.topLeft())
+
+    def eventFilter(self, obj, ev):
+        if ev.type() in (QEvent.Resize, QEvent.Show, QEvent.StyleChange):
+            QTimer.singleShot(0, self.seguir)
+        return False
+
+
+def _wire_porcentagem_na_barra():
+    from qtpy.QtWidgets import QLabel, QSlider
+    for top in QApplication.topLevelWidgets():
+        for b, r in (("actionslider_9", "statuslabel_5"),
+                     ("actionslider_6", "statuslabel_32"),
+                     ("actionslider_7", "statuslabel_22")):
+            barra, rotulo = top.findChild(QSlider, b), top.findChild(QLabel, r)
+            if barra is not None and rotulo is not None:
+                _PorcentagemNaBarra(barra, rotulo)
+
+
 class _LogoCustoms(QObject):
     """Mascote CyberDino na aba CUSTOMS, a mesma arte e a mesma opacidade do
     backplot. Acompanha o tamanho do espaco livre, sem distorcer."""
@@ -2542,7 +2585,9 @@ class _QuebraRessonancia(QObject):
     # "20 - Parametros VFD 9600". Mudou no inversor, mude aqui.
     RAMPA_INVERSOR_S = 10.0
     ROSCAS = (330, 331, 760)
-    CORES = {"off": ("#3A4047", "#A9B0B5"), "on": ("#00838F", "#FFFFFF"),
+    CORES = {"off": ("qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1, "
+                     "stop: 0 #68717A, stop: 1 #4B5158)", "#FFFFFF"),
+             "on": ("#00838F", "#FFFFFF"),
              "espera": ("#FFC107", "#101114")}
 
     def __init__(self, tab):
@@ -2580,6 +2625,8 @@ class _QuebraRessonancia(QObject):
                          (tab.quebra_tempo_menos, tab.quebra_tempo),
                          (tab.quebra_tempo_mais, tab.quebra_tempo)):
             bt.clicked.connect(lambda _=False, s=spin: s.lineEdit().deselect())
+        self._em_rosca = True       # ate' a primeira leitura, nao liga
+        tab.quebra_estado.clicked.connect(self._toque)
         self._ajustes()
         self.timer = QTimer(self)
         self.timer.timeout.connect(self._ciclo)
@@ -2599,6 +2646,27 @@ class _QuebraRessonancia(QObject):
             _hal_quebra['amplitude'] = pct / 100.0
             _hal_quebra['frequencia'] = 1.0 / tempo
 
+    def _toque(self, *_a):
+        """Toque no estado: liga ou desliga (2027-01-01, pedido do Edson).
+
+        Escreve no mesmo sinal do M103 e do M105, entao valem as mesmas
+        regras do HAL: arvore parada fica armado, e M5, PARAR, emergencia, fim
+        do programa e rosca desligam. Com rosca em andamento nao liga."""
+        if _hal_quebra is None:
+            return
+        ligar = not _hal_quebra['ligada']
+        if ligar and self._em_rosca:
+            LOG.info("Quebra ressonancia: toque ignorado, rosca em andamento")
+            return
+        try:
+            # o modulo hal do 2.9 nao escreve em sinal: mesmo halcmd do M103
+            import subprocess
+            subprocess.run(['halcmd', 'sets', 'quebra-ligada',
+                            '1' if ligar else '0'], check=True, timeout=2,
+                           capture_output=True)
+        except Exception as e:
+            LOG.error("Quebra ressonancia: o toque nao funcionou: %s", e)
+
     def _ciclo(self):
         if _hal_quebra is None:
             self._mostra("off", "SEM HAL", "", "")
@@ -2612,6 +2680,9 @@ class _QuebraRessonancia(QObject):
             rosca, teto = True, _SEM_TETO
         _hal_quebra['rpm-max'], _hal_quebra['rpm-min'] = teto, -teto
         _hal_quebra['rosca'] = rosca
+        self._em_rosca = rosca
+        # maquina desligada: o HAL segura desligado, entao o botao apaga
+        self.tab.quebra_estado.setEnabled(bool(self.stat.enabled))
         self._tela(bool(_hal_quebra['ligada']), bool(_hal_quebra['ativa']),
                    rosca, teto, bool(_hal_quebra['trava']))
 
@@ -2696,7 +2767,7 @@ class _QuebraRessonancia(QObject):
             cor, estado = "espera", "ESPERANDO A ARVORE"
         elif trava:
             self._mostra("espera", "TRAVADO: ROSCA", "",
-                         "DEPOIS DA ROSCA, LIGUE DE NOVO COM M103")
+                         "DEPOIS DA ROSCA, LIGUE DE NOVO")
             return
         if rpm < 1.0:
             self._mostra(cor, estado, "", "")
@@ -2721,8 +2792,12 @@ class _QuebraRessonancia(QObject):
         if cor != self._cor:
             self._cor = cor
             t.quebra_estado.setStyleSheet(
-                'background: {}; color: {}; border-radius: 12px; '
-                'font: 22pt "Barlow Condensed SemiBold";'.format(*self.CORES[cor]))
+                'QPushButton {{ background: {}; color: {}; border-radius: 12px; '
+                'border: 1px solid #68717A; border-bottom: 3px solid #2E343C; '
+                'font: 22pt "Barlow Condensed SemiBold"; }} '
+                'QPushButton:pressed {{ border: 3px solid #FFFFFF; }} '
+                'QPushButton:disabled {{ background: #3A4047; color: #A9B0B5; '
+                'border: 1px solid #2E343C; }}'.format(*self.CORES[cor]))
 
 
 def _wire_quebra_ressonancia(tab):
@@ -2799,6 +2874,7 @@ class UserTab(QWidget):
         QTimer.singleShot(0, _wire_cycle_start_pulse)
         QTimer.singleShot(0, _hide_probe_tab)
         QTimer.singleShot(0, _hide_status_tab)
+        QTimer.singleShot(0, _wire_porcentagem_na_barra)
         QTimer.singleShot(0, _wire_jog_continuous)
         # depois do _hide_probe_tab: a numeracao segue as abas visiveis
         QTimer.singleShot(0, _wire_atalhos_abas)
