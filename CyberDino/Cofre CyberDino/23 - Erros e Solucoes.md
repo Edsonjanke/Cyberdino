@@ -31,7 +31,7 @@
 ## PLC AMS32 / Comunicacao
 
 ### CLP nao funciona / sem resposta ao LinuxCNC
-**Sintoma:** `ams32_hal.py` em loop de reconexao, `/tmp/ams32_hal.log` mostra `could not open port /dev/ttyAMS32`, coolant/jog/servo-fault mortos.
+**Sintoma:** `ams32_hal.py` em loop de reconexao, `/tmp/ams32_hal.log` mostra `could not open port /dev/ttyAMS32`, coolant/jog/servo-fault mortos. A maquina fica em E-stop e o RESET nao liga, ate o CLP responder.
 
 **Causa comum:** cabo USB do CH340 mudou de porta fisica. A regra udev em `/etc/udev/rules.d/99-ams32.rules` esta ancorada em `ID_PATH` hardcoded (ex.: `pci-0000:00:1d.0-usb-0:X.Y:1.0`). Se o cabo sair da porta, o symlink `/dev/ttyAMS32` nao e criado.
 

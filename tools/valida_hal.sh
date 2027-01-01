@@ -66,7 +66,7 @@ for entrada in entradas:
           if mantidos:
               linhas.append("net %s %s" % (toks[1], " ".join(mantidos)))
           continue
-      if s.startswith(("setp ", "sets ")) and s.split()[1].startswith(EXTERNOS):
+      if s.startswith(("setp ", "sets ", "unlinkp ")) and s.split()[1].startswith(EXTERNOS):
           continue
       if s.startswith("loadusr"):
           continue

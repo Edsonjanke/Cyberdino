@@ -29,6 +29,19 @@
 | ams32.pos-saved-x/z | float | OUT | Posicao salva (lida no startup) |
 | ams32.pos-valid | bit | OUT | Flag posicao salva valida |
 | ams32.connected | bit | OUT | Conexao ativa |
+| ams32.heartbeat | bit | OUT | Inverte a cada resposta boa do CLP |
+| ams32.max-gap-ms | float | OUT | Maior intervalo entre respostas boas |
+
+## Se o CLP parar de responder
+
+1. O `ams32_hal.py` solta o jog na primeira falha de leitura (cerca de 0,6 s com o CLP mudo).
+2. O heartbeat para, e em 1 s o `oneshot.clp-vivo` abre a cadeia de E-stop.
+   Vale tambem se o script travar ou morrer.
+3. Enquanto o CLP nao responder, o RESET nao liga a maquina. Com o CLP
+   desligado, o torno **nao liga**.
+
+O CLP em si nao percebe a falta do LinuxCNC: a bomba (Y0) fica como estava.
+Para desligar nesse caso falta um bloco no ladder.
 
 ## Position Save/Restore
 - D2000-D2001 = posicao X (float 32bit, retentivo)
