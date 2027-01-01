@@ -1129,13 +1129,16 @@ def _wire_auto_clear_backplot():
     # vtkLogoRepresentation SEM widget precisa de SetRenderer() +
     # BuildRepresentation() explicitos (sem isso a geometria nao e construida
     # e nada aparece). Adiada 3s pro render window GL ja estar inicializado.
-    def _add_backplot_logo(bp=backplot):
+    # A mesma funcao poe a marca EVO com a frase no canto superior esquerdo
+    # (2027-01-01, pedido do Edson). Arte: logo/x2-horizontal-slogan-claro.svg,
+    # a marca X2 com o slogan na composicao usada no menu do ERP.
+    def _add_backplot_logo(arquivo, canto, caixa, opacidade, bp=backplot):
         try:
             import vtk
             logo_path = os.path.join(
                 os.environ.get('CONFIG_DIR') or os.path.dirname(
                     os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
-                'logo', 'cyberdino-simulador.png')
+                'logo', arquivo)
             if not os.path.exists(logo_path):
                 print("[customs.py] logo nao encontrada: %s" % logo_path)
                 return
@@ -1148,11 +1151,11 @@ def _wire_auto_clear_backplot():
             # Sem ProportionalResizeOn a arte (1.29:1) sairia deformada para
             # caber na caixa abaixo.
             logo_rep.ProportionalResizeOn()
-            logo_rep.SetPosition(0.79, 0.03)      # canto inferior direito
-            logo_rep.SetPosition2(0.19, 0.28)     # caixa maxima; a proporcao da arte manda
+            logo_rep.SetPosition(*canto)          # fracao da tela, de baixo p/ cima
+            logo_rep.SetPosition2(*caixa)         # caixa maxima; a proporcao da arte manda
             # O mascote e' colorido: em 0.50 o petroleo some no fundo escuro.
             # 0.80 aparece sem competir com as linhas do percurso.
-            logo_rep.GetImageProperty().SetOpacity(0.80)
+            logo_rep.GetImageProperty().SetOpacity(opacidade)
             # De fabrica a textura da logo vem sem suavizacao e a arte, que e'
             # maior que o espaco na tela, sai serrilhada. O VTK nao da acesso
             # direto a textura; chega-se nela pelos atores da representacao.
@@ -1169,7 +1172,7 @@ def _wire_auto_clear_backplot():
             logo_rep.BuildRepresentation()        # <- constroi a geometria
             bp.renderer.AddViewProp(logo_rep)
             # ref pra nao ser coletado + refresh
-            bp._dino_logo = (reader, logo_rep)
+            bp._logos = getattr(bp, '_logos', []) + [(reader, logo_rep)]
             try:
                 bp.renderer.GetRenderWindow().Render()
             except Exception:
@@ -1180,7 +1183,10 @@ def _wire_auto_clear_backplot():
     # Para desligar, troque True -> False.
     _LOGO_BACKPLOT_ATIVA = True
     if _LOGO_BACKPLOT_ATIVA:
-        QTimer.singleShot(3000, _add_backplot_logo)
+        QTimer.singleShot(3000, lambda: _add_backplot_logo(
+            'cyberdino-simulador.png', (0.79, 0.03), (0.19, 0.28), 0.80))
+        QTimer.singleShot(3000, lambda: _add_backplot_logo(
+            'x2-horizontal-slogan-claro.png', (0.02, 0.82), (0.24, 0.15), 0.80))
 
     # PAN sempre ativo: o botao mouse do backplot faz pan por padrao (sem
     # precisar apertar PAN toda vez). Deixa o pan_button 'checked' pra refletir.
@@ -1281,6 +1287,11 @@ def _wire_auto_clear_backplot():
 # tela de toque nao ha "mouse saiu"). Cada toque num botao do menu conta como
 # uso, entao da para apertar ZOOM ou o JOG varias vezes, e um botao segurado
 # (jog continuo) nunca e' recolhido no meio.
+#
+# 2027-01-01, pedido do Edson: a barra da direita saiu da tela (fica so
+# escondida, ver _MENUS_FORA_DA_TELA) e o VISTA ganhou o botao FIXAR: fixado,
+# fica aberto e nao fecha sozinho; a alca recolhe e solta. A escolha fica
+# gravada e vale na proxima vez que a tela abrir.
 class _AlcaMenu(QPushButton):
     """Faixa estreita com o nome em pe. Fundo, borda, cor e fonte vem do .qss
     (QPushButton[alcaMenu=...]); aqui so o texto e a seta.
@@ -1321,9 +1332,11 @@ class _MenuAutoOcultar(QObject):
     TEMPO_SEM_USO = 6000      # ms aberto sem nenhum toque
     TEMPO_SAIDA = 1500        # ms depois que o mouse sai do menu
 
-    def __init__(self, menu, alca):
+    def __init__(self, menu, alca, fixar=None):
         super(_MenuAutoOcultar, self).__init__(menu)
-        self.menu, self.alca = menu, alca
+        self.menu, self.alca, self.fixar = menu, alca, fixar
+        self.cfg = QSettings("DinoEvo", "MenusTela")
+        self.chave = menu.objectName() + "/fixado"
         self.suspenso = False
         self.timer = QTimer(self)
         self.timer.setSingleShot(True)
@@ -1331,10 +1344,37 @@ class _MenuAutoOcultar(QObject):
         alca.clicked.connect(self.alternar)
         for w in [menu] + menu.findChildren(QWidget):
             w.installEventFilter(self)
-        self.recolher()
+        if fixar is not None:
+            fixar.setChecked(self.cfg.value(self.chave, False, type=bool))
+            self._texto_fixar()
+            fixar.toggled.connect(self._ao_fixar)
+        if self.fixado():
+            self.abrir()
+        else:
+            self.recolher()
+
+    def fixado(self):
+        return self.fixar is not None and self.fixar.isChecked()
+
+    def _texto_fixar(self):
+        self.fixar.setText(u"FIXADO" if self.fixar.isChecked() else u"FIXAR")
+
+    def _ao_fixar(self, ligado):
+        self._texto_fixar()
+        self.cfg.setValue(self.chave, bool(ligado))
+        self._contar(self.TEMPO_SEM_USO)
+
+    def _contar(self, ms):
+        """Arma o relogio que recolhe o menu; fixado, ele fica parado."""
+        if self.fixado():
+            self.timer.stop()
+        else:
+            self.timer.start(ms)
 
     def alternar(self):
         if self.menu.isVisible():
+            if self.fixado():
+                self.fixar.setChecked(False)      # recolher pela alca solta
             self.recolher()
         else:
             self.abrir()
@@ -1345,7 +1385,7 @@ class _MenuAutoOcultar(QObject):
         self.menu.show()
         self.alca.aberto = True
         self.alca.update()
-        self.timer.start(self.TEMPO_SEM_USO)
+        self._contar(self.TEMPO_SEM_USO)
 
     def recolher(self):
         # nao fecha no meio de um toque (botao ainda afundado)
@@ -1359,12 +1399,14 @@ class _MenuAutoOcultar(QObject):
 
     def suspender(self, ligado):
         """Tela cheia de outra aba (GERAR PGM): menu e alca somem juntos e,
-        ao sair, voltam recolhidos."""
+        ao sair, voltam recolhidos (ou abertos, se o menu estiver fixado)."""
         self.suspenso = bool(ligado)
         self.timer.stop()
         self.menu.hide()
         self.alca.aberto = False
         self.alca.setVisible(not ligado)
+        if not ligado and self.fixado():
+            self.abrir()
 
     def eventFilter(self, obj, ev):
         try:
@@ -1374,10 +1416,10 @@ class _MenuAutoOcultar(QObject):
             return False
         t = ev.type()
         if t == QEvent.Leave and obj is self.menu:
-            self.timer.start(self.TEMPO_SAIDA)
+            self._contar(self.TEMPO_SAIDA)
         elif t in (QEvent.Enter, QEvent.MouseButtonPress, QEvent.MouseButtonRelease,
                    QEvent.HoverMove, QEvent.Wheel):
-            self.timer.start(self.TEMPO_SEM_USO)
+            self._contar(self.TEMPO_SEM_USO)
         return False
 
 
@@ -1400,8 +1442,59 @@ def _layout_que_contem(widget):
 # (objectName do menu, nome na alca, lado da tela)
 _MENUS_AUTO_OCULTAR = (
     ("vtk_control_buttons", u"VISTA", "esquerda"),
-    ("side_bar",            u"MENU",  "direita"),
 )
+
+# Menus que nao aparecem mais. Ficam escondidos, e nao apagados do .ui, porque
+# outras partes usam o que esta dentro deles: o Ctrl+S aciona o botao SALVAR,
+# o botao CONT mora no JOG e o MPG e os modos sao botoes ligados ao HAL. Para
+# trazer de volta, tire daqui e ponha em _MENUS_AUTO_OCULTAR:
+#     ("side_bar", u"MENU", "direita"),
+_MENUS_FORA_DA_TELA = ("side_bar",)
+
+
+class _MenuForaDaTela(object):
+    """Mesma chamada do _MenuAutoOcultar para a tela cheia do GERAR PGM: ao
+    sair dela o menu continua escondido."""
+
+    def __init__(self, menu):
+        self.menu = menu
+        menu.hide()
+
+    def suspender(self, ligado):
+        self.menu.hide()
+
+
+def _criar_botao_fixar(menu):
+    """Botao FIXAR, na linha do titulo do menu (nao gasta altura)."""
+    from qtpy.QtCore import Qt as _Qt, QSize
+    from qtpy.QtGui import QIcon
+    from qtpy.QtWidgets import QHBoxLayout
+    titulo = menu.findChild(QLabel, "label_30")
+    lay = menu.layout()
+    if titulo is None or lay is None or lay.indexOf(titulo) < 0:
+        LOG.warning("Menu VISTA: titulo nao encontrado, sem botao FIXAR")
+        return None
+    botao = QPushButton(u"FIXAR", menu)
+    botao.setObjectName("vista_fixar_button")
+    botao.setCheckable(True)
+    botao.setFocusPolicy(_Qt.NoFocus)
+    botao.setToolTip(u"Deixa o menu VISTA sempre aberto")
+    pasta = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                         "..", "..", "icons")
+    icone = QIcon(os.path.join(pasta, "fixar.svg"))
+    icone.addFile(os.path.join(pasta, "fixar-ativo.svg"), QSize(),
+                  QIcon.Normal, QIcon.On)
+    botao.setIcon(icone)
+    botao.setIconSize(QSize(20, 20))
+    linha = QHBoxLayout()
+    linha.setContentsMargins(0, 0, 0, 0)
+    pos = lay.indexOf(titulo)
+    lay.removeWidget(titulo)
+    linha.addWidget(titulo)
+    linha.addStretch(1)
+    linha.addWidget(botao)
+    lay.insertLayout(pos, linha)
+    return botao
 
 
 def _wire_menus_auto_ocultar():
@@ -1422,7 +1515,14 @@ def _wire_menus_auto_ocultar():
         # entre o menu e o resto da tela: a esquerda do menu do lado direito,
         # na borda (antes) do menu do lado esquerdo
         lay.insertWidget(lay.indexOf(menu), alca)
-        menu._dino_auto_ocultar = _MenuAutoOcultar(menu, alca)   # ref pro GC
+        fixar = _criar_botao_fixar(menu) if nome == "vtk_control_buttons" else None
+        menu._dino_auto_ocultar = _MenuAutoOcultar(menu, alca, fixar)   # ref pro GC
+    for nome in _MENUS_FORA_DA_TELA:
+        for top in QApplication.topLevelWidgets():
+            menu = top.findChild(QWidget, nome)
+            if menu is not None:
+                menu._dino_auto_ocultar = _MenuForaDaTela(menu)
+                break
 
 
 _G96_D_RE = re.compile(r'G96\b[^;(\n]*?\bD\s*([0-9.]+)', re.IGNORECASE)
@@ -1874,6 +1974,71 @@ def _agente_por_ultimo(tabs):
             if i != tabs.count() - 1:
                 tabs.tabBar().moveTab(i, tabs.count() - 1)
             return
+
+
+def _hide_status_tab():
+    """Oculta a aba STATUS (2027-01-01, pedido do Edson: ninguem usa).
+
+    Igual ao APALPADOR: removeTab, a pagina continua viva, porque o historico
+    de avisos e o USAR TCP P/ M6 moram nela. Sai tambem da lista de aba
+    inicial dos AJUSTES. Reversivel: basta nao agendar a chamada."""
+    from qtpy.QtWidgets import QTabWidget, QComboBox
+    for top in QApplication.topLevelWidgets():
+        tabs = top.findChild(QTabWidget, "tabWidget")
+        pagina = top.findChild(QWidget, "status_tab")
+        if tabs is None or pagina is None or tabs.indexOf(pagina) < 0:
+            continue
+        i = tabs.indexOf(pagina)
+        nome = tabs.tabText(i)
+        if tabs.currentIndex() == i:
+            tabs.setCurrentIndex(0)
+        tabs.removeTab(i)
+        combo = top.findChild(QComboBox, "startup_tab_combobox")
+        if combo is not None and combo.findText(nome) >= 0:
+            combo.removeItem(combo.findText(nome))
+        LOG.info("Aba STATUS ocultada via removeTab")
+        return
+
+
+class _LogoCustoms(QObject):
+    """Mascote CyberDino na aba CUSTOMS, a mesma arte e a mesma opacidade do
+    backplot. Acompanha o tamanho do espaco livre, sem distorcer."""
+    LARGURA_MAX, ALTURA_MAX = 480, 380
+
+    def __init__(self, rotulo):
+        super(_LogoCustoms, self).__init__(rotulo)
+        from qtpy.QtGui import QPixmap
+        self.rotulo = rotulo
+        self.arte = QPixmap(os.path.join(
+            os.path.dirname(os.path.abspath(__file__)),
+            "..", "..", "logo", "cyberdino-simulador.png"))
+        if self.arte.isNull():
+            LOG.warning("Aba CUSTOMS: logo/cyberdino-simulador.png nao abriu")
+            return
+        rotulo.installEventFilter(self)
+        self.ajustar()
+
+    def ajustar(self):
+        from qtpy.QtCore import Qt as _Qt
+        from qtpy.QtGui import QPixmap, QPainter
+        menor = self.arte.scaled(
+            min(self.rotulo.width(), self.LARGURA_MAX),
+            min(self.rotulo.height(), self.ALTURA_MAX),
+            _Qt.KeepAspectRatio, _Qt.SmoothTransformation)
+        if menor.isNull():
+            return
+        final = QPixmap(menor.size())
+        final.fill(_Qt.transparent)
+        p = QPainter(final)
+        p.setOpacity(0.80)
+        p.drawPixmap(0, 0, menor)
+        p.end()
+        self.rotulo.setPixmap(final)
+
+    def eventFilter(self, obj, ev):
+        if ev.type() == QEvent.Resize:
+            self.ajustar()
+        return False
 
 
 def _wire_atalhos_abas():
@@ -2556,7 +2721,7 @@ class _QuebraRessonancia(QObject):
         if cor != self._cor:
             self._cor = cor
             t.quebra_estado.setStyleSheet(
-                'background: {}; color: {}; border-radius: 4px; '
+                'background: {}; color: {}; border-radius: 12px; '
                 'font: 22pt "Barlow Condensed SemiBold";'.format(*self.CORES[cor]))
 
 
@@ -2619,6 +2784,7 @@ class UserTab(QWidget):
         super(UserTab, self).__init__(parent)
         ui_file = os.path.splitext(os.path.basename(__file__))[0] + ".ui"
         uic.loadUi(os.path.join(os.path.dirname(__file__), ui_file), self)
+        self._logo_customs = _LogoCustoms(self.customs_logo)
         # Wirear depois do event loop comecar (main window ja estara montada)
         QTimer.singleShot(0, _wire_gcode_top_buttons)
         QTimer.singleShot(0, _wire_edit_mode)
@@ -2632,6 +2798,7 @@ class UserTab(QWidget):
         QTimer.singleShot(0, _wire_tool_wear_info)
         QTimer.singleShot(0, _wire_cycle_start_pulse)
         QTimer.singleShot(0, _hide_probe_tab)
+        QTimer.singleShot(0, _hide_status_tab)
         QTimer.singleShot(0, _wire_jog_continuous)
         # depois do _hide_probe_tab: a numeracao segue as abas visiveis
         QTimer.singleShot(0, _wire_atalhos_abas)

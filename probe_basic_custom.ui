@@ -22210,14 +22210,14 @@ border: 1px solid #2E343C;
            </property>
            <property name="minimumSize">
             <size>
-             <width>50</width>
-             <height>36</height>
+             <width>100</width>
+             <height>72</height>
             </size>
            </property>
            <property name="maximumSize">
             <size>
-             <width>50</width>
-             <height>36</height>
+             <width>100</width>
+             <height>72</height>
             </size>
            </property>
            <property name="styleSheet">
@@ -22227,7 +22227,7 @@ border: 1px solid #2E343C;
     border-radius: 4px;
     color: #3DDC84;
     background: #0B0D10;
-	font: 75 13pt "Barlow Condensed";
+	font: 75 26pt "Barlow Condensed";
 }</string>
            </property>
            <property name="lineWidth">
@@ -22243,151 +22243,18 @@ border: 1px solid #2E343C;
             <number>0</number>
            </property>
            <property name="rules" stdset="0">
-            <string>[{"channels": [{"url": "status:rapidrate", "trigger": true}], "property": "Text", "expression": "'{:.0%}'.format(ch[0])", "name": "rapid_rate_percentage"}]</string>
+            <string>[{"channels": [{"url": "status:rapidrate", "trigger": true}], "property": "Text", "expression": "'{:.0%}'.format(ch[0])", "name": "rapid_rate_percentage"}, {"channels": [{"url": "status:rapidrate", "trigger": true}], "property": "Style Sheet", "name": "cor_da_porcentagem", "expression": "'QLabel { border-radius: 8px; background: #0B0D10; font: 75 26pt \"Barlow Condensed\"; color: %s; }' % ('#FF5A5F' if round(ch[0] * 100) &gt; 60 else '#FFC107' if round(ch[0] * 100) &gt; 10 else '#3DDC84')"}]</string>
            </property>
            <property name="statusItem" stdset="0">
             <string>rapidrate</string>
            </property>
           </widget>
          </item>
-         <item row="0" column="0" colspan="4">
-          <widget class="QWidget" name="widget_63" native="true">
-           <property name="maximumSize">
-            <size>
-             <width>16777215</width>
-             <height>42</height>
-            </size>
-           </property>
-           <layout class="QHBoxLayout" name="horizontalLayout_72">
-            <property name="spacing">
-             <number>15</number>
-            </property>
-            <property name="leftMargin">
-             <number>0</number>
-            </property>
-            <property name="topMargin">
-             <number>0</number>
-            </property>
-            <property name="rightMargin">
-             <number>0</number>
-            </property>
-            <property name="bottomMargin">
-             <number>0</number>
-            </property>
-            <item>
-             <widget class="HalBarIndicator" name="spindle_load_indicator">
-              <property name="minimumSize">
-               <size>
-                <width>0</width>
-                <height>30</height>
-               </size>
-              </property>
-              <property name="maximumSize">
-               <size>
-                <width>16777215</width>
-                <height>30</height>
-               </size>
-              </property>
-              <property name="font">
-               <font>
-                <family>Barlow Condensed SemiBold</family>
-                <pointsize>13</pointsize>
-               </font>
-              </property>
-              <property name="styleSheet">
-               <string notr="true" />
-              </property>
-              <property name="value" stdset="0">
-               <double>100.000000000000000</double>
-              </property>
-              <property name="maximum" stdset="0">
-               <double>150.000000000000000</double>
-              </property>
-              <property name="sufix" stdset="0">
-               <string>%</string>
-              </property>
-              <property name="format" stdset="0">
-               <string>.0f</string>
-              </property>
-              <property name="barGradient" stdset="0">
-               <stringlist>
-                <string>0.0, 230, 155, 60</string>
-                <string>0.63, 184, 100, 15</string>
-                <string>0.65, 171, 171, 158</string>
-                <string>0.79, 227, 237, 106</string>
-                <string>0.84, 219, 124, 55</string>
-                <string>1.0, 209, 0, 0</string>
-               </stringlist>
-              </property>
-              <property name="textColor" stdset="0">
-               <color>
-                <red>255</red>
-                <green>255</green>
-                <blue>255</blue>
-               </color>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QLabel" name="work_column_header_9">
-              <property name="enabled">
-               <bool>false</bool>
-              </property>
-              <property name="sizePolicy">
-               <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                <horstretch>0</horstretch>
-                <verstretch>0</verstretch>
-               </sizepolicy>
-              </property>
-              <property name="minimumSize">
-               <size>
-                <width>55</width>
-                <height>40</height>
-               </size>
-              </property>
-              <property name="maximumSize">
-               <size>
-                <width>55</width>
-                <height>40</height>
-               </size>
-              </property>
-              <property name="styleSheet">
-               <string notr="true">QLabel{
-color: #FFFFFF;
-border-style: solid;
-border-color: #2E343C;
-border-width: 1px;
-border-radius: 4px;
-background-color: #0B0D10;
-font: 12pt "Barlow Condensed SemiBold";
-}</string>
-              </property>
-              <property name="lineWidth">
-               <number>0</number>
-              </property>
-              <property name="text">
-               <string>CARGA
-DO FUSO</string>
-              </property>
-              <property name="alignment">
-               <set>Qt::AlignCenter</set>
-              </property>
-              <property name="wordWrap">
-               <bool>false</bool>
-              </property>
-              <property name="margin">
-               <number>-6</number>
-              </property>
-              <property name="indent">
-               <number>0</number>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </widget>
-         </item>
          <item row="1" column="2">
           <widget class="StatusLabel" name="statuslabel_24">
+           <property name="visible">
+            <bool>false</bool>
+           </property>
            <property name="sizePolicy">
             <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
              <horstretch>0</horstretch>
@@ -22452,14 +22319,14 @@ DO FUSO</string>
            </property>
            <property name="minimumSize">
             <size>
-             <width>50</width>
-             <height>36</height>
+             <width>100</width>
+             <height>72</height>
             </size>
            </property>
            <property name="maximumSize">
             <size>
-             <width>50</width>
-             <height>36</height>
+             <width>100</width>
+             <height>72</height>
             </size>
            </property>
            <property name="toolTipDuration">
@@ -22472,7 +22339,7 @@ DO FUSO</string>
     border-radius: 4px;
     color: #3DDC84;
     background: #0B0D10;
-	font: 75 13pt "Barlow Condensed";
+	font: 75 26pt "Barlow Condensed";
 }</string>
            </property>
            <property name="lineWidth">
@@ -22488,7 +22355,7 @@ DO FUSO</string>
             <number>0</number>
            </property>
            <property name="rules" stdset="0">
-            <string>[{"channels": [{"url": "status:feedrate", "trigger": true}], "property": "Text", "expression": "'{:.0%}'.format(ch[0])", "name": "feedrate_percentage"}]</string>
+            <string>[{"channels": [{"url": "status:feedrate", "trigger": true}], "property": "Text", "expression": "'{:.0%}'.format(ch[0])", "name": "feedrate_percentage"}, {"channels": [{"url": "status:feedrate", "trigger": true}], "property": "Style Sheet", "name": "cor_da_porcentagem", "expression": "'QLabel { border-radius: 8px; background: #0B0D10; font: 75 26pt \"Barlow Condensed\"; color: %s; }' % ('#FF5A5F' if round(ch[0] * 100) &gt; 100 else '#3DDC84' if round(ch[0] * 100) &lt; 100 else '#FFC107')"}]</string>
            </property>
            <property name="statusItem" stdset="0">
             <string>feedrate</string>
@@ -22499,19 +22366,20 @@ DO FUSO</string>
           <widget class="ActionButton" name="actionbutton_59">
            <property name="minimumSize">
             <size>
-             <width>55</width>
-             <height>48</height>
+             <width>140</width>
+             <height>88</height>
             </size>
            </property>
            <property name="maximumSize">
             <size>
-             <width>55</width>
-             <height>48</height>
+             <width>140</width>
+             <height>88</height>
             </size>
            </property>
            <property name="styleSheet">
             <string notr="true">QPushButton {
-   	font: 11pt "Barlow Condensed SemiBold";
+   	font: 20pt "Barlow Condensed SemiBold";
+	border-radius: 10px;
 }</string>
            </property>
            <property name="text">
@@ -22597,6 +22465,9 @@ border: 1px solid #2E343C;
          </item>
          <item row="1" column="3">
           <widget class="ActionButton" name="actionbutton_58">
+           <property name="visible">
+            <bool>false</bool>
+           </property>
            <property name="minimumSize">
             <size>
              <width>55</width>
@@ -22633,14 +22504,14 @@ border: 1px solid #2E343C;
            </property>
            <property name="minimumSize">
             <size>
-             <width>55</width>
-             <height>36</height>
+             <width>100</width>
+             <height>72</height>
             </size>
            </property>
            <property name="maximumSize">
             <size>
-             <width>55</width>
-             <height>36</height>
+             <width>100</width>
+             <height>72</height>
             </size>
            </property>
            <property name="styleSheet">
@@ -22650,7 +22521,7 @@ border: 1px solid #2E343C;
     border-radius: 4px;
     color: #3DDC84;
     background: #0B0D10;
-	font: 75 13pt "Barlow Condensed";
+	font: 75 26pt "Barlow Condensed";
 }</string>
            </property>
            <property name="lineWidth">
@@ -22666,7 +22537,7 @@ border: 1px solid #2E343C;
             <number>0</number>
            </property>
            <property name="rules" stdset="0">
-            <string>[{"channels": [{"url": "status:spindle.0.override", "trigger": true}], "property": "Text", "expression": "'{:.0%}'.format(ch[0])", "name": "spindle_override_percentage"}]</string>
+            <string>[{"channels": [{"url": "status:spindle.0.override", "trigger": true}], "property": "Text", "expression": "'{:.0%}'.format(ch[0])", "name": "spindle_override_percentage"}, {"channels": [{"url": "status:spindle.0.override", "trigger": true}], "property": "Style Sheet", "name": "cor_da_porcentagem", "expression": "'QLabel { border-radius: 8px; background: #0B0D10; font: 75 26pt \"Barlow Condensed\"; color: %s; }' % ('#FF5A5F' if round(ch[0] * 100) &gt; 100 else '#3DDC84' if round(ch[0] * 100) &lt; 100 else '#FFC107')"}]</string>
            </property>
           </widget>
          </item>
@@ -22674,19 +22545,20 @@ border: 1px solid #2E343C;
           <widget class="ActionButton" name="actionbutton_56">
            <property name="minimumSize">
             <size>
-             <width>55</width>
-             <height>48</height>
+             <width>140</width>
+             <height>88</height>
             </size>
            </property>
            <property name="maximumSize">
             <size>
-             <width>55</width>
-             <height>48</height>
+             <width>140</width>
+             <height>88</height>
             </size>
            </property>
            <property name="styleSheet">
             <string notr="true">QPushButton {
-   	font: 11pt "Barlow Condensed SemiBold";
+   	font: 20pt "Barlow Condensed SemiBold";
+	border-radius: 10px;
 }</string>
            </property>
            <property name="text">
@@ -22777,19 +22649,20 @@ border: 1px solid #2E343C;
           <widget class="ActionButton" name="actionbutton_57">
            <property name="minimumSize">
             <size>
-             <width>55</width>
-             <height>48</height>
+             <width>140</width>
+             <height>88</height>
             </size>
            </property>
            <property name="maximumSize">
             <size>
-             <width>55</width>
-             <height>48</height>
+             <width>140</width>
+             <height>88</height>
             </size>
            </property>
            <property name="styleSheet">
             <string notr="true">QPushButton {
-   	font: 11pt "Barlow Condensed SemiBold";
+   	font: 20pt "Barlow Condensed SemiBold";
+	border-radius: 10px;
 }</string>
            </property>
            <property name="text">
@@ -22803,6 +22676,9 @@ border: 1px solid #2E343C;
          </item>
          <item row="1" column="0">
           <widget class="ActionSlider" name="max_velocity_slider">
+           <property name="visible">
+            <bool>false</bool>
+           </property>
            <property name="minimumSize">
             <size>
              <width>0</width>
