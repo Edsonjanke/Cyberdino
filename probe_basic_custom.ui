@@ -22252,6 +22252,9 @@ border: 1px solid #2E343C;
          </item>
          <item row="1" column="2">
           <widget class="StatusLabel" name="statuslabel_24">
+           <property name="visible">
+            <bool>false</bool>
+           </property>
            <property name="sizePolicy">
             <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
              <horstretch>0</horstretch>
@@ -22363,19 +22366,20 @@ border: 1px solid #2E343C;
           <widget class="ActionButton" name="actionbutton_59">
            <property name="minimumSize">
             <size>
-             <width>55</width>
-             <height>48</height>
+             <width>140</width>
+             <height>88</height>
             </size>
            </property>
            <property name="maximumSize">
             <size>
-             <width>55</width>
-             <height>48</height>
+             <width>140</width>
+             <height>88</height>
             </size>
            </property>
            <property name="styleSheet">
             <string notr="true">QPushButton {
-   	font: 11pt "Barlow Condensed SemiBold";
+   	font: 20pt "Barlow Condensed SemiBold";
+	border-radius: 10px;
 }</string>
            </property>
            <property name="text">
@@ -22461,6 +22465,9 @@ border: 1px solid #2E343C;
          </item>
          <item row="1" column="3">
           <widget class="ActionButton" name="actionbutton_58">
+           <property name="visible">
+            <bool>false</bool>
+           </property>
            <property name="minimumSize">
             <size>
              <width>55</width>
@@ -22538,19 +22545,20 @@ border: 1px solid #2E343C;
           <widget class="ActionButton" name="actionbutton_56">
            <property name="minimumSize">
             <size>
-             <width>55</width>
-             <height>48</height>
+             <width>140</width>
+             <height>88</height>
             </size>
            </property>
            <property name="maximumSize">
             <size>
-             <width>55</width>
-             <height>48</height>
+             <width>140</width>
+             <height>88</height>
             </size>
            </property>
            <property name="styleSheet">
             <string notr="true">QPushButton {
-   	font: 11pt "Barlow Condensed SemiBold";
+   	font: 20pt "Barlow Condensed SemiBold";
+	border-radius: 10px;
 }</string>
            </property>
            <property name="text">
@@ -22641,19 +22649,20 @@ border: 1px solid #2E343C;
           <widget class="ActionButton" name="actionbutton_57">
            <property name="minimumSize">
             <size>
-             <width>55</width>
-             <height>48</height>
+             <width>140</width>
+             <height>88</height>
             </size>
            </property>
            <property name="maximumSize">
             <size>
-             <width>55</width>
-             <height>48</height>
+             <width>140</width>
+             <height>88</height>
             </size>
            </property>
            <property name="styleSheet">
             <string notr="true">QPushButton {
-   	font: 11pt "Barlow Condensed SemiBold";
+   	font: 20pt "Barlow Condensed SemiBold";
+	border-radius: 10px;
 }</string>
            </property>
            <property name="text">
@@ -22667,6 +22676,9 @@ border: 1px solid #2E343C;
          </item>
          <item row="1" column="0">
           <widget class="ActionSlider" name="max_velocity_slider">
+           <property name="visible">
+            <bool>false</bool>
+           </property>
            <property name="minimumSize">
             <size>
              <width>0</width>
