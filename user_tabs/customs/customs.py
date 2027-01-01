@@ -1970,6 +1970,71 @@ def _agente_por_ultimo(tabs):
             return
 
 
+def _hide_status_tab():
+    """Oculta a aba STATUS (2027-01-01, pedido do Edson: ninguem usa).
+
+    Igual ao APALPADOR: removeTab, a pagina continua viva, porque o historico
+    de avisos e o USAR TCP P/ M6 moram nela. Sai tambem da lista de aba
+    inicial dos AJUSTES. Reversivel: basta nao agendar a chamada."""
+    from qtpy.QtWidgets import QTabWidget, QComboBox
+    for top in QApplication.topLevelWidgets():
+        tabs = top.findChild(QTabWidget, "tabWidget")
+        pagina = top.findChild(QWidget, "status_tab")
+        if tabs is None or pagina is None or tabs.indexOf(pagina) < 0:
+            continue
+        i = tabs.indexOf(pagina)
+        nome = tabs.tabText(i)
+        if tabs.currentIndex() == i:
+            tabs.setCurrentIndex(0)
+        tabs.removeTab(i)
+        combo = top.findChild(QComboBox, "startup_tab_combobox")
+        if combo is not None and combo.findText(nome) >= 0:
+            combo.removeItem(combo.findText(nome))
+        LOG.info("Aba STATUS ocultada via removeTab")
+        return
+
+
+class _LogoCustoms(QObject):
+    """Mascote CyberDino na aba CUSTOMS, a mesma arte e a mesma opacidade do
+    backplot. Acompanha o tamanho do espaco livre, sem distorcer."""
+    LARGURA_MAX, ALTURA_MAX = 480, 380
+
+    def __init__(self, rotulo):
+        super(_LogoCustoms, self).__init__(rotulo)
+        from qtpy.QtGui import QPixmap
+        self.rotulo = rotulo
+        self.arte = QPixmap(os.path.join(
+            os.path.dirname(os.path.abspath(__file__)),
+            "..", "..", "logo", "cyberdino-simulador.png"))
+        if self.arte.isNull():
+            LOG.warning("Aba CUSTOMS: logo/cyberdino-simulador.png nao abriu")
+            return
+        rotulo.installEventFilter(self)
+        self.ajustar()
+
+    def ajustar(self):
+        from qtpy.QtCore import Qt as _Qt
+        from qtpy.QtGui import QPixmap, QPainter
+        menor = self.arte.scaled(
+            min(self.rotulo.width(), self.LARGURA_MAX),
+            min(self.rotulo.height(), self.ALTURA_MAX),
+            _Qt.KeepAspectRatio, _Qt.SmoothTransformation)
+        if menor.isNull():
+            return
+        final = QPixmap(menor.size())
+        final.fill(_Qt.transparent)
+        p = QPainter(final)
+        p.setOpacity(0.80)
+        p.drawPixmap(0, 0, menor)
+        p.end()
+        self.rotulo.setPixmap(final)
+
+    def eventFilter(self, obj, ev):
+        if ev.type() == QEvent.Resize:
+            self.ajustar()
+        return False
+
+
 def _wire_atalhos_abas():
     """Ctrl+1 ... Ctrl+9 trocam de aba, com o atalho escrito na propria aba.
 
@@ -2650,7 +2715,7 @@ class _QuebraRessonancia(QObject):
         if cor != self._cor:
             self._cor = cor
             t.quebra_estado.setStyleSheet(
-                'background: {}; color: {}; border-radius: 4px; '
+                'background: {}; color: {}; border-radius: 12px; '
                 'font: 22pt "Barlow Condensed SemiBold";'.format(*self.CORES[cor]))
 
 
@@ -2713,6 +2778,7 @@ class UserTab(QWidget):
         super(UserTab, self).__init__(parent)
         ui_file = os.path.splitext(os.path.basename(__file__))[0] + ".ui"
         uic.loadUi(os.path.join(os.path.dirname(__file__), ui_file), self)
+        self._logo_customs = _LogoCustoms(self.customs_logo)
         # Wirear depois do event loop comecar (main window ja estara montada)
         QTimer.singleShot(0, _wire_gcode_top_buttons)
         QTimer.singleShot(0, _wire_edit_mode)
@@ -2726,6 +2792,7 @@ class UserTab(QWidget):
         QTimer.singleShot(0, _wire_tool_wear_info)
         QTimer.singleShot(0, _wire_cycle_start_pulse)
         QTimer.singleShot(0, _hide_probe_tab)
+        QTimer.singleShot(0, _hide_status_tab)
         QTimer.singleShot(0, _wire_jog_continuous)
         # depois do _hide_probe_tab: a numeracao segue as abas visiveis
         QTimer.singleShot(0, _wire_atalhos_abas)

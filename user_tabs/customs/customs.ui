@@ -21,7 +21,7 @@ QGroupBox {
     font: 17pt &quot;Barlow Condensed SemiBold&quot;;
     color: #FFFFFF;
     border: 1px solid #2E343C;
-    border-radius: 8px;
+    border-radius: 14px;
     margin-top: 18px;
     padding-top: 10px;
 }
@@ -34,6 +34,26 @@ QGroupBox::title {
 QLabel {
     color: #FFFFFF;
     font: 13pt &quot;Barlow Condensed SemiBold&quot;;
+}
+QPushButton {
+    color: #FFFFFF;
+    border: 1px solid #68717A;
+    border-bottom: 3px solid #2E343C;
+    border-radius: 12px;
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 #68717A, stop: 1 #4B5158);
+}
+QPushButton:hover {
+    border-color: #00838F;
+}
+QPushButton:pressed {
+    background: #00838F;
+    border: 1px solid #00838F;
+}
+QPushButton:disabled {
+    color: #A9B0B5;
+    background: #434950;
+    border: 1px solid #2E343C;
 }</string>
   </property>
   <property name="sidebar" stdset="0">
@@ -83,7 +103,7 @@ QLabel {
     color: #FFFFFF;
     background: #5A6268;
     border: 2px solid #2E343C;
-    border-radius: 4px;
+    border-radius: 10px;
     padding: 6px 10px;
     min-height: 44px;
 }
@@ -141,7 +161,7 @@ QComboBox QAbstractItemView {
     color: #3DDC84;
     background: #1A1E24;
     border: 1px solid #2E343C;
-    border-radius: 4px;
+    border-radius: 10px;
     padding: 10px;
 }</string>
         </property>
@@ -176,7 +196,7 @@ QComboBox QAbstractItemView {
     color: #FFFFFF;
     background: #0B0D10;
     border: 1px solid #2E343C;
-    border-radius: 4px;
+    border-radius: 10px;
     padding: 4px;
 }</string>
           </property>
@@ -205,13 +225,9 @@ QComboBox QAbstractItemView {
           <property name="styleSheet">
            <string notr="true">QPushButton {
     font: 15pt &quot;Barlow Condensed SemiBold&quot;;
-    color: #FFFFFF;
-    border: 2px solid #2E343C;
-    border-radius: 4px;
-    background: #5A6268;
 }
 QPushButton:pressed {
-    background: rgb(60, 120, 180);
+    background: #00838F;
 }</string>
           </property>
           <property name="text">
@@ -238,13 +254,9 @@ QPushButton:pressed {
         <property name="styleSheet">
          <string notr="true">QPushButton {
     font: 15pt &quot;Barlow Condensed SemiBold&quot;;
-    color: #FFFFFF;
-    border: 2px solid #2E343C;
-    border-radius: 4px;
-    background: #5A6268;
 }
 QPushButton:pressed {
-    background: rgb(180, 60, 60);
+    background: #C62828;
 }</string>
         </property>
         <property name="text">
@@ -377,12 +389,8 @@ QPushButton:pressed {
         <property name="styleSheet">
          <string notr="true">QPushButton {
     font: 15pt &quot;Barlow Condensed SemiBold&quot;;
-    color: #FFFFFF;
-    border: 2px solid #2E343C;
-    border-radius: 4px;
-    background: #5A6268;
 }
-QPushButton:pressed { background: rgb(60, 120, 180); }</string>
+QPushButton:pressed { background: #00838F; }</string>
         </property>
         <property name="text"><string>M03 S300</string></property>
         <property name="MDICommand" stdset="0"><string>G97 S300 M3</string></property>
@@ -395,12 +403,8 @@ QPushButton:pressed { background: rgb(60, 120, 180); }</string>
         <property name="styleSheet">
          <string notr="true">QPushButton {
     font: 15pt &quot;Barlow Condensed SemiBold&quot;;
-    color: #FFFFFF;
-    border: 2px solid #2E343C;
-    border-radius: 4px;
-    background: #5A6268;
 }
-QPushButton:pressed { background: rgb(60, 120, 180); }</string>
+QPushButton:pressed { background: #00838F; }</string>
         </property>
         <property name="text"><string>M03 S600</string></property>
         <property name="MDICommand" stdset="0"><string>G97 S600 M3</string></property>
@@ -413,12 +417,8 @@ QPushButton:pressed { background: rgb(60, 120, 180); }</string>
         <property name="styleSheet">
          <string notr="true">QPushButton {
     font: 15pt &quot;Barlow Condensed SemiBold&quot;;
-    color: #FFFFFF;
-    border: 2px solid #2E343C;
-    border-radius: 4px;
-    background: #5A6268;
 }
-QPushButton:pressed { background: rgb(60, 120, 180); }</string>
+QPushButton:pressed { background: #00838F; }</string>
         </property>
         <property name="text"><string>M03 S900</string></property>
         <property name="MDICommand" stdset="0"><string>G97 S900 M3</string></property>
@@ -431,12 +431,8 @@ QPushButton:pressed { background: rgb(60, 120, 180); }</string>
         <property name="styleSheet">
          <string notr="true">QPushButton {
     font: 15pt &quot;Barlow Condensed SemiBold&quot;;
-    color: #FFFFFF;
-    border: 2px solid #2E343C;
-    border-radius: 4px;
-    background: #5A6268;
 }
-QPushButton:pressed { background: rgb(60, 120, 180); }</string>
+QPushButton:pressed { background: #00838F; }</string>
         </property>
         <property name="text"><string>M03 S1200</string></property>
         <property name="MDICommand" stdset="0"><string>G97 S1200 M3</string></property>
@@ -449,10 +445,6 @@ QPushButton:pressed { background: rgb(60, 120, 180); }</string>
         <property name="styleSheet">
          <string notr="true">QPushButton {
     font: 15pt &quot;Barlow Condensed SemiBold&quot;;
-    color: #FFFFFF;
-    border: 2px solid #2E343C;
-    border-radius: 4px;
-    background: #5A6268;
 }
 QPushButton:pressed { background: rgb(180, 100, 60); }</string>
         </property>
@@ -467,10 +459,6 @@ QPushButton:pressed { background: rgb(180, 100, 60); }</string>
         <property name="styleSheet">
          <string notr="true">QPushButton {
     font: 15pt &quot;Barlow Condensed SemiBold&quot;;
-    color: #FFFFFF;
-    border: 2px solid #2E343C;
-    border-radius: 4px;
-    background: #5A6268;
 }
 QPushButton:pressed { background: rgb(180, 100, 60); }</string>
         </property>
@@ -485,10 +473,6 @@ QPushButton:pressed { background: rgb(180, 100, 60); }</string>
         <property name="styleSheet">
          <string notr="true">QPushButton {
     font: 15pt &quot;Barlow Condensed SemiBold&quot;;
-    color: #FFFFFF;
-    border: 2px solid #2E343C;
-    border-radius: 4px;
-    background: #5A6268;
 }
 QPushButton:pressed { background: rgb(180, 100, 60); }</string>
         </property>
@@ -503,10 +487,6 @@ QPushButton:pressed { background: rgb(180, 100, 60); }</string>
         <property name="styleSheet">
          <string notr="true">QPushButton {
     font: 15pt &quot;Barlow Condensed SemiBold&quot;;
-    color: #FFFFFF;
-    border: 2px solid #2E343C;
-    border-radius: 4px;
-    background: #5A6268;
 }
 QPushButton:pressed { background: rgb(180, 100, 60); }</string>
         </property>
@@ -540,13 +520,9 @@ QPushButton:pressed { background: rgb(180, 100, 60); }</string>
         <property name="styleSheet">
          <string notr="true">QPushButton {
     font: 18pt &quot;Barlow Condensed SemiBold&quot;;
-    color: #FFFFFF;
-    border: 2px solid #2E343C;
-    border-radius: 4px;
-    background: #5A6268;
 }
 QPushButton:pressed {
-    background: rgb(180, 60, 60);
+    background: #C62828;
 }</string>
         </property>
         <property name="text">
@@ -577,13 +553,9 @@ QPushButton:pressed {
         <property name="styleSheet">
          <string notr="true">QPushButton {
     font: 17pt &quot;Barlow Condensed SemiBold&quot;;
-    color: #FFFFFF;
-    border: 2px solid #2E343C;
-    border-radius: 4px;
-    background: #5A6268;
 }
 QPushButton:pressed {
-    background: rgb(60, 140, 60);
+    background: #00838F;
 }</string>
         </property>
         <property name="text">
@@ -611,13 +583,9 @@ QPushButton:pressed {
         <property name="styleSheet">
          <string notr="true">QPushButton {
     font: 17pt &quot;Barlow Condensed SemiBold&quot;;
-    color: #FFFFFF;
-    border: 2px solid #2E343C;
-    border-radius: 4px;
-    background: #5A6268;
 }
 QPushButton:pressed {
-    background: rgb(60, 140, 60);
+    background: #00838F;
 }</string>
         </property>
         <property name="text">
@@ -716,10 +684,6 @@ QPushButton:pressed {
           <property name="styleSheet">
            <string notr="true">QPushButton {
     font: 28pt &quot;Barlow Condensed SemiBold&quot;;
-    color: #FFFFFF;
-    border: 2px solid #2E343C;
-    border-radius: 4px;
-    background: #5A6268;
 }
 QPushButton:pressed {
     background: #00838F;
@@ -750,7 +714,7 @@ QPushButton:pressed {
     color: #3DDC84;
     background: #0B0D10;
     border: 1px solid #2E343C;
-    border-radius: 4px;
+    border-radius: 10px;
     padding: 4px;
 }</string>
           </property>
@@ -791,10 +755,6 @@ QPushButton:pressed {
           <property name="styleSheet">
            <string notr="true">QPushButton {
     font: 28pt &quot;Barlow Condensed SemiBold&quot;;
-    color: #FFFFFF;
-    border: 2px solid #2E343C;
-    border-radius: 4px;
-    background: #5A6268;
 }
 QPushButton:pressed {
     background: #00838F;
@@ -843,10 +803,6 @@ QPushButton:pressed {
           <property name="styleSheet">
            <string notr="true">QPushButton {
     font: 28pt &quot;Barlow Condensed SemiBold&quot;;
-    color: #FFFFFF;
-    border: 2px solid #2E343C;
-    border-radius: 4px;
-    background: #5A6268;
 }
 QPushButton:pressed {
     background: #00838F;
@@ -877,7 +833,7 @@ QPushButton:pressed {
     color: #3DDC84;
     background: #0B0D10;
     border: 1px solid #2E343C;
-    border-radius: 4px;
+    border-radius: 10px;
     padding: 4px;
 }</string>
           </property>
@@ -918,10 +874,6 @@ QPushButton:pressed {
           <property name="styleSheet">
            <string notr="true">QPushButton {
     font: 28pt &quot;Barlow Condensed SemiBold&quot;;
-    color: #FFFFFF;
-    border: 2px solid #2E343C;
-    border-radius: 4px;
-    background: #5A6268;
 }
 QPushButton:pressed {
     background: #00838F;
@@ -1010,14 +962,20 @@ QPushButton:pressed {
     </layout>
    </item>
    <item>
-    <spacer name="rightSpacer">
-     <property name="orientation">
-      <enum>Qt::Horizontal</enum>
+    <widget class="QLabel" name="customs_logo">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+       <horstretch>1</horstretch>
+       <verstretch>0</verstretch>
+      </sizepolicy>
      </property>
-     <property name="sizeHint" stdset="0">
-      <size><width>40</width><height>20</height></size>
+     <property name="minimumSize">
+      <size><width>200</width><height>0</height></size>
      </property>
-    </spacer>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
    </item>
   </layout>
  </widget>
