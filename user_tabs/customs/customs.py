@@ -1281,6 +1281,11 @@ def _wire_auto_clear_backplot():
 # tela de toque nao ha "mouse saiu"). Cada toque num botao do menu conta como
 # uso, entao da para apertar ZOOM ou o JOG varias vezes, e um botao segurado
 # (jog continuo) nunca e' recolhido no meio.
+#
+# 2027-01-01, pedido do Edson: a barra da direita saiu da tela (fica so
+# escondida, ver _MENUS_FORA_DA_TELA) e o VISTA ganhou o botao FIXAR: fixado,
+# fica aberto e nao fecha sozinho; a alca recolhe e solta. A escolha fica
+# gravada e vale na proxima vez que a tela abrir.
 class _AlcaMenu(QPushButton):
     """Faixa estreita com o nome em pe. Fundo, borda, cor e fonte vem do .qss
     (QPushButton[alcaMenu=...]); aqui so o texto e a seta.
@@ -1321,9 +1326,11 @@ class _MenuAutoOcultar(QObject):
     TEMPO_SEM_USO = 6000      # ms aberto sem nenhum toque
     TEMPO_SAIDA = 1500        # ms depois que o mouse sai do menu
 
-    def __init__(self, menu, alca):
+    def __init__(self, menu, alca, fixar=None):
         super(_MenuAutoOcultar, self).__init__(menu)
-        self.menu, self.alca = menu, alca
+        self.menu, self.alca, self.fixar = menu, alca, fixar
+        self.cfg = QSettings("DinoEvo", "MenusTela")
+        self.chave = menu.objectName() + "/fixado"
         self.suspenso = False
         self.timer = QTimer(self)
         self.timer.setSingleShot(True)
@@ -1331,10 +1338,37 @@ class _MenuAutoOcultar(QObject):
         alca.clicked.connect(self.alternar)
         for w in [menu] + menu.findChildren(QWidget):
             w.installEventFilter(self)
-        self.recolher()
+        if fixar is not None:
+            fixar.setChecked(self.cfg.value(self.chave, False, type=bool))
+            self._texto_fixar()
+            fixar.toggled.connect(self._ao_fixar)
+        if self.fixado():
+            self.abrir()
+        else:
+            self.recolher()
+
+    def fixado(self):
+        return self.fixar is not None and self.fixar.isChecked()
+
+    def _texto_fixar(self):
+        self.fixar.setText(u"FIXADO" if self.fixar.isChecked() else u"FIXAR")
+
+    def _ao_fixar(self, ligado):
+        self._texto_fixar()
+        self.cfg.setValue(self.chave, bool(ligado))
+        self._contar(self.TEMPO_SEM_USO)
+
+    def _contar(self, ms):
+        """Arma o relogio que recolhe o menu; fixado, ele fica parado."""
+        if self.fixado():
+            self.timer.stop()
+        else:
+            self.timer.start(ms)
 
     def alternar(self):
         if self.menu.isVisible():
+            if self.fixado():
+                self.fixar.setChecked(False)      # recolher pela alca solta
             self.recolher()
         else:
             self.abrir()
@@ -1345,7 +1379,7 @@ class _MenuAutoOcultar(QObject):
         self.menu.show()
         self.alca.aberto = True
         self.alca.update()
-        self.timer.start(self.TEMPO_SEM_USO)
+        self._contar(self.TEMPO_SEM_USO)
 
     def recolher(self):
         # nao fecha no meio de um toque (botao ainda afundado)
@@ -1359,12 +1393,14 @@ class _MenuAutoOcultar(QObject):
 
     def suspender(self, ligado):
         """Tela cheia de outra aba (GERAR PGM): menu e alca somem juntos e,
-        ao sair, voltam recolhidos."""
+        ao sair, voltam recolhidos (ou abertos, se o menu estiver fixado)."""
         self.suspenso = bool(ligado)
         self.timer.stop()
         self.menu.hide()
         self.alca.aberto = False
         self.alca.setVisible(not ligado)
+        if not ligado and self.fixado():
+            self.abrir()
 
     def eventFilter(self, obj, ev):
         try:
@@ -1374,10 +1410,10 @@ class _MenuAutoOcultar(QObject):
             return False
         t = ev.type()
         if t == QEvent.Leave and obj is self.menu:
-            self.timer.start(self.TEMPO_SAIDA)
+            self._contar(self.TEMPO_SAIDA)
         elif t in (QEvent.Enter, QEvent.MouseButtonPress, QEvent.MouseButtonRelease,
                    QEvent.HoverMove, QEvent.Wheel):
-            self.timer.start(self.TEMPO_SEM_USO)
+            self._contar(self.TEMPO_SEM_USO)
         return False
 
 
@@ -1400,8 +1436,59 @@ def _layout_que_contem(widget):
 # (objectName do menu, nome na alca, lado da tela)
 _MENUS_AUTO_OCULTAR = (
     ("vtk_control_buttons", u"VISTA", "esquerda"),
-    ("side_bar",            u"MENU",  "direita"),
 )
+
+# Menus que nao aparecem mais. Ficam escondidos, e nao apagados do .ui, porque
+# outras partes usam o que esta dentro deles: o Ctrl+S aciona o botao SALVAR,
+# o botao CONT mora no JOG e o MPG e os modos sao botoes ligados ao HAL. Para
+# trazer de volta, tire daqui e ponha em _MENUS_AUTO_OCULTAR:
+#     ("side_bar", u"MENU", "direita"),
+_MENUS_FORA_DA_TELA = ("side_bar",)
+
+
+class _MenuForaDaTela(object):
+    """Mesma chamada do _MenuAutoOcultar para a tela cheia do GERAR PGM: ao
+    sair dela o menu continua escondido."""
+
+    def __init__(self, menu):
+        self.menu = menu
+        menu.hide()
+
+    def suspender(self, ligado):
+        self.menu.hide()
+
+
+def _criar_botao_fixar(menu):
+    """Botao FIXAR, na linha do titulo do menu (nao gasta altura)."""
+    from qtpy.QtCore import Qt as _Qt, QSize
+    from qtpy.QtGui import QIcon
+    from qtpy.QtWidgets import QHBoxLayout
+    titulo = menu.findChild(QLabel, "label_30")
+    lay = menu.layout()
+    if titulo is None or lay is None or lay.indexOf(titulo) < 0:
+        LOG.warning("Menu VISTA: titulo nao encontrado, sem botao FIXAR")
+        return None
+    botao = QPushButton(u"FIXAR", menu)
+    botao.setObjectName("vista_fixar_button")
+    botao.setCheckable(True)
+    botao.setFocusPolicy(_Qt.NoFocus)
+    botao.setToolTip(u"Deixa o menu VISTA sempre aberto")
+    pasta = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                         "..", "..", "icons")
+    icone = QIcon(os.path.join(pasta, "fixar.svg"))
+    icone.addFile(os.path.join(pasta, "fixar-ativo.svg"), QSize(),
+                  QIcon.Normal, QIcon.On)
+    botao.setIcon(icone)
+    botao.setIconSize(QSize(20, 20))
+    linha = QHBoxLayout()
+    linha.setContentsMargins(0, 0, 0, 0)
+    pos = lay.indexOf(titulo)
+    lay.removeWidget(titulo)
+    linha.addWidget(titulo)
+    linha.addStretch(1)
+    linha.addWidget(botao)
+    lay.insertLayout(pos, linha)
+    return botao
 
 
 def _wire_menus_auto_ocultar():
@@ -1422,7 +1509,14 @@ def _wire_menus_auto_ocultar():
         # entre o menu e o resto da tela: a esquerda do menu do lado direito,
         # na borda (antes) do menu do lado esquerdo
         lay.insertWidget(lay.indexOf(menu), alca)
-        menu._dino_auto_ocultar = _MenuAutoOcultar(menu, alca)   # ref pro GC
+        fixar = _criar_botao_fixar(menu) if nome == "vtk_control_buttons" else None
+        menu._dino_auto_ocultar = _MenuAutoOcultar(menu, alca, fixar)   # ref pro GC
+    for nome in _MENUS_FORA_DA_TELA:
+        for top in QApplication.topLevelWidgets():
+            menu = top.findChild(QWidget, nome)
+            if menu is not None:
+                menu._dino_auto_ocultar = _MenuForaDaTela(menu)
+                break
 
 
 _G96_D_RE = re.compile(r'G96\b[^;(\n]*?\bD\s*([0-9.]+)', re.IGNORECASE)
