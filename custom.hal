@@ -40,11 +40,14 @@
 # encoder de hardware do firmware e' do spindle).
 loadrt encoder num_chan=2
 loadrt not names=not.0,not.is-auto,not.prog-run,not.paused,not.quer-refrig,not.rodar
-loadrt and2 names=and2.manual-livre,and2.manual-ok,and2.refrig-ok,and2.rodar-livre,and2.btn-rodar,and2.btn-pausa,and2.cycle-start,and2.cycle-run,and2.cycle-resume,and2.cycle-blocked,and2.estop
+loadrt and2 names=and2.manual-livre,and2.manual-ok,and2.refrig-ok,and2.rodar-livre,and2.btn-rodar,and2.btn-pausa,and2.cycle-start,and2.cycle-run,and2.cycle-resume,and2.cycle-blocked,and2.estop,and2.estop-clp
 # Botoes de pulso que precisam LEMBRAR um estado (liga/desliga): o 'toggle'
 # transforma o toque momentaneo num nivel que fica ate o proximo toque.
 # AUTO e MANUAL nao usam toggle — sao comando direto, cada um no seu pino.
 loadrt toggle names=toggle.refrig
+# Vigia do CLP: fica TRUE enquanto o heartbeat do ams32_hal.py inverte.
+# As ligacoes estao no probe_basic_postgui_fix.hal (o ams32 so' carrega la').
+loadrt oneshot names=oneshot.clp-vivo
 
 addf encoder.update-counters servo-thread
 addf encoder.capture-position servo-thread
@@ -66,6 +69,8 @@ addf and2.cycle-run servo-thread
 addf and2.cycle-resume servo-thread
 addf and2.cycle-blocked servo-thread
 addf and2.estop servo-thread
+addf oneshot.clp-vivo servo-thread
+addf and2.estop-clp servo-thread
 
 # --- E-Stop ---
 # E-Stop fisico no GPIO.015 (P2-12) - NF (normalmente fechado)

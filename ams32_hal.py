@@ -14,6 +14,13 @@ Pins HAL criados:
   ams32.pos-valid       (bit OUT) - Flag: posicao salva e valida
   ams32.connected       (bit OUT) - Conexao ativa
   ams32.num-errors      (s32 OUT) - Contador de erros de comunicacao
+  ams32.heartbeat       (bit OUT) - Inverte a cada resposta boa do CLP
+  ams32.max-gap-ms      (float OUT)- Maior intervalo entre respostas boas
+
+Se o CLP para de responder:
+  - este script solta o jog (status.00-03 = FALSE) na primeira falha;
+  - o heartbeat para, e a HAL (oneshot.clp-vivo, em tempo real) derruba a
+    maquina em E-stop. Isso vale tambem se este script travar ou morrer.
 
 Uso no HAL:
   loadusr -Wn ams32 python3 ams32_hal.py
@@ -57,6 +64,11 @@ ADDR_POS_OK    = 6100   # D2004 (flag validacao = 0xABCD)
 NUM_CMD       = 8
 NUM_STATUS    = 16
 NUM_FORCE_JOG = 4
+NUM_JOG       = 4      # status.00-03 = botoes de jog
+
+# Resposta do CLP: 0.3 s e mais uma tentativa. Com 1 s (valor antigo) a
+# falha so' era percebida depois de ~2 s, com o jog ainda andando.
+SERIAL_TIMEOUT = 0.3
 
 
 def float_to_regs(val):
@@ -110,6 +122,10 @@ def main():
         # Pin de conexao ativa
         h.newpin("connected", hal.HAL_BIT, hal.HAL_OUT)
 
+        # Sinal de vida pro E-stop da HAL e medida pra ajustar o tempo dele
+        h.newpin("heartbeat", hal.HAL_BIT, hal.HAL_OUT)
+        h.newpin("max-gap-ms", hal.HAL_FLOAT, hal.HAL_OUT)
+
         # Pins de posicao (save/restore)
         h.newpin("pos-cmd-x", hal.HAL_FLOAT, hal.HAL_IN)
         h.newpin("pos-cmd-z", hal.HAL_FLOAT, hal.HAL_IN)
@@ -132,7 +148,7 @@ def main():
         parity="E",
         stopbits=1,
         framer=FramerType.ASCII,
-        timeout=1,
+        timeout=SERIAL_TIMEOUT,
         retries=1,
     )
 
@@ -146,6 +162,22 @@ def main():
     pos_applied = False
     stat = linuxcnc.stat()
     cmd = linuxcnc.command()
+
+    last_good = None
+
+    def resposta_boa():
+        """O CLP respondeu: inverte o heartbeat e mede o intervalo."""
+        nonlocal last_good
+        agora = time.monotonic()
+        if last_good is not None:
+            h["max-gap-ms"] = max(h["max-gap-ms"], (agora - last_good) * 1000.0)
+        last_good = agora
+        h["heartbeat"] = not h["heartbeat"]
+
+    def solta_jog():
+        """Sem leitura confiavel, botao de jog conta como solto."""
+        for name in status_pins[:NUM_JOG]:
+            h[name] = False
 
     log.info(f"Configurado: {SERIAL_PORT} ASCII 9600 7E1")
     print(f"ams32_hal: Iniciando em {SERIAL_PORT} ASCII 9600 7E1, log em {LOG_FILE}")
@@ -200,14 +232,22 @@ def main():
                 if not r.isError():
                     for i in range(NUM_STATUS):
                         h[status_pins[i]] = r.bits[i]
+                    resposta_boa()
                 else:
+                    solta_jog()
                     errors += 1
+                    h["num-errors"] = errors
                     log.warning(f"Erro leitura status: {r}")
+                    time.sleep(0.05)
+                    continue  # sem leitura boa nao ha heartbeat
             except Exception:
+                solta_jog()
                 errors += 1
+                h["num-errors"] = errors
                 log.exception("Excecao leitura status")
                 connected = False
                 h["connected"] = False
+                last_good = None
                 client.close()
                 continue
 
@@ -221,11 +261,13 @@ def main():
                     r = client.write_coils(address=ADDR_CMD, values=current_cmd)
                     if not r.isError():
                         last_cmd = current_cmd[:]
+                        resposta_boa()
                         log.info(f"Cmd escrito: {current_cmd}")
                     else:
                         errors += 1
                         log.warning(f"Erro escrita cmd: {r}")
                 except Exception:
+                    solta_jog()
                     errors += 1
                     log.exception("Excecao escrita cmd")
                 time.sleep(0.05)
@@ -237,11 +279,13 @@ def main():
                     r = client.write_coils(address=ADDR_FORCE_JOG, values=current_fj)
                     if not r.isError():
                         last_force_jog = current_fj[:]
+                        resposta_boa()
                         log.info(f"Force-jog escrito: {current_fj}")
                     else:
                         errors += 1
                         log.warning(f"Erro escrita force-jog: {r}")
                 except Exception:
+                    solta_jog()
                     errors += 1
                     log.exception("Excecao escrita force-jog")
                 time.sleep(0.05)
@@ -254,9 +298,11 @@ def main():
                     r = client.write_register(address=ADDR_RPM, value=rpm_int)
                     if not r.isError():
                         last_rpm = current_rpm
+                        resposta_boa()
                     else:
                         errors += 1
                 except Exception:
+                    solta_jog()
                     errors += 1
                     log.exception("Excecao escrita RPM")
 
@@ -270,11 +316,16 @@ def main():
                         pos_z = h["pos-cmd-z"]
                         regs_x = float_to_regs(pos_x)
                         regs_z = float_to_regs(pos_z)
-                        client.write_registers(address=ADDR_POS_X, values=regs_x + regs_z)
+                        r = client.write_registers(address=ADDR_POS_X, values=regs_x + regs_z)
+                        if not r.isError():
+                            resposta_boa()
                         time.sleep(0.05)
-                        client.write_register(address=ADDR_POS_OK, value=POS_VALID_MAGIC)
+                        r = client.write_register(address=ADDR_POS_OK, value=POS_VALID_MAGIC)
+                        if not r.isError():
+                            resposta_boa()
                         last_pos_save = now
                 except Exception:
+                    solta_jog()
                     errors += 1
                     log.exception("Erro salvando posicao")
 
@@ -313,6 +364,7 @@ def main():
     except Exception as e:
         log.exception("Excecao no loop principal")
     finally:
+        solta_jog()
         client.close()
         log.info("=== ams32_hal encerrado ===")
         print("ams32_hal: Encerrado")

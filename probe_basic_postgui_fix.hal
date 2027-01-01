@@ -164,6 +164,31 @@ net jog-x-neg  <=  ams32.status.03
 net servo-fault <= ams32.status.07
 net servo-fault => halui.estop.activate
 
+# --- CLP sumiu -> E-stop ---
+# O ams32_hal.py inverte o heartbeat a cada resposta boa do CLP. Se passar
+# 1 s sem inverter (cabo solto, CLP desligado, script travado ou morto), o
+# oneshot cai e a cadeia de E-stop abre, em tempo real. O jog o script ja'
+# solta antes, na primeira falha.
+#
+# E' nivel, nao pulso: enquanto o CLP nao responder, o RESET nao liga a
+# maquina. Quando ele volta, o RESET funciona, nada religa sozinho.
+#
+# Ajuste do tempo: `halcmd getp ams32.max-gap-ms` com a maquina trabalhando
+# normal. O width tem que ficar bem acima desse valor.
+setp oneshot.clp-vivo.width   1.0
+setp oneshot.clp-vivo.rising  TRUE
+setp oneshot.clp-vivo.falling TRUE
+setp oneshot.clp-vivo.retriggerable TRUE
+net clp-heartbeat     <= ams32.heartbeat
+net clp-heartbeat     => oneshot.clp-vivo.in
+net clp-vivo          <= oneshot.clp-vivo.out
+net clp-vivo          => and2.estop-clp.in1
+# Entra na cadeia do custom.hal: (estop-ext AND user-enable) AND clp-vivo
+unlinkp iocontrol.0.emc-enable-in
+net estop-all-ok      => and2.estop-clp.in0
+net estop-final-ok    <= and2.estop-clp.out
+net estop-final-ok    => iocontrol.0.emc-enable-in
+
 # =============================================
 #  POSICAO PERSISTENTE (ligar sem referenciar)
 # =============================================
