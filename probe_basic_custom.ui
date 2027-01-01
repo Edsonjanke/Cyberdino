@@ -22210,14 +22210,14 @@ border: 1px solid #2E343C;
            </property>
            <property name="minimumSize">
             <size>
-             <width>50</width>
-             <height>36</height>
+             <width>100</width>
+             <height>72</height>
             </size>
            </property>
            <property name="maximumSize">
             <size>
-             <width>50</width>
-             <height>36</height>
+             <width>100</width>
+             <height>72</height>
             </size>
            </property>
            <property name="styleSheet">
@@ -22227,7 +22227,7 @@ border: 1px solid #2E343C;
     border-radius: 4px;
     color: #3DDC84;
     background: #0B0D10;
-	font: 75 13pt "Barlow Condensed";
+	font: 75 26pt "Barlow Condensed";
 }</string>
            </property>
            <property name="lineWidth">
@@ -22243,7 +22243,7 @@ border: 1px solid #2E343C;
             <number>0</number>
            </property>
            <property name="rules" stdset="0">
-            <string>[{"channels": [{"url": "status:rapidrate", "trigger": true}], "property": "Text", "expression": "'{:.0%}'.format(ch[0])", "name": "rapid_rate_percentage"}]</string>
+            <string>[{"channels": [{"url": "status:rapidrate", "trigger": true}], "property": "Text", "expression": "'{:.0%}'.format(ch[0])", "name": "rapid_rate_percentage"}, {"channels": [{"url": "status:rapidrate", "trigger": true}], "property": "Style Sheet", "name": "cor_da_porcentagem", "expression": "'QLabel { border-radius: 8px; background: #0B0D10; font: 75 26pt \"Barlow Condensed\"; color: %s; }' % ('#FF5A5F' if round(ch[0] * 100) &gt; 100 else '#3DDC84' if round(ch[0] * 100) &lt; 100 else '#FFC107')"}]</string>
            </property>
            <property name="statusItem" stdset="0">
             <string>rapidrate</string>
@@ -22319,14 +22319,14 @@ border: 1px solid #2E343C;
            </property>
            <property name="minimumSize">
             <size>
-             <width>50</width>
-             <height>36</height>
+             <width>100</width>
+             <height>72</height>
             </size>
            </property>
            <property name="maximumSize">
             <size>
-             <width>50</width>
-             <height>36</height>
+             <width>100</width>
+             <height>72</height>
             </size>
            </property>
            <property name="toolTipDuration">
@@ -22339,7 +22339,7 @@ border: 1px solid #2E343C;
     border-radius: 4px;
     color: #3DDC84;
     background: #0B0D10;
-	font: 75 13pt "Barlow Condensed";
+	font: 75 26pt "Barlow Condensed";
 }</string>
            </property>
            <property name="lineWidth">
@@ -22355,7 +22355,7 @@ border: 1px solid #2E343C;
             <number>0</number>
            </property>
            <property name="rules" stdset="0">
-            <string>[{"channels": [{"url": "status:feedrate", "trigger": true}], "property": "Text", "expression": "'{:.0%}'.format(ch[0])", "name": "feedrate_percentage"}]</string>
+            <string>[{"channels": [{"url": "status:feedrate", "trigger": true}], "property": "Text", "expression": "'{:.0%}'.format(ch[0])", "name": "feedrate_percentage"}, {"channels": [{"url": "status:feedrate", "trigger": true}], "property": "Style Sheet", "name": "cor_da_porcentagem", "expression": "'QLabel { border-radius: 8px; background: #0B0D10; font: 75 26pt \"Barlow Condensed\"; color: %s; }' % ('#FF5A5F' if round(ch[0] * 100) &gt; 100 else '#3DDC84' if round(ch[0] * 100) &lt; 100 else '#FFC107')"}]</string>
            </property>
            <property name="statusItem" stdset="0">
             <string>feedrate</string>
@@ -22504,14 +22504,14 @@ border: 1px solid #2E343C;
            </property>
            <property name="minimumSize">
             <size>
-             <width>55</width>
-             <height>36</height>
+             <width>100</width>
+             <height>72</height>
             </size>
            </property>
            <property name="maximumSize">
             <size>
-             <width>55</width>
-             <height>36</height>
+             <width>100</width>
+             <height>72</height>
             </size>
            </property>
            <property name="styleSheet">
@@ -22521,7 +22521,7 @@ border: 1px solid #2E343C;
     border-radius: 4px;
     color: #3DDC84;
     background: #0B0D10;
-	font: 75 13pt "Barlow Condensed";
+	font: 75 26pt "Barlow Condensed";
 }</string>
            </property>
            <property name="lineWidth">
@@ -22537,7 +22537,7 @@ border: 1px solid #2E343C;
             <number>0</number>
            </property>
            <property name="rules" stdset="0">
-            <string>[{"channels": [{"url": "status:spindle.0.override", "trigger": true}], "property": "Text", "expression": "'{:.0%}'.format(ch[0])", "name": "spindle_override_percentage"}]</string>
+            <string>[{"channels": [{"url": "status:spindle.0.override", "trigger": true}], "property": "Text", "expression": "'{:.0%}'.format(ch[0])", "name": "spindle_override_percentage"}, {"channels": [{"url": "status:spindle.0.override", "trigger": true}], "property": "Style Sheet", "name": "cor_da_porcentagem", "expression": "'QLabel { border-radius: 8px; background: #0B0D10; font: 75 26pt \"Barlow Condensed\"; color: %s; }' % ('#FF5A5F' if round(ch[0] * 100) &gt; 100 else '#3DDC84' if round(ch[0] * 100) &lt; 100 else '#FFC107')"}]</string>
            </property>
           </widget>
          </item>
