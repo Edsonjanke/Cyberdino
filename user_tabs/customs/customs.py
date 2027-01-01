@@ -1129,13 +1129,16 @@ def _wire_auto_clear_backplot():
     # vtkLogoRepresentation SEM widget precisa de SetRenderer() +
     # BuildRepresentation() explicitos (sem isso a geometria nao e construida
     # e nada aparece). Adiada 3s pro render window GL ja estar inicializado.
-    def _add_backplot_logo(bp=backplot):
+    # A mesma funcao poe a marca EVO com a frase no canto superior esquerdo
+    # (2027-01-01, pedido do Edson). Arte: logo/x2-horizontal-slogan-claro.svg,
+    # a marca X2 com o slogan na composicao usada no menu do ERP.
+    def _add_backplot_logo(arquivo, canto, caixa, opacidade, bp=backplot):
         try:
             import vtk
             logo_path = os.path.join(
                 os.environ.get('CONFIG_DIR') or os.path.dirname(
                     os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
-                'logo', 'cyberdino-simulador.png')
+                'logo', arquivo)
             if not os.path.exists(logo_path):
                 print("[customs.py] logo nao encontrada: %s" % logo_path)
                 return
@@ -1148,11 +1151,11 @@ def _wire_auto_clear_backplot():
             # Sem ProportionalResizeOn a arte (1.29:1) sairia deformada para
             # caber na caixa abaixo.
             logo_rep.ProportionalResizeOn()
-            logo_rep.SetPosition(0.79, 0.03)      # canto inferior direito
-            logo_rep.SetPosition2(0.19, 0.28)     # caixa maxima; a proporcao da arte manda
+            logo_rep.SetPosition(*canto)          # fracao da tela, de baixo p/ cima
+            logo_rep.SetPosition2(*caixa)         # caixa maxima; a proporcao da arte manda
             # O mascote e' colorido: em 0.50 o petroleo some no fundo escuro.
             # 0.80 aparece sem competir com as linhas do percurso.
-            logo_rep.GetImageProperty().SetOpacity(0.80)
+            logo_rep.GetImageProperty().SetOpacity(opacidade)
             # De fabrica a textura da logo vem sem suavizacao e a arte, que e'
             # maior que o espaco na tela, sai serrilhada. O VTK nao da acesso
             # direto a textura; chega-se nela pelos atores da representacao.
@@ -1169,7 +1172,7 @@ def _wire_auto_clear_backplot():
             logo_rep.BuildRepresentation()        # <- constroi a geometria
             bp.renderer.AddViewProp(logo_rep)
             # ref pra nao ser coletado + refresh
-            bp._dino_logo = (reader, logo_rep)
+            bp._logos = getattr(bp, '_logos', []) + [(reader, logo_rep)]
             try:
                 bp.renderer.GetRenderWindow().Render()
             except Exception:
@@ -1180,7 +1183,10 @@ def _wire_auto_clear_backplot():
     # Para desligar, troque True -> False.
     _LOGO_BACKPLOT_ATIVA = True
     if _LOGO_BACKPLOT_ATIVA:
-        QTimer.singleShot(3000, _add_backplot_logo)
+        QTimer.singleShot(3000, lambda: _add_backplot_logo(
+            'cyberdino-simulador.png', (0.79, 0.03), (0.19, 0.28), 0.80))
+        QTimer.singleShot(3000, lambda: _add_backplot_logo(
+            'x2-horizontal-slogan-claro.png', (0.02, 0.82), (0.24, 0.15), 0.80))
 
     # PAN sempre ativo: o botao mouse do backplot faz pan por padrao (sem
     # precisar apertar PAN toda vez). Deixa o pan_button 'checked' pra refletir.
