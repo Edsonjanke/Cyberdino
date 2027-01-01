@@ -22133,15 +22133,15 @@ QPushButton[style='active']{
            <property name="minimumSize">
             <size>
              <width>0</width>
-             <height>50</height>
+             <height>80</height>
             </size>
            </property>
            <property name="styleSheet">
             <string notr="true">QSlider::groove:horizontal {
 border: 1px solid #2E343C;
 background: #0B0D10;
-height: 20px;
-border-radius: 3px;
+height: 54px;
+border-radius: 8px;
 }
 
 QSlider::sub-page:horizontal {
@@ -22150,33 +22150,31 @@ background: qlineargradient(x1: 0, y1: 0,    x2: 0, y2: 1,
 background: qlineargradient(x1: 0, y1: 0.2, x2: 1, y2: 1,
     stop: 0 #00838F, stop: 1 #00838F);
 border: 1px solid #2E343C;
-height: 20px;
-border-radius: 3px;
+height: 54px;
+border-radius: 8px;
 }
 
 QSlider::add-page:horizontal {
 background: #0B0D10;
 border: 1px solid #2E343C;
-height: 20px;
-border-radius: 3px;
+height: 54px;
+border-radius: 8px;
 }
 
 QSlider::handle:horizontal {
-background: #C8CDD0;
-border: 1px solid #2E343C;
-border-color: #2E343C;
-width: 40px;
-margin-top: -13px;
-margin-bottom: -13px;
-border-radius: 4px;
+background: #0B0D10;
+border: 3px solid #C8CDD0;
+width: 96px;
+margin-top: -9px;
+margin-bottom: -9px;
+border-radius: 10px;
     color: #FFFFFF;
 }
 
 QSlider::handle:horizontal:hover {
-background: #DDE1E4;
-border: 1px solid #3A414B;
-border-color: #00838F;
-border-radius: 4px;
+background: #0B0D10;
+border: 3px solid #FFFFFF;
+border-radius: 10px;
     color: #FFFFFF;
 }
 
@@ -22189,7 +22187,7 @@ border: 1px solid #2E343C;
 }
 
 QSlider::handle:horizontal:disabled {
-border: 1px solid #2E343C;
+border: 3px solid #5A6268;
 }</string>
            </property>
            <property name="orientation">
@@ -22198,9 +22196,6 @@ border: 1px solid #2E343C;
            <property name="actionName" stdset="0">
             <string>machine.rapid-override.set</string>
            </property>
-          </widget>
-         </item>
-         <item row="5" column="2">
           <widget class="StatusLabel" name="statuslabel_22">
            <property name="sizePolicy">
             <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
@@ -22210,14 +22205,14 @@ border: 1px solid #2E343C;
            </property>
            <property name="minimumSize">
             <size>
-             <width>100</width>
-             <height>72</height>
+             <width>92</width>
+             <height>60</height>
             </size>
            </property>
            <property name="maximumSize">
             <size>
-             <width>100</width>
-             <height>72</height>
+             <width>92</width>
+             <height>60</height>
             </size>
            </property>
            <property name="styleSheet">
@@ -22226,7 +22221,7 @@ border: 1px solid #2E343C;
     border-width: 1px;
     border-radius: 4px;
     color: #3DDC84;
-    background: #0B0D10;
+    background: transparent;
 	font: 75 26pt "Barlow Condensed";
 }</string>
            </property>
@@ -22243,11 +22238,12 @@ border: 1px solid #2E343C;
             <number>0</number>
            </property>
            <property name="rules" stdset="0">
-            <string>[{"channels": [{"url": "status:rapidrate", "trigger": true}], "property": "Text", "expression": "'{:.0%}'.format(ch[0])", "name": "rapid_rate_percentage"}, {"channels": [{"url": "status:rapidrate", "trigger": true}], "property": "Style Sheet", "name": "cor_da_porcentagem", "expression": "'QLabel { border-radius: 8px; background: #0B0D10; font: 75 26pt \"Barlow Condensed\"; color: %s; }' % ('#FF5A5F' if round(ch[0] * 100) &gt; 60 else '#FFC107' if round(ch[0] * 100) &gt; 10 else '#3DDC84')"}]</string>
+            <string>[{"channels": [{"url": "status:rapidrate", "trigger": true}], "property": "Text", "expression": "'{:.0%}'.format(ch[0])", "name": "rapid_rate_percentage"}, {"channels": [{"url": "status:rapidrate", "trigger": true}], "property": "Style Sheet", "name": "cor_da_porcentagem", "expression": "'QLabel { border-radius: 8px; background: transparent; font: 75 26pt \"Barlow Condensed\"; color: %s; }' % ('#FF5A5F' if round(ch[0] * 100) &gt; 60 else '#FFC107' if round(ch[0] * 100) &gt; 10 else '#3DDC84')"}]</string>
            </property>
            <property name="statusItem" stdset="0">
             <string>rapidrate</string>
            </property>
+          </widget>
           </widget>
          </item>
          <item row="1" column="2">
@@ -22309,59 +22305,6 @@ border: 1px solid #2E343C;
            </property>
           </widget>
          </item>
-         <item row="2" column="2">
-          <widget class="StatusLabel" name="statuslabel_5">
-           <property name="sizePolicy">
-            <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-             <horstretch>0</horstretch>
-             <verstretch>0</verstretch>
-            </sizepolicy>
-           </property>
-           <property name="minimumSize">
-            <size>
-             <width>100</width>
-             <height>72</height>
-            </size>
-           </property>
-           <property name="maximumSize">
-            <size>
-             <width>100</width>
-             <height>72</height>
-            </size>
-           </property>
-           <property name="toolTipDuration">
-            <number>-3</number>
-           </property>
-           <property name="styleSheet">
-            <string notr="true">QLabel {
-    border-style: transparent;
-    border-width: 1px;
-    border-radius: 4px;
-    color: #3DDC84;
-    background: #0B0D10;
-	font: 75 26pt "Barlow Condensed";
-}</string>
-           </property>
-           <property name="lineWidth">
-            <number>0</number>
-           </property>
-           <property name="alignment">
-            <set>Qt::AlignCenter</set>
-           </property>
-           <property name="margin">
-            <number>-6</number>
-           </property>
-           <property name="indent">
-            <number>0</number>
-           </property>
-           <property name="rules" stdset="0">
-            <string>[{"channels": [{"url": "status:feedrate", "trigger": true}], "property": "Text", "expression": "'{:.0%}'.format(ch[0])", "name": "feedrate_percentage"}, {"channels": [{"url": "status:feedrate", "trigger": true}], "property": "Style Sheet", "name": "cor_da_porcentagem", "expression": "'QLabel { border-radius: 8px; background: #0B0D10; font: 75 26pt \"Barlow Condensed\"; color: %s; }' % ('#FF5A5F' if round(ch[0] * 100) &gt; 100 else '#3DDC84' if round(ch[0] * 100) &lt; 100 else '#FFC107')"}]</string>
-           </property>
-           <property name="statusItem" stdset="0">
-            <string>feedrate</string>
-           </property>
-          </widget>
-         </item>
          <item row="5" column="3">
           <widget class="ActionButton" name="actionbutton_59">
            <property name="minimumSize">
@@ -22396,15 +22339,15 @@ border: 1px solid #2E343C;
            <property name="minimumSize">
             <size>
              <width>0</width>
-             <height>50</height>
+             <height>80</height>
             </size>
            </property>
            <property name="styleSheet">
             <string notr="true">QSlider::groove:horizontal {
 border: 1px solid #2E343C;
 background: #0B0D10;
-height: 20px;
-border-radius: 3px;
+height: 54px;
+border-radius: 8px;
 }
 
 QSlider::sub-page:horizontal {
@@ -22413,33 +22356,31 @@ background: qlineargradient(x1: 0, y1: 0,    x2: 0, y2: 1,
 background: qlineargradient(x1: 0, y1: 0.2, x2: 1, y2: 1,
     stop: 0 #00838F, stop: 1 #00838F);
 border: 1px solid #2E343C;
-height: 20px;
-border-radius: 3px;
+height: 54px;
+border-radius: 8px;
 }
 
 QSlider::add-page:horizontal {
 background: #0B0D10;
 border: 1px solid #2E343C;
-height: 20px;
-border-radius: 3px;
+height: 54px;
+border-radius: 8px;
 }
 
 QSlider::handle:horizontal {
-background: #C8CDD0;
-border: 1px solid #2E343C;
-border-color: #2E343C;
-width: 40px;
-margin-top: -13px;
-margin-bottom: -13px;
-border-radius: 4px;
+background: #0B0D10;
+border: 3px solid #C8CDD0;
+width: 96px;
+margin-top: -9px;
+margin-bottom: -9px;
+border-radius: 10px;
     color: #FFFFFF;
 }
 
 QSlider::handle:horizontal:hover {
-background: #DDE1E4;
-border: 1px solid #3A414B;
-border-color: #00838F;
-border-radius: 4px;
+background: #0B0D10;
+border: 3px solid #FFFFFF;
+border-radius: 10px;
     color: #FFFFFF;
 }
 
@@ -22452,7 +22393,7 @@ border: 1px solid #2E343C;
 }
 
 QSlider::handle:horizontal:disabled {
-border: 1px solid #2E343C;
+border: 3px solid #5A6268;
 }</string>
            </property>
            <property name="orientation">
@@ -22461,6 +22402,51 @@ border: 1px solid #2E343C;
            <property name="actionName" stdset="0">
             <string>spindle.override</string>
            </property>
+          <widget class="StatusLabel" name="statuslabel_32">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>92</width>
+             <height>60</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>92</width>
+             <height>60</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QLabel {
+    border-style: transparent;
+    border-width: 1px;
+    border-radius: 4px;
+    color: #3DDC84;
+    background: transparent;
+	font: 75 26pt "Barlow Condensed";
+}</string>
+           </property>
+           <property name="lineWidth">
+            <number>0</number>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="margin">
+            <number>-6</number>
+           </property>
+           <property name="indent">
+            <number>0</number>
+           </property>
+           <property name="rules" stdset="0">
+            <string>[{"channels": [{"url": "status:spindle.0.override", "trigger": true}], "property": "Text", "expression": "'{:.0%}'.format(ch[0])", "name": "spindle_override_percentage"}, {"channels": [{"url": "status:spindle.0.override", "trigger": true}], "property": "Style Sheet", "name": "cor_da_porcentagem", "expression": "'QLabel { border-radius: 8px; background: transparent; font: 75 26pt \"Barlow Condensed\"; color: %s; }' % ('#FF5A5F' if round(ch[0] * 100) &gt; 100 else '#3DDC84' if round(ch[0] * 100) &lt; 100 else '#FFC107')"}]</string>
+           </property>
+          </widget>
           </widget>
          </item>
          <item row="1" column="3">
@@ -22491,53 +22477,6 @@ border: 1px solid #2E343C;
            </property>
            <property name="actionName" stdset="0">
             <string>machine.max-velocity.reset</string>
-           </property>
-          </widget>
-         </item>
-         <item row="4" column="2">
-          <widget class="StatusLabel" name="statuslabel_32">
-           <property name="sizePolicy">
-            <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-             <horstretch>0</horstretch>
-             <verstretch>0</verstretch>
-            </sizepolicy>
-           </property>
-           <property name="minimumSize">
-            <size>
-             <width>100</width>
-             <height>72</height>
-            </size>
-           </property>
-           <property name="maximumSize">
-            <size>
-             <width>100</width>
-             <height>72</height>
-            </size>
-           </property>
-           <property name="styleSheet">
-            <string notr="true">QLabel {
-    border-style: transparent;
-    border-width: 1px;
-    border-radius: 4px;
-    color: #3DDC84;
-    background: #0B0D10;
-	font: 75 26pt "Barlow Condensed";
-}</string>
-           </property>
-           <property name="lineWidth">
-            <number>0</number>
-           </property>
-           <property name="alignment">
-            <set>Qt::AlignCenter</set>
-           </property>
-           <property name="margin">
-            <number>-6</number>
-           </property>
-           <property name="indent">
-            <number>0</number>
-           </property>
-           <property name="rules" stdset="0">
-            <string>[{"channels": [{"url": "status:spindle.0.override", "trigger": true}], "property": "Text", "expression": "'{:.0%}'.format(ch[0])", "name": "spindle_override_percentage"}, {"channels": [{"url": "status:spindle.0.override", "trigger": true}], "property": "Style Sheet", "name": "cor_da_porcentagem", "expression": "'QLabel { border-radius: 8px; background: #0B0D10; font: 75 26pt \"Barlow Condensed\"; color: %s; }' % ('#FF5A5F' if round(ch[0] * 100) &gt; 100 else '#3DDC84' if round(ch[0] * 100) &lt; 100 else '#FFC107')"}]</string>
            </property>
           </widget>
          </item>
@@ -22575,15 +22514,15 @@ border: 1px solid #2E343C;
            <property name="minimumSize">
             <size>
              <width>0</width>
-             <height>50</height>
+             <height>80</height>
             </size>
            </property>
            <property name="styleSheet">
             <string notr="true">QSlider::groove:horizontal {
 border: 1px solid #2E343C;
 background: #0B0D10;
-height: 20px;
-border-radius: 3px;
+height: 54px;
+border-radius: 8px;
 }
 
 QSlider::sub-page:horizontal {
@@ -22592,33 +22531,31 @@ background: qlineargradient(x1: 0, y1: 0,    x2: 0, y2: 1,
 background: qlineargradient(x1: 0, y1: 0.2, x2: 1, y2: 1,
     stop: 0 #00838F, stop: 1 #00838F);
 border: 1px solid #2E343C;
-height: 20px;
-border-radius: 3px;
+height: 54px;
+border-radius: 8px;
 }
 
 QSlider::add-page:horizontal {
 background: #0B0D10;
 border: 1px solid #2E343C;
-height: 20px;
-border-radius: 3px;
+height: 54px;
+border-radius: 8px;
 }
 
 QSlider::handle:horizontal {
-background: #C8CDD0;
-border: 1px solid #2E343C;
-border-color: #2E343C;
-width: 40px;
-margin-top: -13px;
-margin-bottom: -13px;
-border-radius: 4px;
+background: #0B0D10;
+border: 3px solid #C8CDD0;
+width: 96px;
+margin-top: -9px;
+margin-bottom: -9px;
+border-radius: 10px;
     color: #FFFFFF;
 }
 
 QSlider::handle:horizontal:hover {
-background: #DDE1E4;
-border: 1px solid #3A414B;
-border-color: #00838F;
-border-radius: 4px;
+background: #0B0D10;
+border: 3px solid #FFFFFF;
+border-radius: 10px;
     color: #FFFFFF;
 }
 
@@ -22631,7 +22568,7 @@ border: 1px solid #2E343C;
 }
 
 QSlider::handle:horizontal:disabled {
-border: 1px solid #2E343C;
+border: 3px solid #5A6268;
 }</string>
            </property>
            <property name="maximum">
@@ -22643,6 +22580,57 @@ border: 1px solid #2E343C;
            <property name="actionName" stdset="0">
             <string>machine.feed-override.set</string>
            </property>
+          <widget class="StatusLabel" name="statuslabel_5">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>92</width>
+             <height>60</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>92</width>
+             <height>60</height>
+            </size>
+           </property>
+           <property name="toolTipDuration">
+            <number>-3</number>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QLabel {
+    border-style: transparent;
+    border-width: 1px;
+    border-radius: 4px;
+    color: #3DDC84;
+    background: transparent;
+	font: 75 26pt "Barlow Condensed";
+}</string>
+           </property>
+           <property name="lineWidth">
+            <number>0</number>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="margin">
+            <number>-6</number>
+           </property>
+           <property name="indent">
+            <number>0</number>
+           </property>
+           <property name="rules" stdset="0">
+            <string>[{"channels": [{"url": "status:feedrate", "trigger": true}], "property": "Text", "expression": "'{:.0%}'.format(ch[0])", "name": "feedrate_percentage"}, {"channels": [{"url": "status:feedrate", "trigger": true}], "property": "Style Sheet", "name": "cor_da_porcentagem", "expression": "'QLabel { border-radius: 8px; background: transparent; font: 75 26pt \"Barlow Condensed\"; color: %s; }' % ('#FF5A5F' if round(ch[0] * 100) &gt; 100 else '#3DDC84' if round(ch[0] * 100) &lt; 100 else '#FFC107')"}]</string>
+           </property>
+           <property name="statusItem" stdset="0">
+            <string>feedrate</string>
+           </property>
+          </widget>
           </widget>
          </item>
          <item row="2" column="3">
